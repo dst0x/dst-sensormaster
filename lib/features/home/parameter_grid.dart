@@ -90,8 +90,7 @@ class _ParameterGridState extends State<ParameterGrid> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _header(context),
-          if (widget.shownParameters == null &&
-              widget.profile.parameters.any((p) => p.optional)) ...[
+          if (widget.profile.parameters.any((p) => p.optional)) ...[
             const SizedBox(height: 8),
             Align(
               alignment: Alignment.centerLeft,

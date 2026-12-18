@@ -5,6 +5,11 @@ Format mengikuti Keep a Changelog; versi mengikuti pubspec.
 ## Belum dirilis
 
 ### Diubah
+- Layout desktop tiga kolom: panel Konfigurasi pindah ke bawah
+  profil di kolom kiri, debug frame di bawah panel parameter kanan,
+  kartu parameter tengah mengikuti centang panel kanan. Temuan
+  auto-scan tampil progresif saat scan berjalan dan rentang slave
+  yang dipindai 0-255 dengan timeout probe menyesuaikan baud.
 - Gaya penulisan kode dirapikan: nama variabel/fungsi memakai istilah
   domain sensor dan Modbus, komentar hanya menjelaskan alasan protokol,
   barrel file dan widget tak terpakai dihapus, layar utama dipecah

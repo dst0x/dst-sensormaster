@@ -29,11 +29,17 @@ import 'package:sensor_modbus/shared/widgets/glass_nav_bar.dart';
 // Setting auto-scan. Baud diurutkan dari yang paling sering dipakai
 // sensor di lapangan, jadi yang cocok ketemu lebih dulu.
 const _scanBaudRates = [9600, 4800, 19200, 38400, 115200, 2400];
-const _scanSlaveIdMax = 32;
+const _scanSlaveIdMax = 255;
 
-// Timeout pendek supaya memindai 36 kombinasi setting tidak terasa
-// lama; sensor yang setting-nya cocok menjawab jauh lebih cepat.
-const _scanTimeout = Duration(milliseconds: 140);
+// Timeout probe menyesuaikan baud: frame tanya+jawab sekitar
+// 15 byte, ditambah jeda turnaround sensor. Slave diam di 9600
+// cukup ditunggu ~60 ms, jadi memindai 0-255 tetap efisien dan
+// sensor yang cocok ketemu di kombinasi awal.
+Duration _probeTimeout(int baudRate) {
+  final frameMs = (15 * 10 * 1000 / baudRate).ceil();
+  final totalMs = frameMs + 45;
+  return Duration(milliseconds: totalMs < 60 ? 60 : totalMs);
+}
 
 // Kombinasi setting diurutkan dari yang paling sering di lapangan
 // (8N1 dulu semua baud), bukan baud luar parity dalam, supaya
@@ -81,7 +87,6 @@ class _HomePageState extends State<HomePage> {
   int _slaveId = 1;
   SerialSettings _serialSettings = const SerialSettings(9600, 'N', 1);
   bool _connected = false;
-  bool _showOptionalParameters = false;
   // Parameter panel kanan per profil; belum ada pilihan berarti
   // parameter utama saja yang ditampilkan.
   Map<String, Set<String>> _selectedParameters = {};
@@ -191,10 +196,6 @@ class _HomePageState extends State<HomePage> {
     }
     setState(() {
       _selectedParameters = {..._selectedParameters, _profile.id: names};
-      // Chip opsional di HP mengikuti pilihan panel kanan.
-      _showOptionalParameters = _profile.parameters.any(
-        (parameter) => parameter.optional && names.contains(parameter.name),
-      );
     });
     ParameterSettings.save(_selectedParameters);
   }
@@ -489,7 +490,7 @@ class _HomePageState extends State<HomePage> {
         }
         await _onBus(() => transport.open(_selectedPort ?? '', settings));
         try {
-          for (var slaveId = 1; slaveId <= _scanSlaveIdMax; slaveId++) {
+          for (var slaveId = 0; slaveId <= _scanSlaveIdMax; slaveId++) {
             if (cancelled()) break;
             // Progres diperbarui paling cepat 4x/detik; setState tiap
             // slave membuat halaman dibangun ulang terus-menerus.
@@ -549,7 +550,7 @@ class _HomePageState extends State<HomePage> {
       if (!cancelled() && _detectedSensors.isEmpty && mounted) {
         setState(
           () => _scanMessages.add(
-            'Tidak ditemukan sensor pada slave 1-$_scanSlaveIdMax. '
+            'Tidak ditemukan sensor pada slave 0-$_scanSlaveIdMax. '
             'Periksa kabel A/B, power sensor, lalu Scan ulang.',
           ),
         );
@@ -582,7 +583,7 @@ class _HomePageState extends State<HomePage> {
       final response = await _onBus(
         () => transport.transact(
           ModbusFrame.readRegisters(slaveId, 3, 0, 1),
-          timeout: _scanTimeout,
+          timeout: _probeTimeout(settings.baudRate),
         ),
       );
       final answered =
@@ -614,7 +615,7 @@ class _HomePageState extends State<HomePage> {
               firstParameter.address,
               firstParameter.type.registerCount,
             ),
-            timeout: _scanTimeout,
+            timeout: _probeTimeout(settings.baudRate),
           ),
         );
         parseRegisterResponse(response, expectedSlaveId: slaveId);
@@ -654,7 +655,7 @@ class _HomePageState extends State<HomePage> {
           final response = await _onBus(
             () => transport.transact(
               ModbusFrame.readRegisters(slaveId, 3, 0, 1),
-              timeout: _scanTimeout,
+              timeout: _probeTimeout(variant.baudRate),
             ),
           );
           final answered =
@@ -1022,7 +1023,27 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _mainParameterGrid({required bool mainOnly}) {
+  // Chip opsional di grid dan centang panel kanan satu sumber:
+  // menyalakan chip mencentang semua parameter opsional, mematikan
+  // mencabutnya, kartu di tengah mengikuti.
+  void _toggleOptionalParameters() {
+    final optionalNames = {
+      for (final parameter in _profile.parameters)
+        if (parameter.optional) parameter.name,
+    };
+    final names = {..._shownParameterNames};
+    if (names.intersection(optionalNames).isEmpty) {
+      names.addAll(optionalNames);
+    } else {
+      names.removeAll(optionalNames);
+    }
+    setState(() {
+      _selectedParameters = {..._selectedParameters, _profile.id: names};
+    });
+    ParameterSettings.save(_selectedParameters);
+  }
+
+  Widget _mainParameterGrid({bool showConfigStrip = true}) {
     return ParameterGrid(
       profile: _profile,
       readings: _readings,
@@ -1030,15 +1051,19 @@ class _HomePageState extends State<HomePage> {
       simulation: _simulation,
       slaveId: _slaveId,
       settingsLabel: _serialSettings.label,
-      onConfigure: () => _selectTab(2),
-      showOptional: _showOptionalParameters,
-      onToggleOptional: () =>
-          setState(() => _showOptionalParameters = !_showOptionalParameters),
-      shownParameters: mainOnly
-          ? _profile.parameters
-                .where((parameter) => !parameter.optional)
-                .toList()
-          : null,
+      // Di desktop panel Konfigurasi sudah tampil di bawah profil,
+      // strip pintasan ke tab tidak perlu lagi.
+      onConfigure: showConfigStrip ? () => _selectTab(2) : null,
+      showOptional: _profile.parameters.any(
+        (parameter) =>
+            parameter.optional && _shownParameterNames.contains(parameter.name),
+      ),
+      onToggleOptional: _toggleOptionalParameters,
+      // Kartu di tengah persis parameter yang dicentang di panel
+      // kanan: centang dicabut kartunya hilang, dicentang muncul.
+      shownParameters: _profile.parameters
+          .where((parameter) => _shownParameterNames.contains(parameter.name))
+          .toList(),
     );
   }
 
@@ -1046,8 +1071,10 @@ class _HomePageState extends State<HomePage> {
     return LayoutBuilder(
       builder: (context, constraints) {
         // Desktop lebar: topbar + tiga kolom (desain 02). Kiri
-        // sensor terdeteksi dan koneksi, tengah profil dan
-        // parameter utama, kanan parameter pilihan yang disetting.
+        // sensor terdeteksi, koneksi/profil, lalu Konfigurasi di
+        // bawahnya mengisi ruang kosong kolom kiri; tengah parameter
+        // utama; kanan parameter pilihan dan debug frame di
+        // bawahnya, jadi tiga kolom seimbang tingginya.
         if (constraints.maxWidth >= 1150) {
           return SingleChildScrollView(
             padding: const EdgeInsets.all(12),
@@ -1062,14 +1089,26 @@ class _HomePageState extends State<HomePage> {
                       const SizedBox(height: 12),
                       _connectionCard(),
                       const SizedBox(height: 12),
-                      FrameLogCard(lines: _frameLogLines),
+                      _configCard(),
                     ],
                   ),
                 ),
                 const SizedBox(width: 12),
-                Expanded(flex: 4, child: _mainParameterGrid(mainOnly: true)),
+                Expanded(
+                  flex: 4,
+                  child: _mainParameterGrid(showConfigStrip: false),
+                ),
                 const SizedBox(width: 12),
-                Expanded(flex: 3, child: _parameterPicker()),
+                Expanded(
+                  flex: 3,
+                  child: Column(
+                    children: [
+                      _parameterPicker(),
+                      const SizedBox(height: 12),
+                      FrameLogCard(lines: _frameLogLines),
+                    ],
+                  ),
+                ),
               ],
             ),
           );
@@ -1081,7 +1120,7 @@ class _HomePageState extends State<HomePage> {
             const SizedBox(height: 12),
             _connectionCard(),
             const SizedBox(height: 18),
-            _mainParameterGrid(mainOnly: false),
+            _mainParameterGrid(),
             const SizedBox(height: 12),
             _parameterPicker(),
             const SizedBox(height: 9),
@@ -1092,21 +1131,34 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _configPage() {
+  void _writeConfig(String label, int registerValue) {
     final registers = _profile.communicationRegisters;
+    final registerAddress = switch (label) {
+      'Slave Address' => registers.slaveAddress,
+      'Baud Rate' => registers.baudRate,
+      'Parity' => registers.parity,
+      _ => registers.stopBits,
+    };
+    _writeCommunicationRegister(label, registerAddress, registerValue);
+  }
+
+  // Panel Konfigurasi di bawah profil pada layout desktop.
+  Widget _configCard() {
+    return ConfigCard(
+      profile: _profile,
+      slaveId: _slaveId,
+      currentSettings: _serialSettings,
+      onWrite: _writeConfig,
+      compact: true,
+    );
+  }
+
+  Widget _configPage() {
     return ConfigForm(
       profile: _profile,
       slaveId: _slaveId,
       currentSettings: _serialSettings,
-      onWrite: (label, registerValue) {
-        final registerAddress = switch (label) {
-          'Slave Address' => registers.slaveAddress,
-          'Baud Rate' => registers.baudRate,
-          'Parity' => registers.parity,
-          _ => registers.stopBits,
-        };
-        _writeCommunicationRegister(label, registerAddress, registerValue);
-      },
+      onWrite: _writeConfig,
     );
   }
 

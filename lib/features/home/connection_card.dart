@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/core/transport/serial_transport.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
@@ -54,6 +55,7 @@ class ConnectionCard extends StatefulWidget {
 
 class _ConnectionCardState extends State<ConnectionCard> {
   // Item dropdown 173 profil dibangun sekali, bukan tiap rebuild.
+  String? _slaveIdError;
   List<DropdownMenuItem<SensorProfile>>? _profileItems;
   List<SensorProfile>? _profileItemsSource;
 
@@ -171,12 +173,22 @@ class _ConnectionCardState extends State<ConnectionCard> {
                         key: ValueKey('slave-${widget.slaveId}'),
                         initialValue: '${widget.slaveId}',
                         keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(
-                          labelText: 'Slave ID',
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(3),
+                        ],
+                        decoration: InputDecoration(
+                          labelText: 'Slave ID (0-255)',
+                          errorText: _slaveIdError,
                         ),
                         onChanged: (text) {
                           final parsed = int.tryParse(text);
-                          if (parsed != null) widget.onSlaveIdChanged(parsed);
+                          final valid =
+                              parsed != null && parsed >= 0 && parsed <= 255;
+                          setState(
+                            () => _slaveIdError = valid ? null : 'Harus 0-255',
+                          );
+                          if (valid) widget.onSlaveIdChanged(parsed);
                         },
                       ),
                     ),

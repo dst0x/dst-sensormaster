@@ -118,8 +118,8 @@ class SimulationTransport implements SerialTransport {
       _writtenRegisters[startAddress] = writtenValue;
       final configRegisters = profile.communicationRegisters;
       if (startAddress == configRegisters.slaveAddress &&
-          writtenValue >= 1 &&
-          writtenValue <= 247) {
+          writtenValue >= 0 &&
+          writtenValue <= 255) {
         slaveId = writtenValue;
       }
       if (startAddress == configRegisters.baudRate) {

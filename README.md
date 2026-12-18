@@ -7,7 +7,7 @@ Aplikasi lintas platform (Android + Windows + Ubuntu/Linux, satu codebase Flutte
 ## Fitur
 1. **Auto-parsing**: pilih profil, parameter tampil sebagai nilai desimal plus satuan, polling 1 detik. Hex hanya di panel Debug.
 2. **Konfigurasi**: ubah Slave Address, Baud Rate, Parity, Stop Bit via FC06. Ada peringatan bila register belum terverifikasi datasheet.
-3. **Auto-scan**: baud 2400-115200, parity N/E/O, stop bit 1/2, slave 1-32. Jalan sendiri saat masuk layar Baca Sensor.
+3. **Auto-scan**: baud 2400-115200, parity N/E/O, stop bit 1/2, slave 0-255. Jalan sendiri saat masuk layar Baca Sensor.
 4. **Katalog lengkap**: semua sensor folder Google Drive, 450 file jadi 427 entri setelah duplikat digabung. Bisa dicari dan difilter per kategori.
 5. **Profil kustom**: isi sendiri nama, register, tipe data, skala, satuan.
 6. **Mode Simulasi**: sensor virtual untuk demo dan uji tanpa hardware.

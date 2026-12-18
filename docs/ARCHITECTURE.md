@@ -33,7 +33,7 @@ android/ linux/ windows/   runner platform Flutter
 ## Alur baca sensor
 
 1. Masuk layar Baca Sensor, auto-scan langsung jalan: baud x parity x
-   stop bit x slave 1-32.
+   stop bit x slave 0-255.
 2. Perangkat yang menjawab dicocokkan ke profil dari setting bawaannya,
    lalu diuji baca parameter pertamanya. Pengguna memilih sensornya.
 3. Polling 1 detik: frame baca register, parse respons, konversi

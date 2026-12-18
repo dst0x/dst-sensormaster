@@ -40,7 +40,9 @@ class DetectedSensorsCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Sensor terdeteksi',
+                    detected.isEmpty
+                        ? 'Sensor terdeteksi'
+                        : 'Sensor terdeteksi (${detected.length})',
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: context.palette.ink,
@@ -75,7 +77,11 @@ class DetectedSensorsCard extends StatelessWidget {
                 scanProgress.isEmpty ? 'Memindai otomatis…' : scanProgress,
                 style: TextStyle(fontSize: 12, color: context.palette.muted),
               ),
-            ] else if (detected.isEmpty)
+              // Temuan yang sudah terverifikasi langsung tampil saat
+              // itu juga, tidak menunggu scan selesai/Berhenti.
+              if (detected.isNotEmpty) const SizedBox(height: 4),
+            ],
+            if (detected.isEmpty && !scanning)
               Text(
                 hasScanned
                     ? 'Belum ada sensor terdeteksi. Periksa kabel A/B dan '
