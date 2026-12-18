@@ -654,24 +654,17 @@ class _HomePageState extends State<HomePage> {
         ),
         const SizedBox(height: 12),
         _connectionCard(),
-        const SizedBox(height: 16),
-        Text(
-          'Parameter ${_profile.name}',
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 16,
-            color: context.palette.ink,
-          ),
+        const SizedBox(height: 18),
+        ParameterGrid(
+          profile: _profile,
+          readings: _readings,
+          connected: _connected,
+          simulation: _simulation,
+          slaveId: _slaveId,
+          settingsLabel: _serialSettings.label,
+          onConfigure: () => _selectTab(2),
         ),
-        const SizedBox(height: 4),
-        Text(
-          'Nilai hasil konversi register, bukan hex mentah. '
-          'Polling tiap 1 detik.',
-          style: TextStyle(fontSize: 12, color: context.palette.muted),
-        ),
-        const SizedBox(height: 12),
-        ParameterGrid(profile: _profile, readings: _readings),
-        const SizedBox(height: 16),
+        const SizedBox(height: 9),
         FrameLogCard(lines: _frameLogLines),
       ],
     );
