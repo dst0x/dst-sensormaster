@@ -32,13 +32,14 @@ const _scanBaudRates = [9600, 4800, 19200, 38400, 115200, 2400];
 const _scanSlaveIdMax = 255;
 
 // Timeout probe menyesuaikan baud: frame tanya+jawab sekitar
-// 15 byte, ditambah jeda turnaround sensor. Slave diam di 9600
-// cukup ditunggu ~60 ms, jadi memindai 0-255 tetap efisien dan
-// sensor yang cocok ketemu di kombinasi awal.
+// 15 byte, ditambah jeda turnaround sensor lambat dan latensi
+// hub USB. Minimal 250 ms, baud rendah lebih lama, supaya sensor
+// lambat tetap ketemu. Scan tetap bisa dibatalkan dan temuan
+// tampil progresif, jadi menunggu lebih lama tidak mengunci UI.
 Duration _probeTimeout(int baudRate) {
   final frameMs = (15 * 10 * 1000 / baudRate).ceil();
-  final totalMs = frameMs + 45;
-  return Duration(milliseconds: totalMs < 60 ? 60 : totalMs);
+  final totalMs = frameMs * 2 + 180;
+  return Duration(milliseconds: totalMs < 250 ? 250 : totalMs);
 }
 
 // Kombinasi setting diurutkan dari yang paling sering di lapangan
