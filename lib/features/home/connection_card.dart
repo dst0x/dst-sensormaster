@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/core/transport/serial_transport.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
+import 'package:sensor_modbus/data/sensor_hierarchy.dart';
+import 'package:sensor_modbus/shared/icons/sensor_icons.dart';
 import 'package:sensor_modbus/shared/widgets/serial_setting_fields.dart';
 
 // Pilihan profil, port, dan setting serial sebelum menghubungkan.
@@ -56,14 +58,23 @@ class ConnectionCard extends StatefulWidget {
 class _ConnectionCardState extends State<ConnectionCard> {
   // Item dropdown 173 profil dibangun sekali, bukan tiap rebuild.
   String? _slaveIdError;
+  String? _category;
+  String? _type;
   List<DropdownMenuItem<SensorProfile>>? _profileItems;
   List<SensorProfile>? _profileItemsSource;
 
+  String get _activeCategory => _category ?? widget.profile.category;
+  String get _activeType =>
+      _type ?? sensorTypeOf(widget.profile.name, widget.profile.category);
+  List<SensorProfile> get _filteredProfiles =>
+      profilesIn(widget.profiles, _activeCategory, _activeType);
+
   List<DropdownMenuItem<SensorProfile>> get _items {
-    if (!identical(_profileItemsSource, widget.profiles)) {
-      _profileItemsSource = widget.profiles;
+    final filtered = _filteredProfiles;
+    if (!identical(_profileItemsSource, filtered)) {
+      _profileItemsSource = filtered;
       _profileItems = [
-        for (final candidate in widget.profiles)
+        for (final candidate in filtered)
           DropdownMenuItem(
             value: candidate,
             child: Text(
@@ -111,8 +122,75 @@ class _ConnectionCardState extends State<ConnectionCard> {
               ],
             ),
             const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final category in categoriesOf(widget.profiles))
+                  ChoiceChip(
+                    avatar: SensorIcon(
+                      glyphForCategory(category),
+                      size: 14,
+                      color: context.palette.accent,
+                    ),
+                    label: Text(category, style: const TextStyle(fontSize: 11)),
+                    selected: _activeCategory == category,
+                    selectedColor: context.palette.indicator,
+                    side: BorderSide(color: context.palette.border),
+                    onSelected: (_) {
+                      final types = typesOf(widget.profiles, category);
+                      setState(() {
+                        _category = category;
+                        _type = types.isEmpty ? null : types.first;
+                        _profileItemsSource = null;
+                      });
+                      final first = _filteredProfiles;
+                      if (first.isNotEmpty) {
+                        widget.onProfileChanged(first.first);
+                      }
+                    },
+                  ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final type in typesOf(widget.profiles, _activeCategory))
+                  ChoiceChip(
+                    avatar: SensorIcon(
+                      glyphForType(type),
+                      size: 14,
+                      color: context.palette.accent,
+                    ),
+                    label: Text(type, style: const TextStyle(fontSize: 11)),
+                    selected: _activeType == type,
+                    selectedColor: context.palette.indicator,
+                    side: BorderSide(color: context.palette.border),
+                    onSelected: (_) {
+                      setState(() {
+                        _type = type;
+                        _profileItemsSource = null;
+                      });
+                      final first = _filteredProfiles;
+                      if (first.isNotEmpty) {
+                        widget.onProfileChanged(first.first);
+                      }
+                    },
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
             DropdownButtonFormField<SensorProfile>(
-              initialValue: widget.profile,
+              key: ValueKey(
+                'profile-$_activeCategory-$_activeType-${widget.profile.id}',
+              ),
+              initialValue: _filteredProfiles.contains(widget.profile)
+                  ? widget.profile
+                  : (_filteredProfiles.isEmpty
+                        ? null
+                        : _filteredProfiles.first),
               isExpanded: true,
               decoration: const InputDecoration(labelText: 'Profil sensor'),
               items: _items,

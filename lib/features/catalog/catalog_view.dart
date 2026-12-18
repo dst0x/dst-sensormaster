@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/data/models/catalog_entry.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
+import 'package:sensor_modbus/data/sensor_hierarchy.dart';
 import 'package:sensor_modbus/features/catalog/custom_profile_dialog.dart';
+import 'package:sensor_modbus/shared/icons/sensor_icons.dart';
 
 class CatalogView extends StatefulWidget {
   final List<CatalogEntry> entries;
@@ -31,6 +33,7 @@ class CatalogView extends StatefulWidget {
 class _CatalogViewState extends State<CatalogView> {
   String _searchText = '';
   String _selectedCategory = 'Semua';
+  String _selectedType = 'Semua tipe';
   bool _sensorsOnly = true;
   Timer? _searchDebounce;
   List<CatalogEntry>? _visibleCache;
@@ -53,6 +56,10 @@ class _CatalogViewState extends State<CatalogView> {
           if (_sensorsOnly && !entry.isSensor) return false;
           if (_selectedCategory != 'Semua' &&
               entry.category != _selectedCategory) {
+            return false;
+          }
+          if (_selectedType != 'Semua tipe' &&
+              sensorTypeOf(entry.name, entry.category) != _selectedType) {
             return false;
           }
           return query.isEmpty || entry.searchText.contains(query);
@@ -217,8 +224,10 @@ class _CatalogViewState extends State<CatalogView> {
                     selected: _selectedCategory == category,
                     selectedColor: context.palette.indicator,
                     side: BorderSide(color: context.palette.border),
-                    onSelected: (_) =>
-                        _refilter(() => _selectedCategory = category),
+                    onSelected: (_) => _refilter(() {
+                      _selectedCategory = category;
+                      _selectedType = 'Semua tipe';
+                    }),
                   ),
                 FilterChip(
                   label: const Text(
@@ -230,6 +239,36 @@ class _CatalogViewState extends State<CatalogView> {
                   side: BorderSide(color: context.palette.border),
                   onSelected: (value) => _refilter(() => _sensorsOnly = value),
                 ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final type in [
+                  'Semua tipe',
+                  ...{
+                    for (final entry in widget.entries)
+                      if (_selectedCategory == 'Semua' ||
+                          entry.category == _selectedCategory)
+                        sensorTypeOf(entry.name, entry.category),
+                  }.toList()..sort(),
+                ])
+                  ChoiceChip(
+                    avatar: type == 'Semua tipe'
+                        ? null
+                        : SensorIcon(
+                            glyphForType(type),
+                            size: 15,
+                            color: context.palette.accent,
+                          ),
+                    label: Text(type, style: const TextStyle(fontSize: 12)),
+                    selected: _selectedType == type,
+                    selectedColor: context.palette.indicator,
+                    side: BorderSide(color: context.palette.border),
+                    onSelected: (_) => _refilter(() => _selectedType = type),
+                  ),
               ],
             ),
             const SizedBox(height: 10),
@@ -246,6 +285,7 @@ class _CatalogViewState extends State<CatalogView> {
   Widget _entryTile(CatalogEntry entry) {
     final details = [
       entry.category,
+      sensorTypeOf(entry.name, entry.category),
       if (entry.brand.isNotEmpty) entry.brand,
       if (entry.model.isNotEmpty) entry.model,
       if (entry.busInterface.isNotEmpty) entry.busInterface,
@@ -257,6 +297,11 @@ class _CatalogViewState extends State<CatalogView> {
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
+        leading: SensorIcon(
+          glyphForType(sensorTypeOf(entry.name, entry.category)),
+          size: 20,
+          color: context.palette.accent,
+        ),
         title: Text(
           entry.name,
           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),

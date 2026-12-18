@@ -4,6 +4,17 @@ Format mengikuti Keep a Changelog; versi mengikuti pubspec.
 
 ## Belum dirilis
 
+### Ditambahkan
+- Tab Kalibrasi: hierarki Kategori -> Tipe sensor -> Profil di
+  katalog, pemilih profil, dan kalibrasi. Baca/tulis FC06/FC16
+  dengan konfirmasi nilai lama -> baru hanya untuk register
+  terverifikasi (RIKA RK500-07 0x0050, Water Surface Evaporation
+  0x0202); Desun, MEC10, dan kanal Daruifuno/MCC200 ber-badge
+  Belum terverifikasi dan tulisnya nonaktif. Kalkulator kurva
+  tanah MEC10 dan dua titik kualitas air berjalan lokal.
+- Ikon garis tipis digambar sendiri per kategori, tipe sensor,
+  dan parameter.
+
 ### Diubah
 - Layout desktop tiga kolom: panel Konfigurasi pindah ke bawah
   profil di kolom kiri, debug frame di bawah panel parameter kanan,

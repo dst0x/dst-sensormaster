@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/core/modbus/register_codec.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
+import 'package:sensor_modbus/shared/icons/sensor_icons.dart';
 
 // Panel profil sensor gaya grid instrumen padat (desain 02):
 // header ringkas, tile parameter rapat, lalu strip register.
@@ -132,7 +133,13 @@ class _ParameterGridState extends State<ParameterGrid> {
             borderRadius: BorderRadius.circular(11),
             border: Border.all(color: palette.border),
           ),
-          child: Icon(Icons.sensors_outlined, size: 19, color: palette.accent),
+          child: Center(
+            child: SensorIcon(
+              glyphForCategory(widget.profile.category),
+              size: 19,
+              color: palette.accent,
+            ),
+          ),
         ),
         const SizedBox(width: 11),
         Expanded(
@@ -307,7 +314,17 @@ class _ParameterGridState extends State<ParameterGrid> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _tileLabel(context, parameter.name),
+          Row(
+            children: [
+              SensorIcon(
+                glyphForParameter(parameter.name, parameter.unit),
+                size: 14,
+                color: palette.accent,
+              ),
+              const SizedBox(width: 5),
+              Expanded(child: _tileLabel(context, parameter.name)),
+            ],
+          ),
           const SizedBox(height: 4),
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,

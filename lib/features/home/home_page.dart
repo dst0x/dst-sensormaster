@@ -11,9 +11,11 @@ import 'package:sensor_modbus/core/transport/serial_transport.dart';
 import 'package:sensor_modbus/core/transport/simulation_transport.dart';
 import 'package:sensor_modbus/core/transport/transport_factory.dart';
 import 'package:sensor_modbus/data/builtin/builtin_profiles.dart';
+import 'package:sensor_modbus/data/models/calibration.dart';
 import 'package:sensor_modbus/data/models/catalog_entry.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
 import 'package:sensor_modbus/data/sensor_assets.dart';
+import 'package:sensor_modbus/features/calibration/calibration_page.dart';
 import 'package:sensor_modbus/features/catalog/catalog_view.dart';
 import 'package:sensor_modbus/features/catalog/custom_profile_dialog.dart';
 import 'package:sensor_modbus/features/config/config_form.dart';
@@ -779,6 +781,50 @@ class _HomePageState extends State<HomePage> {
     return confirmed == true;
   }
 
+  Future<List<int>> _readCalibrationField(CalibrationField field) async {
+    final transport = _transport;
+    if (!_connected || transport == null || field.address == null) {
+      throw ModbusException('Hubungkan sensor dulu untuk membaca kalibrasi.');
+    }
+    final request = ModbusFrame.readRegisters(
+      _slaveId,
+      _profile.function,
+      field.address!,
+      field.registerCount,
+    );
+    _logFrame('TX kalibrasi ${field.name}: ${ModbusFrame.hex(request)}');
+    final response = await _onBus(() => transport.transact(request));
+    _logFrame('RX ${ModbusFrame.hex(response)}');
+    return parseRegisterResponse(response, expectedSlaveId: _slaveId).registers;
+  }
+
+  Future<void> _writeCalibrationField(
+    CalibrationField field,
+    List<int> values,
+  ) async {
+    final transport = _transport;
+    if (!_connected || transport == null || field.address == null) {
+      throw ModbusException('Hubungkan sensor dulu untuk menulis kalibrasi.');
+    }
+    if (!field.writable || !field.verified) {
+      throw ModbusException(
+        'Register kalibrasi ${field.name} belum terverifikasi.',
+      );
+    }
+    final request = values.length == 1
+        ? ModbusFrame.writeRegister(_slaveId, field.address!, values.first)
+        : ModbusFrame.writeRegisters(_slaveId, field.address!, values);
+    _logFrame('TX kalibrasi ${field.name}: ${ModbusFrame.hex(request)}');
+    final response = await _onBus(() => transport.transact(request));
+    _logFrame('RX ${ModbusFrame.hex(response)}');
+    if (response.length < 4 ||
+        response[0] != _slaveId ||
+        !ModbusCrc.isValid(response) ||
+        response[1] & 0x80 != 0) {
+      throw ModbusException('Sensor menolak tulis kalibrasi.');
+    }
+  }
+
   void _showMessage(String message) {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
@@ -800,6 +846,7 @@ class _HomePageState extends State<HomePage> {
       'Baca Sensor',
       'Auto-Scan',
       'Konfigurasi',
+      'Kalibrasi',
       'Katalog & Profil',
     ];
     // Hanya halaman aktif yang dibangun; katalog 427 entri tidak
@@ -820,7 +867,15 @@ class _HomePageState extends State<HomePage> {
         connectionCard: _connectionCard(),
       ),
       2 => _configPage(),
-      3 => _catalogPage(),
+      3 => CalibrationPage(
+        profiles: _allProfiles,
+        profile: _profile,
+        onProfileChanged: _selectProfile,
+        connected: _connected,
+        onReadField: _readCalibrationField,
+        onWriteField: _writeCalibrationField,
+      ),
+      4 => _catalogPage(),
       _ => _monitorPage(),
     };
     return Scaffold(
@@ -894,6 +949,10 @@ class _HomePageState extends State<HomePage> {
                 GlassNavItem(icon: Icons.radar_outlined, label: 'Scan'),
                 GlassNavItem(icon: Icons.tune_outlined, label: 'Konfigurasi'),
                 GlassNavItem(
+                  icon: Icons.center_focus_strong_outlined,
+                  label: 'Kalibrasi',
+                ),
+                GlassNavItem(
                   icon: Icons.library_books_outlined,
                   label: 'Katalog',
                 ),
@@ -941,6 +1000,7 @@ class _HomePageState extends State<HomePage> {
       (Icons.monitor_heart_outlined, 'Baca Sensor'),
       (Icons.radar_outlined, 'Auto-Scan'),
       (Icons.tune_outlined, 'Konfigurasi'),
+      (Icons.center_focus_strong_outlined, 'Kalibrasi'),
       (Icons.library_books_outlined, 'Katalog & Profil'),
     ];
     return Container(
