@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/data/models/catalog_entry.dart';
@@ -30,44 +32,70 @@ class _CatalogViewState extends State<CatalogView> {
   String _searchText = '';
   String _selectedCategory = 'Semua';
   bool _sensorsOnly = true;
+  Timer? _searchDebounce;
+  List<CatalogEntry>? _visibleCache;
+  List<String>? _categoriesCache;
 
+  @override
+  void dispose() {
+    _searchDebounce?.cancel();
+    super.dispose();
+  }
+
+  // Hasil filter dan daftar kategori dicache; dihitung ulang hanya
+  // saat pencarian, kategori, atau data katalog berubah.
   List<CatalogEntry> get _visibleEntries {
+    final cached = _visibleCache;
+    if (cached != null) return cached;
     final query = _searchText.toLowerCase();
-    return widget.entries.where((entry) {
-      if (_sensorsOnly && !entry.isSensor) return false;
-      if (_selectedCategory != 'Semua' && entry.category != _selectedCategory) {
-        return false;
-      }
-      if (query.isEmpty) return true;
-      final haystack =
-          '${entry.name} ${entry.brand} ${entry.model} ${entry.fileName}'
-              .toLowerCase();
-      return haystack.contains(query);
-    }).toList();
+    final visible = widget.entries
+        .where((entry) {
+          if (_sensorsOnly && !entry.isSensor) return false;
+          if (_selectedCategory != 'Semua' &&
+              entry.category != _selectedCategory) {
+            return false;
+          }
+          return query.isEmpty || entry.searchText.contains(query);
+        })
+        .toList(growable: false);
+    return _visibleCache = visible;
+  }
+
+  List<String> get _categories => _categoriesCache ??= [
+    'Semua',
+    ...{for (final entry in widget.entries) entry.category},
+  ];
+
+  void _refilter(VoidCallback change) {
+    setState(() {
+      change();
+      _visibleCache = null;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final visible = _visibleEntries;
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        _readyProfilesCard(),
-        const SizedBox(height: 16),
-        _catalogSearchCard(visible.length),
-        const SizedBox(height: 12),
-        // Katalognya 427 entri; render 200 pertama saja biar scroll
-        // tidak berat, sisanya lewat pencarian.
-        ...visible.take(200).map(_entryTile),
-        if (visible.length > 200)
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Text(
-              'Menampilkan 200 pertama, persempit pencarian untuk '
-              'melihat sisanya.',
-              style: TextStyle(fontSize: 12, color: context.palette.muted),
-            ),
+    // SliverList.builder: tile katalog yang dibangun hanya yang
+    // terlihat di layar, bukan 427 sekaligus.
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          sliver: SliverToBoxAdapter(child: _readyProfilesCard()),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+          sliver: SliverToBoxAdapter(child: _catalogSearchCard(visible.length)),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          sliver: SliverList.builder(
+            itemCount: visible.length,
+            itemBuilder: (context, index) => _entryTile(visible[index]),
           ),
+        ),
+        const SliverToBoxAdapter(child: SizedBox(height: 96)),
       ],
     );
   }
@@ -88,22 +116,27 @@ class _CatalogViewState extends State<CatalogView> {
               ),
             ),
             const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: widget.profiles
-                  .map(
-                    (profile) => ActionChip(
-                      label: Text(
-                        profile.name,
-                        style: const TextStyle(fontSize: 12),
-                      ),
-                      backgroundColor: context.palette.indicator,
-                      side: BorderSide(color: context.palette.border),
-                      onPressed: () => widget.onUseProfile(profile),
+            // Chip profil digeser horizontal dan dibangun lazy,
+            // tidak 173 chip sekaligus dalam Wrap.
+            SizedBox(
+              height: 40,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: widget.profiles.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final profile = widget.profiles[index];
+                  return ActionChip(
+                    label: Text(
+                      profile.name,
+                      style: const TextStyle(fontSize: 12),
                     ),
-                  )
-                  .toList(),
+                    backgroundColor: context.palette.indicator,
+                    side: BorderSide(color: context.palette.border),
+                    onPressed: () => widget.onUseProfile(profile),
+                  );
+                },
+              ),
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
@@ -124,10 +157,7 @@ class _CatalogViewState extends State<CatalogView> {
   }
 
   Widget _catalogSearchCard(int visibleCount) {
-    final categories = [
-      'Semua',
-      ...{for (final entry in widget.entries) entry.category},
-    ];
+    final categories = _categories;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -166,7 +196,15 @@ class _CatalogViewState extends State<CatalogView> {
                   borderSide: BorderSide(color: context.palette.border),
                 ),
               ),
-              onChanged: (text) => setState(() => _searchText = text),
+              onChanged: (text) {
+                // Tunggu ketikan berhenti sebentar sebelum
+                // memfilter 427 entri.
+                _searchDebounce?.cancel();
+                _searchDebounce = Timer(
+                  const Duration(milliseconds: 200),
+                  () => _refilter(() => _searchText = text),
+                );
+              },
             ),
             const SizedBox(height: 10),
             Wrap(
@@ -180,7 +218,7 @@ class _CatalogViewState extends State<CatalogView> {
                     selectedColor: context.palette.indicator,
                     side: BorderSide(color: context.palette.border),
                     onSelected: (_) =>
-                        setState(() => _selectedCategory = category),
+                        _refilter(() => _selectedCategory = category),
                   ),
                 FilterChip(
                   label: const Text(
@@ -190,7 +228,7 @@ class _CatalogViewState extends State<CatalogView> {
                   selected: _sensorsOnly,
                   selectedColor: context.palette.indicator,
                   side: BorderSide(color: context.palette.border),
-                  onSelected: (value) => setState(() => _sensorsOnly = value),
+                  onSelected: (value) => _refilter(() => _sensorsOnly = value),
                 ),
               ],
             ),

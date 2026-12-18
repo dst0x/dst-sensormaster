@@ -34,6 +34,10 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            // APK release lebih ramping: kode dan resource yang
+            // tidak terpakai dibuang R8.
+            isMinifyEnabled = true
+            isShrinkResources = true
         }
     }
 }

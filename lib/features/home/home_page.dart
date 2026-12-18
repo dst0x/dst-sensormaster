@@ -70,12 +70,14 @@ class _HomePageState extends State<HomePage> {
   bool _connected = false;
   Timer? _pollTimer;
   bool _reading = false;
-  final Map<String, double> _readings = {};
+  // Nilai polling dan log frame lewat notifier: yang rebuild hanya
+  // grid parameter dan kartu debug, bukan seluruh halaman.
+  final _readings = ValueNotifier<Map<String, double>>(const {});
+  final _frameLogLines = ValueNotifier<List<String>>(const []);
+  final _lastReadAt = ValueNotifier<DateTime?>(null);
   String _statusText =
       'Belum terhubung. Pilih profil, lalu Hubungkan '
       '(mode Simulasi bisa dicoba tanpa hardware).';
-  final List<String> _frameLog = [];
-  DateTime? _lastReadAt;
 
   bool _scanning = false;
   bool _hasScanned = false;
@@ -83,7 +85,9 @@ class _HomePageState extends State<HomePage> {
   final List<String> _scanMessages = [];
   final List<DetectedSensor> _detectedSensors = [];
 
-  List<SensorProfile> get _allProfiles => [
+  List<SensorProfile>? _allProfilesCache;
+
+  List<SensorProfile> get _allProfiles => _allProfilesCache ??= [
     ...builtinProfiles,
     ..._extractedProfiles,
     ..._customProfiles,
@@ -103,6 +107,9 @@ class _HomePageState extends State<HomePage> {
   @override
   void dispose() {
     _pollTimer?.cancel();
+    _readings.dispose();
+    _frameLogLines.dispose();
+    _lastReadAt.dispose();
     _transport?.close();
     super.dispose();
   }
@@ -110,7 +117,10 @@ class _HomePageState extends State<HomePage> {
   Future<void> _loadExtractedProfiles() async {
     try {
       final profiles = await _assets.loadExtractedProfiles();
-      setState(() => _extractedProfiles = profiles);
+      setState(() {
+        _extractedProfiles = profiles;
+        _allProfilesCache = null;
+      });
       _logFrame('${profiles.length} profil hasil ekstraksi datasheet dimuat.');
     } catch (error) {
       _logFrame('Profil ekstraksi gagal dimuat: $error');
@@ -131,13 +141,13 @@ class _HomePageState extends State<HomePage> {
 
   void _logFrame(String line) {
     if (!mounted) return;
-    setState(() {
-      _frameLog.insert(
-        0,
-        '${DateTime.now().toString().substring(11, 19)}  $line',
-      );
-      if (_frameLog.length > _maxFrameLogLines) _frameLog.removeLast();
-    });
+    final lines = [
+      '${DateTime.now().toString().substring(11, 19)}  $line',
+      ..._frameLogLines.value,
+    ];
+    _frameLogLines.value = lines.length > _maxFrameLogLines
+        ? lines.sublist(0, _maxFrameLogLines)
+        : lines;
   }
 
   SerialTransport _transportForMode() {
@@ -168,7 +178,7 @@ class _HomePageState extends State<HomePage> {
         profile.defaultParity,
         profile.defaultStopBits,
       );
-      _readings.clear();
+      _readings.value = const {};
       _virtualSensor = SimulationTransport(profile);
     });
   }
@@ -208,6 +218,8 @@ class _HomePageState extends State<HomePage> {
     if (!_connected || _reading || transport == null) return;
     _reading = true;
     try {
+      final values = <String, double>{};
+      final logLines = <String>[];
       for (final parameter in _profile.parameters) {
         final request = ModbusFrame.readRegisters(
           _slaveId,
@@ -220,7 +232,7 @@ class _HomePageState extends State<HomePage> {
           response,
           expectedSlaveId: _slaveId,
         );
-        _readings[parameter.name] = decodeRegister(
+        values[parameter.name] = decodeRegister(
           parsed.registers,
           parameter.type,
           parameter.scale,
@@ -228,14 +240,20 @@ class _HomePageState extends State<HomePage> {
           wordSwap: parameter.wordSwap,
           byteSwap: parameter.byteSwap,
         );
-        _logFrame('RX ${parameter.name}: ${ModbusFrame.hex(response)}');
+        logLines.add('RX ${parameter.name}: ${ModbusFrame.hex(response)}');
       }
-      setState(() {
-        _lastReadAt = DateTime.now();
-        _statusText =
-            'Membaca ${_profile.name}, slave $_slaveId, '
-            '${_serialSettings.label}${_simulation ? ' (simulasi)' : ''}.';
-      });
+      _readings.value = values;
+      for (final line in logLines) {
+        _logFrame(line);
+      }
+      _lastReadAt.value = DateTime.now();
+      final status =
+          'Membaca ${_profile.name}, slave $_slaveId, '
+          '${_serialSettings.label}${_simulation ? ' (simulasi)' : ''}.';
+      // Status sama tiap polling; setState hanya bila berubah.
+      if (status != _statusText && mounted) {
+        setState(() => _statusText = status);
+      }
     } catch (error) {
       setState(() => _statusText = 'Baca gagal: $error');
       _logFrame('ERR $error');
@@ -385,7 +403,7 @@ class _HomePageState extends State<HomePage> {
       if (detected.profile != null) _profile = detected.profile!;
       _slaveId = detected.slaveId;
       _serialSettings = detected.settings;
-      _readings.clear();
+      _readings.value = const {};
       _selectedTab = 0;
       if (_simulation) _virtualSensor = SimulationTransport(_profile);
     });
@@ -471,9 +489,10 @@ class _HomePageState extends State<HomePage> {
       'Konfigurasi',
       'Katalog & Profil',
     ];
-    final pages = [
-      _monitorPage(),
-      ScanPage(
+    // Hanya halaman aktif yang dibangun; katalog 427 entri tidak
+    // ikut dibangun saat pengguna di tab Pantau.
+    final page = switch (_selectedTab) {
+      1 => ScanPage(
         profileName: _profile.name,
         simulationNote: _simulation
             ? ' (mode simulasi: sensor virtual slave '
@@ -486,10 +505,14 @@ class _HomePageState extends State<HomePage> {
         onStartScan: _scan,
         connectionCard: _connectionCard(),
       ),
-      _configPage(),
-      _catalogPage(),
-    ];
+      2 => _configPage(),
+      3 => _catalogPage(),
+      _ => _monitorPage(),
+    };
     return Scaffold(
+      // Konten mengalir di belakang navbar kaca; padding bawah
+      // tiap halaman menjaga isi terakhir tidak tertutup bar.
+      extendBody: !wide,
       appBar: AppBar(
         backgroundColor: context.palette.background,
         foregroundColor: context.palette.ink,
@@ -565,7 +588,7 @@ class _HomePageState extends State<HomePage> {
                 ),
               ],
             ),
-          Expanded(child: pages[_selectedTab]),
+          Expanded(child: page),
         ],
       ),
       bottomNavigationBar: wide
@@ -619,7 +642,7 @@ class _HomePageState extends State<HomePage> {
 
   Widget _monitorPage() {
     return ListView(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 110),
       children: [
         DetectedSensorsCard(
           scanning: _scanning,
@@ -649,7 +672,7 @@ class _HomePageState extends State<HomePage> {
         const SizedBox(height: 12),
         ParameterGrid(profile: _profile, readings: _readings),
         const SizedBox(height: 16),
-        FrameLogCard(lines: _frameLog),
+        FrameLogCard(lines: _frameLogLines),
       ],
     );
   }
@@ -682,7 +705,10 @@ class _HomePageState extends State<HomePage> {
         _virtualSensor = SimulationTransport(profile);
         _selectedTab = 0;
       }),
-      onAddCustom: (profile) => setState(() => _customProfiles.add(profile)),
+      onAddCustom: (profile) => setState(() {
+        _customProfiles.add(profile);
+        _allProfilesCache = null;
+      }),
       onCompleteEntry: (entry) async {
         final profile = await showDialog<SensorProfile>(
           context: context,
@@ -694,6 +720,7 @@ class _HomePageState extends State<HomePage> {
         if (profile == null) return;
         setState(() {
           _customProfiles.add(profile);
+          _allProfilesCache = null;
           _profile = profile;
           _virtualSensor = SimulationTransport(profile);
           _selectedTab = 0;

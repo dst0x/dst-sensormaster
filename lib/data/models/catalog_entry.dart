@@ -11,6 +11,9 @@ class CatalogEntry {
   final String fileName;
   final bool isSensor;
 
+  // Teks pencarian dihitung sekali saat parsing, bukan tiap ketikan.
+  final String searchText;
+
   // File lain untuk sensor yang sama, duplikatnya digabung ke sini.
   final List<String> files;
 
@@ -25,6 +28,7 @@ class CatalogEntry {
     this.fileName = '',
     this.isSensor = true,
     this.files = const [],
+    this.searchText = '',
   });
 
   factory CatalogEntry.fromJson(Map<String, dynamic> json) => CatalogEntry(
@@ -38,5 +42,9 @@ class CatalogEntry {
     fileName: json['fileName'] as String? ?? '',
     isSensor: json['sensor'] == true,
     files: (json['files'] as List? ?? []).map((file) => '$file').toList(),
+    searchText:
+        '${json['name'] ?? ''} ${json['brand'] ?? ''} '
+                '${json['model'] ?? ''} ${json['fileName'] ?? ''}'
+            .toLowerCase(),
   );
 }

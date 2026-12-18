@@ -49,7 +49,7 @@ class _ConfigFormState extends State<ConfigForm> {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 110),
       children: [
         Card(
           child: Padding(

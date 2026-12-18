@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/core/modbus/register_codec.dart';
@@ -7,7 +8,7 @@ import 'package:sensor_modbus/data/models/sensor_profile.dart';
 // satuan. Hex mentahnya ada di kartu debug, bukan di sini.
 class ParameterGrid extends StatelessWidget {
   final SensorProfile profile;
-  final Map<String, double> readings;
+  final ValueListenable<Map<String, double>> readings;
 
   const ParameterGrid({
     super.key,
@@ -17,6 +18,15 @@ class ParameterGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Hanya grid ini yang rebuild saat nilai polling berubah,
+    // bukan seluruh halaman.
+    return ValueListenableBuilder<Map<String, double>>(
+      valueListenable: readings,
+      builder: (context, values, _) => _grid(context, values),
+    );
+  }
+
+  Widget _grid(BuildContext context, Map<String, double> values) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final columns = constraints.maxWidth > 900
@@ -32,15 +42,19 @@ class ParameterGrid extends StatelessWidget {
           mainAxisSpacing: 8,
           childAspectRatio: 1.9,
           children: profile.parameters
-              .map((parameter) => _parameterCard(context, parameter))
+              .map((parameter) => _parameterCard(context, parameter, values))
               .toList(),
         );
       },
     );
   }
 
-  Widget _parameterCard(BuildContext context, SensorParameter parameter) {
-    final reading = readings[parameter.name];
+  Widget _parameterCard(
+    BuildContext context,
+    SensorParameter parameter,
+    Map<String, double> values,
+  ) {
+    final reading = values[parameter.name];
     final registerHex = parameter.address
         .toRadixString(16)
         .padLeft(4, '0')

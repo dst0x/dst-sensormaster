@@ -32,36 +32,50 @@ class GlassNavBar extends StatelessWidget {
       alpha: dark ? 0.08 : 0.05,
     );
     final edge = (dark ? Colors.white : Colors.black).withValues(alpha: 0.18);
+    // Center horizontal dan naik dari tepi bawah supaya tidak
+    // menempel gesture bar. RepaintBoundary mengisolasi blur kaca
+    // dari repaint konten di belakangnya.
     return SafeArea(
       top: false,
+      minimum: const EdgeInsets.only(bottom: 10),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(999),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-            child: Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: glass,
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: edge),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: dark ? 0.35 : 0.12),
-                    blurRadius: 24,
-                    offset: const Offset(0, 8),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 18),
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          heightFactor: 1,
+          child: RepaintBoundary(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: BackdropFilter(
+                // Sigma 12 cukup untuk efek kaca dan jauh lebih
+                // murah daripada 18 di GPU kelas bawah.
+                filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                child: Container(
+                  padding: const EdgeInsets.all(7),
+                  decoration: BoxDecoration(
+                    color: glass,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: edge),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(
+                          alpha: dark ? 0.35 : 0.12,
+                        ),
+                        blurRadius: 24,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var index = 0; index < items.length; index++) ...[
-                    if (index > 0) const SizedBox(width: 4),
-                    _navItem(context, index, palette, dark),
-                  ],
-                ],
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var index = 0; index < items.length; index++) ...[
+                        if (index > 0) const SizedBox(width: 5),
+                        _navItem(context, index, palette, dark),
+                      ],
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
@@ -101,25 +115,25 @@ class GlassNavBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         onTap: () => onSelected(index),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 220),
+          duration: const Duration(milliseconds: 180),
           curve: Curves.easeOut,
-          height: 44,
-          padding: EdgeInsets.symmetric(horizontal: selected ? 16 : 12),
+          height: 50,
+          padding: EdgeInsets.symmetric(horizontal: selected ? 18 : 14),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 item.icon,
-                size: 20,
+                size: 22,
                 color: selected ? activeInk : palette.ink,
               ),
               if (selected) ...[
-                const SizedBox(width: 7),
+                const SizedBox(width: 8),
                 Text(
                   item.label,
                   style: TextStyle(
                     color: activeInk,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

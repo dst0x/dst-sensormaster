@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/core/transport/serial_transport.dart';
@@ -7,7 +8,7 @@ import 'package:sensor_modbus/shared/widgets/serial_setting_fields.dart';
 // Pilihan profil, port, dan setting serial sebelum menghubungkan.
 // State-nya dipegang HomePage; kartu ini hanya menampilkan dan
 // meneruskan perubahan.
-class ConnectionCard extends StatelessWidget {
+class ConnectionCard extends StatefulWidget {
   final List<SensorProfile> profiles;
   final SensorProfile profile;
   final void Function(SensorProfile) onProfileChanged;
@@ -24,7 +25,7 @@ class ConnectionCard extends StatelessWidget {
   final VoidCallback onConnectToggle;
   final VoidCallback onRefreshPorts;
   final String statusText;
-  final DateTime? lastReadAt;
+  final ValueListenable<DateTime?> lastReadAt;
 
   const ConnectionCard({
     super.key,
@@ -46,6 +47,34 @@ class ConnectionCard extends StatelessWidget {
     required this.statusText,
     required this.lastReadAt,
   });
+
+  @override
+  State<ConnectionCard> createState() => _ConnectionCardState();
+}
+
+class _ConnectionCardState extends State<ConnectionCard> {
+  // Item dropdown 173 profil dibangun sekali, bukan tiap rebuild.
+  List<DropdownMenuItem<SensorProfile>>? _profileItems;
+  List<SensorProfile>? _profileItemsSource;
+
+  List<DropdownMenuItem<SensorProfile>> get _items {
+    if (!identical(_profileItemsSource, widget.profiles)) {
+      _profileItemsSource = widget.profiles;
+      _profileItems = [
+        for (final candidate in widget.profiles)
+          DropdownMenuItem(
+            value: candidate,
+            child: Text(
+              candidate.sku.isEmpty
+                  ? candidate.name
+                  : '${candidate.name} · ${candidate.sku}',
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+      ];
+    }
+    return _profileItems!;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,47 +102,35 @@ class ConnectionCard extends StatelessWidget {
                 const Spacer(),
                 const Text('Simulasi', style: const TextStyle(fontSize: 13)),
                 Switch(
-                  value: simulation,
+                  value: widget.simulation,
                   activeThumbColor: context.palette.accent,
-                  onChanged: onSimulationChanged,
+                  onChanged: widget.onSimulationChanged,
                 ),
               ],
             ),
             const SizedBox(height: 8),
             DropdownButtonFormField<SensorProfile>(
-              initialValue: profile,
+              initialValue: widget.profile,
               isExpanded: true,
               decoration: const InputDecoration(labelText: 'Profil sensor'),
-              items: profiles
-                  .map(
-                    (candidate) => DropdownMenuItem(
-                      value: candidate,
-                      child: Text(
-                        candidate.sku.isEmpty
-                            ? candidate.name
-                            : '${candidate.name} · ${candidate.sku}',
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  )
-                  .toList(),
+              items: _items,
               onChanged: (selected) {
-                if (selected != null) onProfileChanged(selected);
+                if (selected != null) widget.onProfileChanged(selected);
               },
             ),
             const SizedBox(height: 6),
             Text(
-              profile.verify.label,
+              widget.profile.verify.label,
               style: TextStyle(
                 fontSize: 12,
-                color: profile.verify == VerifyStatus.belum
+                color: widget.profile.verify == VerifyStatus.belum
                     ? context.palette.accent
                     : context.palette.muted,
               ),
             ),
-            if (profile.note.isNotEmpty)
+            if (widget.profile.note.isNotEmpty)
               Text(
-                profile.note,
+                widget.profile.note,
                 style: TextStyle(fontSize: 12, color: context.palette.muted),
               ),
             const SizedBox(height: 12),
@@ -124,53 +141,59 @@ class ConnectionCard extends StatelessWidget {
                 SizedBox(
                   width: 210,
                   child: DropdownButtonFormField<String>(
-                    initialValue: selectedPort,
+                    initialValue: widget.selectedPort,
                     isExpanded: true,
                     decoration: InputDecoration(
-                      labelText: simulation ? 'Port' : 'Port serial / USB',
+                      labelText: widget.simulation
+                          ? 'Port'
+                          : 'Port serial / USB',
                     ),
-                    items: ports
+                    items: widget.ports
                         .map(
                           (port) =>
                               DropdownMenuItem(value: port, child: Text(port)),
                         )
                         .toList(),
-                    onChanged: onPortChanged,
+                    onChanged: widget.onPortChanged,
                   ),
                 ),
                 SizedBox(
                   width: 110,
                   child: TextFormField(
-                    key: ValueKey('slave-$slaveId'),
-                    initialValue: '$slaveId',
+                    key: ValueKey('slave-${widget.slaveId}'),
+                    initialValue: '${widget.slaveId}',
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(labelText: 'Slave ID'),
                     onChanged: (text) {
                       final parsed = int.tryParse(text);
-                      if (parsed != null) onSlaveIdChanged(parsed);
+                      if (parsed != null) widget.onSlaveIdChanged(parsed);
                     },
                   ),
                 ),
                 SizedBox(
                   width: 130,
                   child: BaudRateField(
-                    baudRate: settings.baudRate,
+                    baudRate: widget.settings.baudRate,
                     label: 'Baud rate',
-                    onChanged: (rate) => onSettingsChanged(
-                      SerialSettings(rate, settings.parity, settings.stopBits),
+                    onChanged: (rate) => widget.onSettingsChanged(
+                      SerialSettings(
+                        rate,
+                        widget.settings.parity,
+                        widget.settings.stopBits,
+                      ),
                     ),
                   ),
                 ),
                 SizedBox(
                   width: 110,
                   child: ParityField(
-                    parity: settings.parity,
+                    parity: widget.settings.parity,
                     label: 'Parity',
-                    onChanged: (parity) => onSettingsChanged(
+                    onChanged: (parity) => widget.onSettingsChanged(
                       SerialSettings(
-                        settings.baudRate,
+                        widget.settings.baudRate,
                         parity,
-                        settings.stopBits,
+                        widget.settings.stopBits,
                       ),
                     ),
                   ),
@@ -178,12 +201,12 @@ class ConnectionCard extends StatelessWidget {
                 SizedBox(
                   width: 110,
                   child: StopBitsField(
-                    stopBits: settings.stopBits,
+                    stopBits: widget.settings.stopBits,
                     label: 'Stop bit',
-                    onChanged: (stopBits) => onSettingsChanged(
+                    onChanged: (stopBits) => widget.onSettingsChanged(
                       SerialSettings(
-                        settings.baudRate,
-                        settings.parity,
+                        widget.settings.baudRate,
+                        widget.settings.parity,
                         stopBits,
                       ),
                     ),
@@ -195,16 +218,18 @@ class ConnectionCard extends StatelessWidget {
             Row(
               children: [
                 FilledButton.icon(
-                  onPressed: onConnectToggle,
+                  onPressed: widget.onConnectToggle,
                   icon: Icon(
-                    connected ? Icons.link_off_outlined : Icons.link_outlined,
+                    widget.connected
+                        ? Icons.link_off_outlined
+                        : Icons.link_outlined,
                     size: 18,
                   ),
-                  label: Text(connected ? 'Putuskan' : 'Hubungkan'),
+                  label: Text(widget.connected ? 'Putuskan' : 'Hubungkan'),
                 ),
                 const SizedBox(width: 10),
                 OutlinedButton.icon(
-                  onPressed: onRefreshPorts,
+                  onPressed: widget.onRefreshPorts,
                   icon: const Icon(Icons.refresh_outlined, size: 18),
                   label: const Text('Muat ulang port'),
                 ),
@@ -212,15 +237,22 @@ class ConnectionCard extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              statusText,
+              widget.statusText,
               style: TextStyle(fontSize: 13, color: context.palette.muted),
             ),
-            if (lastReadAt != null)
-              Text(
-                'Terakhir dibaca '
-                '${lastReadAt.toString().substring(11, 19)}',
-                style: TextStyle(fontSize: 12, color: context.palette.muted),
-              ),
+            ValueListenableBuilder<DateTime?>(
+              valueListenable: widget.lastReadAt,
+              builder: (context, lastRead, _) => lastRead == null
+                  ? const SizedBox.shrink()
+                  : Text(
+                      'Terakhir dibaca '
+                      '${lastRead.toString().substring(11, 19)}',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: context.palette.muted,
+                      ),
+                    ),
+            ),
           ],
         ),
       ),
