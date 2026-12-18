@@ -6,6 +6,7 @@ import 'package:sensor_modbus/core/transport/serial_transport.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
 import 'package:sensor_modbus/data/sensor_hierarchy.dart';
 import 'package:sensor_modbus/shared/icons/sensor_icons.dart';
+import 'package:sensor_modbus/shared/widgets/chip_scroll_row.dart';
 import 'package:sensor_modbus/shared/widgets/serial_setting_fields.dart';
 
 // Pilihan profil, port, dan setting serial sebelum menghubungkan.
@@ -58,6 +59,7 @@ class ConnectionCard extends StatefulWidget {
 class _ConnectionCardState extends State<ConnectionCard> {
   // Item dropdown 173 profil dibangun sekali, bukan tiap rebuild.
   String? _slaveIdError;
+  bool _noteExpanded = false;
   String? _category;
   String? _type;
   List<DropdownMenuItem<SensorProfile>>? _profileItems;
@@ -90,10 +92,17 @@ class _ConnectionCardState extends State<ConnectionCard> {
   }
 
   @override
+  void didUpdateWidget(ConnectionCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.profile.id != widget.profile.id) _noteExpanded = false;
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Card(
+      margin: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -122,12 +131,12 @@ class _ConnectionCardState extends State<ConnectionCard> {
               ],
             ),
             const SizedBox(height: 8),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
+            ChipScrollRow(
               children: [
                 for (final category in categoriesOf(widget.profiles))
                   ChoiceChip(
+                    visualDensity: VisualDensity.compact,
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     avatar: SensorIcon(
                       glyphForCategory(category),
                       size: 14,
@@ -153,12 +162,12 @@ class _ConnectionCardState extends State<ConnectionCard> {
               ],
             ),
             const SizedBox(height: 6),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
+            ChipScrollRow(
               children: [
                 for (final type in typesOf(widget.profiles, _activeCategory))
                   ChoiceChip(
+                    visualDensity: VisualDensity.compact,
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     avatar: SensorIcon(
                       glyphForType(type),
                       size: 14,
@@ -199,21 +208,50 @@ class _ConnectionCardState extends State<ConnectionCard> {
               },
             ),
             const SizedBox(height: 6),
-            Text(
-              widget.profile.verify.label,
-              style: TextStyle(
-                fontSize: 12,
-                color: widget.profile.verify == VerifyStatus.belum
-                    ? context.palette.accent
-                    : context.palette.muted,
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    widget.profile.verify.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: widget.profile.verify == VerifyStatus.belum
+                          ? context.palette.accent
+                          : context.palette.muted,
+                    ),
+                  ),
+                ),
+                if (widget.profile.note.isNotEmpty)
+                  TextButton(
+                    onPressed: () =>
+                        setState(() => _noteExpanded = !_noteExpanded),
+                    style: TextButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    child: Text(
+                      _noteExpanded ? 'Sembunyikan' : 'Detail sumber',
+                      style: const TextStyle(fontSize: 11.5),
+                    ),
+                  ),
+              ],
             ),
-            if (widget.profile.note.isNotEmpty)
+            if (widget.profile.note.isNotEmpty) ...[
+              const SizedBox(height: 2),
               Text(
                 widget.profile.note,
-                style: TextStyle(fontSize: 12, color: context.palette.muted),
+                maxLines: _noteExpanded ? null : 1,
+                overflow: _noteExpanded
+                    ? TextOverflow.visible
+                    : TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 11.5, color: context.palette.muted),
               ),
-            const SizedBox(height: 12),
+            ],
+            const SizedBox(height: 10),
             LayoutBuilder(
               builder: (context, constraints) {
                 // Kolom kiri desktop sempit: field menyesuaikan
@@ -316,25 +354,32 @@ class _ConnectionCardState extends State<ConnectionCard> {
                 );
               },
             ),
-            const SizedBox(height: 14),
-            Wrap(
-              spacing: 10,
-              runSpacing: 10,
+            const SizedBox(height: 12),
+            Row(
               children: [
-                FilledButton.icon(
-                  onPressed: widget.onConnectToggle,
-                  icon: Icon(
-                    widget.connected
-                        ? Icons.link_off_outlined
-                        : Icons.link_outlined,
-                    size: 18,
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: widget.onConnectToggle,
+                    icon: Icon(
+                      widget.connected
+                          ? Icons.link_off_outlined
+                          : Icons.link_outlined,
+                      size: 18,
+                    ),
+                    label: Text(widget.connected ? 'Putuskan' : 'Hubungkan'),
                   ),
-                  label: Text(widget.connected ? 'Putuskan' : 'Hubungkan'),
                 ),
-                OutlinedButton.icon(
-                  onPressed: widget.onRefreshPorts,
-                  icon: const Icon(Icons.refresh_outlined, size: 18),
-                  label: const Text('Muat ulang port'),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: widget.onRefreshPorts,
+                    icon: const Icon(Icons.refresh_outlined, size: 18),
+                    label: const Text(
+                      'Muat ulang port',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ),
               ],
             ),

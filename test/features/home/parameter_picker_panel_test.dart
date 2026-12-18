@@ -47,9 +47,9 @@ void main() {
 
     expect(find.text('Parameter ditampilkan'), findsOneWidget);
     expect(find.text('29.96 °C'), findsOneWidget);
-    expect(find.text('Opsional'), findsOneWidget);
+    expect(find.text('Salinitas · opsional'), findsOneWidget);
 
-    await tester.tap(find.text('Salinitas'));
+    await tester.tap(find.text('Salinitas · opsional'));
     expect(toggled, [('Salinitas', true)]);
   });
 

@@ -59,18 +59,26 @@ class ParameterPickerPanel extends StatelessWidget {
           ),
           const SizedBox(height: 3),
           Text(
-            'Centang parameter yang mau ditampilkan di panel ini. '
-            'Pilihan tersimpan.',
+            'Centang untuk menampilkan. Pilihan tersimpan.',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: 11.5, color: palette.muted),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           ValueListenableBuilder<Map<String, double>>(
             valueListenable: readings,
-            builder: (context, values, _) => Column(
-              children: [
-                for (final parameter in profile.parameters)
-                  _row(context, parameter, values[parameter.name]),
-              ],
+            builder: (context, values, _) => ConstrainedBox(
+              // Daftar panjang digeser di dalam panel, panel kanan
+              // tidak memanjang melewati kolom lain.
+              constraints: const BoxConstraints(maxHeight: 384),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    for (final parameter in profile.parameters)
+                      _row(context, parameter, values[parameter.name]),
+                  ],
+                ),
+              ),
             ),
           ),
         ],
@@ -89,35 +97,28 @@ class ParameterPickerPanel extends StatelessWidget {
       onTap: () => onToggle(parameter.name, !shown),
       borderRadius: BorderRadius.circular(10),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 5),
+        padding: const EdgeInsets.symmetric(vertical: 2),
         child: Row(
           children: [
             Checkbox(
               value: shown,
               visualDensity: VisualDensity.compact,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               activeColor: palette.accent,
               onChanged: (value) => onToggle(parameter.name, value ?? false),
             ),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    parameter.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: shown ? FontWeight.w600 : FontWeight.w400,
-                      color: shown ? palette.ink : palette.muted,
-                    ),
-                  ),
-                  if (parameter.optional)
-                    Text(
-                      'Opsional',
-                      style: TextStyle(fontSize: 10.5, color: palette.muted),
-                    ),
-                ],
+              child: Text(
+                parameter.optional
+                    ? '${parameter.name} · opsional'
+                    : parameter.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: shown ? FontWeight.w600 : FontWeight.w400,
+                  color: shown ? palette.ink : palette.muted,
+                ),
               ),
             ),
             if (shown)
@@ -127,7 +128,7 @@ class ParameterPickerPanel extends StatelessWidget {
                     : '${reading.toStringAsFixed(parameter.decimals)}'
                           '${parameter.unit.isEmpty ? '' : ' ${parameter.unit}'}',
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 13,
                   fontWeight: FontWeight.w600,
                   fontFamily: 'monospace',
                   color: palette.accent,

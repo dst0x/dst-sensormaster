@@ -211,7 +211,7 @@ class _ParameterGridState extends State<ParameterGrid> {
       builder: (context, constraints) {
         final columns = constraints.maxWidth > 900
             ? 4
-            : constraints.maxWidth > 560
+            : constraints.maxWidth > 500
             ? 3
             : 2;
         final visibleParameters =
@@ -254,9 +254,7 @@ class _ParameterGridState extends State<ParameterGrid> {
         final tileWidth = (constraints.maxWidth - (columns - 1) * 9) / columns;
         // Di desktop tile dibatasi tingginya; mengikuti lebar
         // kolom membuatnya besar dan kosong.
-        final tileHeight = columns == 2
-            ? tileWidth / 1.42
-            : math.min(tileWidth / 1.65, 116.0);
+        final tileHeight = math.min(tileWidth / 1.7, 102.0);
         return Wrap(
           spacing: 9,
           runSpacing: 9,
@@ -310,7 +308,7 @@ class _ParameterGridState extends State<ParameterGrid> {
         .toUpperCase();
     return Container(
       decoration: _tileDecoration(context, primary: primary),
-      padding: const EdgeInsets.fromLTRB(13, 11, 13, 10),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 9),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -338,7 +336,7 @@ class _ParameterGridState extends State<ParameterGrid> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 22,
+                    fontSize: 20,
                     fontWeight: FontWeight.w600,
                     fontFamily: 'monospace',
                     letterSpacing: -0.5,
@@ -393,7 +391,7 @@ class _ParameterGridState extends State<ParameterGrid> {
     final palette = context.palette;
     return Container(
       decoration: _tileDecoration(context),
-      padding: const EdgeInsets.fromLTRB(13, 11, 13, 10),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 9),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -447,7 +445,7 @@ class _ParameterGridState extends State<ParameterGrid> {
     final palette = context.palette;
     final content = Container(
       decoration: _tileDecoration(context),
-      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
       child: Row(
         children: [
           Expanded(
@@ -537,7 +535,7 @@ class _Sparkline extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 18,
+      height: 14,
       width: double.infinity,
       child: CustomPaint(
         painter: _SparklinePainter(points, color, baselineColor),

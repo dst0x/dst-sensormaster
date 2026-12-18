@@ -87,7 +87,7 @@ class _ConfigCardState extends State<ConfigCard> {
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(widget.compact ? 14 : 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -108,15 +108,17 @@ class _ConfigCardState extends State<ConfigCard> {
             const SizedBox(height: 6),
             Text(
               widget.compact
-                  ? 'Ubah slave/baud/parity/stop bit ${widget.profile.name} '
-                        'via FC06. Register belum terverifikasi meminta '
-                        'konfirmasi dulu.'
+                  ? 'Tulis slave/baud/parity/stop bit via FC06. '
+                        'Register belum terverifikasi minta konfirmasi.'
                   : 'Profil ${widget.profile.name}. '
                         '${widget.profile.verify.label}. '
                         'Perubahan ditulis via Modbus FC06 ke register '
                         'konfigurasi profil; bila register belum '
                         'terverifikasi, aplikasi meminta konfirmasi dulu.',
-              style: TextStyle(fontSize: 13, color: palette.muted),
+              style: TextStyle(
+                fontSize: widget.compact ? 12 : 13,
+                color: palette.muted,
+              ),
             ),
             const SizedBox(height: 14),
             // Dua kolom mengikuti lebar panel; di kolom desktop yang
@@ -224,9 +226,8 @@ class _ConfigCardState extends State<ConfigCard> {
             const SizedBox(height: 12),
             Text(
               widget.compact
-                  ? 'Sambung ulang lalu Auto-Scan setelah mengubah setting. '
-                        'Kode parity (0/1/2) bisa beda per merek, cek '
-                        'datasheet.'
+                  ? 'Setelah diubah: sambung ulang, lalu Auto-Scan. '
+                        'Kode parity bisa beda per merek.'
                   : 'Setelah mengubah slave/baud/parity, sambung ulang '
                         'dengan setting baru lalu jalankan Auto-Scan untuk '
                         'memastikan sensor menjawab di setting tersebut. '

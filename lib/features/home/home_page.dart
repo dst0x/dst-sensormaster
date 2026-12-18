@@ -1143,29 +1143,29 @@ class _HomePageState extends State<HomePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  flex: 3,
+                  flex: 30,
                   child: Column(
                     children: [
                       _detectedCard(),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 10),
                       _connectionCard(),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 10),
                       _configCard(),
                     ],
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 10),
                 Expanded(
-                  flex: 4,
+                  flex: 42,
                   child: _mainParameterGrid(showConfigStrip: false),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 10),
                 Expanded(
-                  flex: 3,
+                  flex: 28,
                   child: Column(
                     children: [
                       _parameterPicker(),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 10),
                       FrameLogCard(lines: _frameLogLines),
                     ],
                   ),

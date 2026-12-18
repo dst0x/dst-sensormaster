@@ -7,6 +7,7 @@ import 'package:sensor_modbus/data/models/sensor_profile.dart';
 import 'package:sensor_modbus/data/sensor_hierarchy.dart';
 import 'package:sensor_modbus/features/catalog/custom_profile_dialog.dart';
 import 'package:sensor_modbus/shared/icons/sensor_icons.dart';
+import 'package:sensor_modbus/shared/widgets/chip_scroll_row.dart';
 
 class CatalogView extends StatefulWidget {
   final List<CatalogEntry> entries;
@@ -214,9 +215,7 @@ class _CatalogViewState extends State<CatalogView> {
               },
             ),
             const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+            ChipScrollRow(
               children: [
                 for (final category in categories)
                   ChoiceChip(
@@ -242,9 +241,7 @@ class _CatalogViewState extends State<CatalogView> {
               ],
             ),
             const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+            ChipScrollRow(
               children: [
                 for (final type in [
                   'Semua tipe',

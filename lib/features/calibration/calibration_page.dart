@@ -4,6 +4,7 @@ import 'package:sensor_modbus/data/models/calibration.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
 import 'package:sensor_modbus/data/sensor_hierarchy.dart';
 import 'package:sensor_modbus/shared/icons/sensor_icons.dart';
+import 'package:sensor_modbus/shared/widgets/chip_scroll_row.dart';
 
 // Tab Kalibrasi: hierarki Kategori -> Tipe -> Profil, field
 // kalibrasi register (hanya yang terverifikasi boleh ditulis),
@@ -213,9 +214,7 @@ class _CalibrationPageState extends State<CalibrationPage> {
           children: [
             _cardTitle(SensorGlyph.catalog, 'Kategori sensor'),
             const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+            ChipScrollRow(
               children: [
                 for (final category in categories)
                   ChoiceChip(
@@ -235,9 +234,7 @@ class _CalibrationPageState extends State<CalibrationPage> {
             const SizedBox(height: 14),
             _cardTitle(SensorGlyph.gauge, 'Tipe sensor'),
             const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+            ChipScrollRow(
               children: [
                 for (final type in types)
                   ChoiceChip(

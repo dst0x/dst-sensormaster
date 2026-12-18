@@ -26,7 +26,7 @@ class DetectedSensorsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -43,6 +43,8 @@ class DetectedSensorsCard extends StatelessWidget {
                     detected.isEmpty
                         ? 'Sensor terdeteksi'
                         : 'Sensor terdeteksi (${detected.length})',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: context.palette.ink,
