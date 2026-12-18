@@ -16,18 +16,18 @@ class FrameLogCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Debug frame (hex)',
               style: TextStyle(
                 fontWeight: FontWeight.w700,
-                color: AppColors.ink,
+                color: context.palette.ink,
               ),
             ),
             const SizedBox(height: 8),
             if (lines.isEmpty)
-              const Text(
+              Text(
                 'Belum ada frame. Hubungkan sensor untuk mulai.',
-                style: TextStyle(fontSize: 12, color: AppColors.muted),
+                style: TextStyle(fontSize: 12, color: context.palette.muted),
               )
             else
               ...lines
@@ -35,10 +35,10 @@ class FrameLogCard extends StatelessWidget {
                   .map(
                     (line) => Text(
                       line,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         fontFamily: 'monospace',
-                        color: AppColors.muted,
+                        color: context.palette.muted,
                       ),
                     ),
                   ),

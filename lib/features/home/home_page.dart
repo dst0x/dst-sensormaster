@@ -21,6 +21,7 @@ import 'package:sensor_modbus/features/home/detected_sensors_card.dart';
 import 'package:sensor_modbus/features/home/frame_log_card.dart';
 import 'package:sensor_modbus/features/home/parameter_grid.dart';
 import 'package:sensor_modbus/features/home/scan_page.dart';
+import 'package:sensor_modbus/shared/widgets/glass_nav_bar.dart';
 
 // Setting auto-scan. Baud diurutkan dari yang paling sering dipakai
 // sensor di lapangan, jadi yang cocok ketemu lebih dulu.
@@ -36,7 +37,14 @@ const _pollInterval = Duration(seconds: 1);
 const _maxFrameLogLines = 60;
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({
+    super.key,
+    required this.themeMode,
+    required this.onThemeChanged,
+  });
+
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode> onThemeChanged;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -483,33 +491,48 @@ class _HomePageState extends State<HomePage> {
     ];
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.ink,
+        backgroundColor: context.palette.background,
+        foregroundColor: context.palette.ink,
         elevation: 0,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
               'Sensor Modbus Mertani',
-              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
             ),
             Text(
               titles[_selectedTab],
-              style: const TextStyle(fontSize: 12, color: Colors.white70),
+              style: TextStyle(fontSize: 12, color: context.palette.muted),
             ),
           ],
         ),
         actions: [
+          PopupMenuButton<ThemeMode>(
+            tooltip: 'Tema',
+            initialValue: widget.themeMode,
+            onSelected: widget.onThemeChanged,
+            icon: Icon(switch (widget.themeMode) {
+              ThemeMode.light => Icons.light_mode_outlined,
+              ThemeMode.system => Icons.brightness_auto_outlined,
+              ThemeMode.dark => Icons.dark_mode_outlined,
+            }),
+            itemBuilder: (context) => const [
+              PopupMenuItem(value: ThemeMode.light, child: Text('Terang')),
+              PopupMenuItem(value: ThemeMode.dark, child: Text('Gelap')),
+              PopupMenuItem(value: ThemeMode.system, child: Text('Sistem')),
+            ],
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: Chip(
-              backgroundColor: Colors.white.withValues(alpha: 0.18),
+              backgroundColor: context.palette.surfaceMuted,
               side: BorderSide.none,
               label: Text(
                 _connected
                     ? (_simulation ? 'Simulasi' : 'Terhubung')
                     : 'Terputus',
-                style: const TextStyle(color: Colors.white, fontSize: 12),
+                style: TextStyle(color: context.palette.ink, fontSize: 12),
               ),
             ),
           ),
@@ -521,8 +544,8 @@ class _HomePageState extends State<HomePage> {
             NavigationRail(
               selectedIndex: _selectedTab,
               onDestinationSelected: _selectTab,
-              backgroundColor: AppColors.surface,
-              indicatorColor: AppColors.indicator,
+              backgroundColor: context.palette.surface,
+              indicatorColor: context.palette.indicator,
               destinations: const [
                 NavigationRailDestination(
                   icon: Icon(Icons.monitor_heart_outlined),
@@ -547,26 +570,18 @@ class _HomePageState extends State<HomePage> {
       ),
       bottomNavigationBar: wide
           ? null
-          : NavigationBar(
+          : GlassNavBar(
               selectedIndex: _selectedTab,
-              onDestinationSelected: _selectTab,
-              backgroundColor: AppColors.background,
-              indicatorColor: AppColors.indicator,
-              destinations: const [
-                NavigationDestination(
-                  icon: Icon(Icons.monitor_heart_outlined),
+              onSelected: _selectTab,
+              items: const [
+                GlassNavItem(
+                  icon: Icons.monitor_heart_outlined,
                   label: 'Pantau',
                 ),
-                NavigationDestination(
-                  icon: Icon(Icons.radar_outlined),
-                  label: 'Scan',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.tune_outlined),
-                  label: 'Konfigurasi',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.library_books_outlined),
+                GlassNavItem(icon: Icons.radar_outlined, label: 'Scan'),
+                GlassNavItem(icon: Icons.tune_outlined, label: 'Konfigurasi'),
+                GlassNavItem(
+                  icon: Icons.library_books_outlined,
                   label: 'Katalog',
                 ),
               ],
@@ -619,17 +634,17 @@ class _HomePageState extends State<HomePage> {
         const SizedBox(height: 16),
         Text(
           'Parameter ${_profile.name}',
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 16,
-            color: AppColors.ink,
+            color: context.palette.ink,
           ),
         ),
         const SizedBox(height: 4),
-        const Text(
+        Text(
           'Nilai hasil konversi register, bukan hex mentah. '
           'Polling tiap 1 detik.',
-          style: TextStyle(fontSize: 12, color: AppColors.muted),
+          style: TextStyle(fontSize: 12, color: context.palette.muted),
         ),
         const SizedBox(height: 12),
         ParameterGrid(profile: _profile, readings: _readings),

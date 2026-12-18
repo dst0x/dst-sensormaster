@@ -35,12 +35,12 @@ class ScanPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Auto-scan sensor',
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
-                    color: AppColors.ink,
+                    color: context.palette.ink,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -48,7 +48,7 @@ class ScanPage extends StatelessWidget {
                   'Memindai kombinasi baud rate, parity, stop bit, dan '
                   'slave ID 1-32 dengan profil $profileName'
                   '${simulationNote ?? ''}.',
-                  style: const TextStyle(fontSize: 13, color: AppColors.muted),
+                  style: TextStyle(fontSize: 13, color: context.palette.muted),
                 ),
                 const SizedBox(height: 14),
                 FilledButton.icon(
@@ -58,21 +58,23 @@ class ScanPage extends StatelessWidget {
                 ),
                 if (scanProgress.isNotEmpty) ...[
                   const SizedBox(height: 12),
-                  const LinearProgressIndicator(
-                    color: AppColors.accent,
-                    backgroundColor: AppColors.indicator,
+                  LinearProgressIndicator(
+                    color: context.palette.accent,
+                    backgroundColor: context.palette.indicator,
                   ),
                   const SizedBox(height: 6),
                   Text(
                     scanProgress,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: AppColors.muted,
+                      color: context.palette.muted,
                     ),
                   ),
                 ],
                 const SizedBox(height: 14),
-                ...scanMessages.map(_scanMessageTile),
+                ...scanMessages.map(
+                  (message) => _scanMessageTile(context, message),
+                ),
               ],
             ),
           ),
@@ -83,7 +85,7 @@ class ScanPage extends StatelessWidget {
     );
   }
 
-  Widget _scanMessageTile(String message) {
+  Widget _scanMessageTile(BuildContext context, String message) {
     final found = message.startsWith('Ditemukan');
     return ListTile(
       dense: true,
@@ -91,7 +93,7 @@ class ScanPage extends StatelessWidget {
       leading: Icon(
         found ? Icons.check_circle_outline : Icons.info_outline,
         size: 18,
-        color: found ? AppColors.accent : AppColors.muted,
+        color: found ? context.palette.accent : context.palette.muted,
       ),
       title: Text(message, style: const TextStyle(fontSize: 13)),
     );

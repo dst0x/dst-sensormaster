@@ -47,6 +47,20 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val preferences = getSharedPreferences("settings", Context.MODE_PRIVATE)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "sensor_modbus/settings")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "getTheme" -> result.success(preferences.getString("theme", null))
+                    "setTheme" -> {
+                        preferences.edit()
+                            .putString("theme", call.argument<String>("theme"))
+                            .apply()
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "sensor_modbus/usb")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -196,7 +210,8 @@ class MainActivity : FlutterActivity() {
                 if (stopBits == 2) lineControl = lineControl or 0x04
                 connection.controlTransfer(0x40, 0x9A, 0x2518, lineControl, null, 0, 1000)
             }
-            else -> { // PL2303 dan lainnya memakai baud bawaan adapter. }
+            // PL2303 dan lainnya memakai baud bawaan adapter.
+            else -> Unit
         }
     }
 

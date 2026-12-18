@@ -57,24 +57,24 @@ class ConnectionCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.cable_outlined,
                   size: 18,
-                  color: AppColors.accent,
+                  color: context.palette.accent,
                 ),
                 const SizedBox(width: 8),
-                const Text(
+                Text(
                   'Koneksi',
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
-                    color: AppColors.ink,
+                    color: context.palette.ink,
                   ),
                 ),
                 const Spacer(),
-                const Text('Simulasi', style: TextStyle(fontSize: 13)),
+                const Text('Simulasi', style: const TextStyle(fontSize: 13)),
                 Switch(
                   value: simulation,
-                  activeThumbColor: AppColors.accent,
+                  activeThumbColor: context.palette.accent,
                   onChanged: onSimulationChanged,
                 ),
               ],
@@ -107,14 +107,14 @@ class ConnectionCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12,
                 color: profile.verify == VerifyStatus.belum
-                    ? AppColors.accent
-                    : AppColors.muted,
+                    ? context.palette.accent
+                    : context.palette.muted,
               ),
             ),
             if (profile.note.isNotEmpty)
               Text(
                 profile.note,
-                style: const TextStyle(fontSize: 12, color: AppColors.muted),
+                style: TextStyle(fontSize: 12, color: context.palette.muted),
               ),
             const SizedBox(height: 12),
             Wrap(
@@ -213,13 +213,13 @@ class ConnectionCard extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               statusText,
-              style: const TextStyle(fontSize: 13, color: AppColors.muted),
+              style: TextStyle(fontSize: 13, color: context.palette.muted),
             ),
             if (lastReadAt != null)
               Text(
                 'Terakhir dibaca '
                 '${lastReadAt.toString().substring(11, 19)}',
-                style: const TextStyle(fontSize: 12, color: AppColors.muted),
+                style: TextStyle(fontSize: 12, color: context.palette.muted),
               ),
           ],
         ),

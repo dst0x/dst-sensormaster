@@ -60,12 +60,12 @@ class _CatalogViewState extends State<CatalogView> {
         // tidak berat, sisanya lewat pencarian.
         ...visible.take(200).map(_entryTile),
         if (visible.length > 200)
-          const Padding(
-            padding: EdgeInsets.all(12),
+          Padding(
+            padding: const EdgeInsets.all(12),
             child: Text(
               'Menampilkan 200 pertama, persempit pencarian untuk '
               'melihat sisanya.',
-              style: TextStyle(fontSize: 12, color: AppColors.muted),
+              style: TextStyle(fontSize: 12, color: context.palette.muted),
             ),
           ),
       ],
@@ -79,12 +79,12 @@ class _CatalogViewState extends State<CatalogView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Profil siap baca (register terekstrak datasheet)',
               style: TextStyle(
                 fontWeight: FontWeight.w700,
                 fontSize: 16,
-                color: AppColors.ink,
+                color: context.palette.ink,
               ),
             ),
             const SizedBox(height: 10),
@@ -98,8 +98,8 @@ class _CatalogViewState extends State<CatalogView> {
                         profile.name,
                         style: const TextStyle(fontSize: 12),
                       ),
-                      backgroundColor: AppColors.indicator,
-                      side: const BorderSide(color: AppColors.border),
+                      backgroundColor: context.palette.indicator,
+                      side: BorderSide(color: context.palette.border),
                       onPressed: () => widget.onUseProfile(profile),
                     ),
                   )
@@ -137,33 +137,33 @@ class _CatalogViewState extends State<CatalogView> {
             Text(
               'Katalog sensor dari Google Drive (${widget.totalFiles} file, '
               '${widget.entries.length} entri setelah duplikat digabung)',
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w700,
                 fontSize: 16,
-                color: AppColors.ink,
+                color: context.palette.ink,
               ),
             ),
             const SizedBox(height: 6),
-            const Text(
+            Text(
               'Semua sensor dari folder Drive ada di sini. Yang registernya '
               'belum diekstrak ditandai apa adanya, lengkapi lewat tombol '
               'Lengkapi register.',
-              style: TextStyle(fontSize: 12, color: AppColors.muted),
+              style: TextStyle(fontSize: 12, color: context.palette.muted),
             ),
             const SizedBox(height: 12),
             TextField(
               decoration: InputDecoration(
                 hintText: 'Cari sensor, merek, model, atau nama file',
                 filled: true,
-                fillColor: const Color(0xFF1C1C1C),
+                fillColor: context.palette.surfaceMuted,
                 prefixIcon: const Icon(Icons.search_outlined, size: 18),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(999),
-                  borderSide: const BorderSide(color: AppColors.border),
+                  borderSide: BorderSide(color: context.palette.border),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(999),
-                  borderSide: const BorderSide(color: AppColors.border),
+                  borderSide: BorderSide(color: context.palette.border),
                 ),
               ),
               onChanged: (text) => setState(() => _searchText = text),
@@ -177,19 +177,19 @@ class _CatalogViewState extends State<CatalogView> {
                   ChoiceChip(
                     label: Text(category, style: const TextStyle(fontSize: 12)),
                     selected: _selectedCategory == category,
-                    selectedColor: AppColors.indicator,
-                    side: const BorderSide(color: AppColors.border),
+                    selectedColor: context.palette.indicator,
+                    side: BorderSide(color: context.palette.border),
                     onSelected: (_) =>
                         setState(() => _selectedCategory = category),
                   ),
                 FilterChip(
                   label: const Text(
                     'Hanya sensor',
-                    style: TextStyle(fontSize: 12),
+                    style: const TextStyle(fontSize: 12),
                   ),
                   selected: _sensorsOnly,
-                  selectedColor: AppColors.indicator,
-                  side: const BorderSide(color: AppColors.border),
+                  selectedColor: context.palette.indicator,
+                  side: BorderSide(color: context.palette.border),
                   onSelected: (value) => setState(() => _sensorsOnly = value),
                 ),
               ],
@@ -197,7 +197,7 @@ class _CatalogViewState extends State<CatalogView> {
             const SizedBox(height: 10),
             Text(
               '$visibleCount entri tampil',
-              style: const TextStyle(fontSize: 12, color: AppColors.muted),
+              style: TextStyle(fontSize: 12, color: context.palette.muted),
             ),
           ],
         ),

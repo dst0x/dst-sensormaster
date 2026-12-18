@@ -31,13 +31,15 @@ class ParameterGrid extends StatelessWidget {
           crossAxisSpacing: 8,
           mainAxisSpacing: 8,
           childAspectRatio: 1.9,
-          children: profile.parameters.map(_parameterCard).toList(),
+          children: profile.parameters
+              .map((parameter) => _parameterCard(context, parameter))
+              .toList(),
         );
       },
     );
   }
 
-  Widget _parameterCard(SensorParameter parameter) {
+  Widget _parameterCard(BuildContext context, SensorParameter parameter) {
     final reading = readings[parameter.name];
     final registerHex = parameter.address
         .toRadixString(16)
@@ -52,7 +54,7 @@ class ParameterGrid extends StatelessWidget {
           children: [
             Text(
               parameter.name,
-              style: const TextStyle(fontSize: 13, color: AppColors.muted),
+              style: TextStyle(fontSize: 13, color: context.palette.muted),
             ),
             const SizedBox(height: 4),
             Row(
@@ -63,18 +65,18 @@ class ParameterGrid extends StatelessWidget {
                   reading == null
                       ? '—'
                       : reading.toStringAsFixed(parameter.decimals),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.ink,
+                    color: context.palette.ink,
                   ),
                 ),
                 const SizedBox(width: 6),
                 Text(
                   parameter.unit,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
-                    color: AppColors.accent,
+                    color: context.palette.accent,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -83,7 +85,7 @@ class ParameterGrid extends StatelessWidget {
             Text(
               'Register 0x$registerHex · ${parameter.type.label}'
               '${parameter.scale != 1 ? ' · skala ${parameter.scale}' : ''}',
-              style: const TextStyle(fontSize: 11, color: AppColors.muted),
+              style: TextStyle(fontSize: 11, color: context.palette.muted),
             ),
           ],
         ),

@@ -30,18 +30,18 @@ class DetectedSensorsCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.radar_outlined,
                   size: 18,
-                  color: AppColors.accent,
+                  color: context.palette.accent,
                 ),
                 const SizedBox(width: 8),
-                const Expanded(
+                Expanded(
                   child: Text(
                     'Sensor terdeteksi',
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.ink,
+                      color: context.palette.ink,
                     ),
                   ),
                 ),
@@ -50,8 +50,8 @@ class DetectedSensorsCard extends StatelessWidget {
                   icon: const Icon(Icons.refresh_outlined, size: 16),
                   label: const Text('Scan ulang'),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.accent,
-                    side: const BorderSide(color: AppColors.border),
+                    foregroundColor: context.palette.accent,
+                    side: BorderSide(color: context.palette.border),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(999),
                     ),
@@ -61,14 +61,14 @@ class DetectedSensorsCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             if (scanning) ...[
-              const LinearProgressIndicator(
-                color: AppColors.accent,
-                backgroundColor: AppColors.indicator,
+              LinearProgressIndicator(
+                color: context.palette.accent,
+                backgroundColor: context.palette.indicator,
               ),
               const SizedBox(height: 6),
               Text(
                 scanProgress.isEmpty ? 'Memindai otomatis…' : scanProgress,
-                style: const TextStyle(fontSize: 12, color: AppColors.muted),
+                style: TextStyle(fontSize: 12, color: context.palette.muted),
               ),
             ] else if (detected.isEmpty)
               Text(
@@ -76,25 +76,25 @@ class DetectedSensorsCard extends StatelessWidget {
                     ? 'Belum ada sensor terdeteksi. Periksa kabel A/B dan '
                           'power, lalu Scan ulang.'
                     : 'Memindai otomatis saat perangkat terhubung…',
-                style: const TextStyle(fontSize: 12, color: AppColors.muted),
+                style: TextStyle(fontSize: 12, color: context.palette.muted),
               )
             else
-              ...detected.map(_detectedTile),
+              ...detected.map((sensor) => _detectedTile(context, sensor)),
           ],
         ),
       ),
     );
   }
 
-  Widget _detectedTile(DetectedSensor sensor) {
+  Widget _detectedTile(BuildContext context, DetectedSensor sensor) {
     final profile = sensor.profile;
     return ListTile(
       dense: true,
       contentPadding: EdgeInsets.zero,
-      leading: const Icon(
+      leading: Icon(
         Icons.sensors_outlined,
         size: 20,
-        color: AppColors.accent,
+        color: context.palette.accent,
       ),
       title: Text(
         profile?.name ?? 'Perangkat Modbus (profil belum cocok)',
@@ -103,7 +103,7 @@ class DetectedSensorsCard extends StatelessWidget {
       subtitle: Text(
         'Slave ${sensor.slaveId} · ${sensor.settings.label}'
         '${profile != null ? ' · ${profile.category}' : ''}',
-        style: const TextStyle(fontSize: 12, color: AppColors.muted),
+        style: TextStyle(fontSize: 12, color: context.palette.muted),
       ),
       trailing: FilledButton(
         onPressed: () => onRead(sensor),

@@ -1,59 +1,165 @@
 import 'package:flutter/material.dart';
 
-// Varian D pilihan Dani: hitam pekat, kartu sedikit lebih terang,
-// garis tipis, hijau lime hanya untuk aksen dan tombol utama.
-class AppColors {
-  AppColors._();
+// Dua palet satu identitas: hijau lime yang sama, latar dan teks
+// dibalik. Gelap adalah Varian D pilihan Dani, terang padanannya
+// untuk pemakaian siang di lapangan.
+class AppPalette extends ThemeExtension<AppPalette> {
+  const AppPalette({
+    required this.accent,
+    required this.onAccent,
+    required this.ink,
+    required this.muted,
+    required this.background,
+    required this.surface,
+    required this.surfaceMuted,
+    required this.border,
+    required this.indicator,
+  });
 
-  static const accent = Color(0xFFA6E22E);
-  static const ink = Color(0xFFFFFFFF);
-  static const muted = Color(0xFF9A9A9A);
-  static const background = Color(0xFF0B0B0B);
-  static const surface = Color(0xFF161616);
-  static const border = Color(0xFF2A2A2A);
-  static const indicator = Color(0xFF1E2A12);
+  final Color accent;
+  final Color onAccent;
+  final Color ink;
+  final Color muted;
+  final Color background;
+  final Color surface;
+  final Color surfaceMuted;
+  final Color border;
+  final Color indicator;
+
+  static const dark = AppPalette(
+    accent: Color(0xFFA6E22E),
+    onAccent: Color(0xFF0B0B0B),
+    ink: Color(0xFFFFFFFF),
+    muted: Color(0xFF9A9A9A),
+    background: Color(0xFF0B0B0B),
+    surface: Color(0xFF161616),
+    surfaceMuted: Color(0xFF1C1C1C),
+    border: Color(0xFF2A2A2A),
+    indicator: Color(0xFF1E2A12),
+  );
+
+  // Lime murni terlalu pucat untuk teks di atas putih, jadi aksen
+  // terang digelapkan sedikit; tombol tetap lime dengan teks hitam.
+  static const light = AppPalette(
+    accent: Color(0xFF4E7A00),
+    onAccent: Color(0xFF0B0B0B),
+    ink: Color(0xFF141414),
+    muted: Color(0xFF6B6B6B),
+    background: Color(0xFFFAFAF7),
+    surface: Color(0xFFFFFFFF),
+    surfaceMuted: Color(0xFFF1F1EC),
+    border: Color(0xFFE3E3DA),
+    indicator: Color(0xFFE4F2C8),
+  );
+
+  @override
+  AppPalette copyWith({
+    Color? accent,
+    Color? onAccent,
+    Color? ink,
+    Color? muted,
+    Color? background,
+    Color? surface,
+    Color? surfaceMuted,
+    Color? border,
+    Color? indicator,
+  }) {
+    return AppPalette(
+      accent: accent ?? this.accent,
+      onAccent: onAccent ?? this.onAccent,
+      ink: ink ?? this.ink,
+      muted: muted ?? this.muted,
+      background: background ?? this.background,
+      surface: surface ?? this.surface,
+      surfaceMuted: surfaceMuted ?? this.surfaceMuted,
+      border: border ?? this.border,
+      indicator: indicator ?? this.indicator,
+    );
+  }
+
+  @override
+  AppPalette lerp(ThemeExtension<AppPalette>? other, double t) {
+    if (other is! AppPalette) return this;
+    return AppPalette(
+      accent: Color.lerp(accent, other.accent, t)!,
+      onAccent: Color.lerp(onAccent, other.onAccent, t)!,
+      ink: Color.lerp(ink, other.ink, t)!,
+      muted: Color.lerp(muted, other.muted, t)!,
+      background: Color.lerp(background, other.background, t)!,
+      surface: Color.lerp(surface, other.surface, t)!,
+      surfaceMuted: Color.lerp(surfaceMuted, other.surfaceMuted, t)!,
+      border: Color.lerp(border, other.border, t)!,
+      indicator: Color.lerp(indicator, other.indicator, t)!,
+    );
+  }
 }
 
-ThemeData sensorTheme() => ThemeData(
-  useMaterial3: true,
-  scaffoldBackgroundColor: AppColors.background,
-  brightness: Brightness.dark,
-  colorScheme: ColorScheme.fromSeed(
-    seedColor: AppColors.accent,
-    brightness: Brightness.dark,
-    surface: AppColors.surface,
-  ),
-  textTheme: const TextTheme(
-    headlineSmall: TextStyle(color: AppColors.ink, fontWeight: FontWeight.w700),
-    titleMedium: TextStyle(color: AppColors.ink, fontWeight: FontWeight.w600),
-    bodyMedium: TextStyle(color: AppColors.ink),
-    bodySmall: TextStyle(color: AppColors.muted),
-  ),
-  cardTheme: CardThemeData(
-    color: AppColors.surface,
-    elevation: 0,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(16),
-      side: const BorderSide(color: AppColors.border),
+extension PaletteContext on BuildContext {
+  AppPalette get palette => Theme.of(this).extension<AppPalette>()!;
+}
+
+ThemeData sensorTheme(Brightness brightness) {
+  final palette = brightness == Brightness.dark
+      ? AppPalette.dark
+      : AppPalette.light;
+  final buttonColor = brightness == Brightness.dark
+      ? palette.accent
+      : const Color(0xFFA6E22E);
+  return ThemeData(
+    useMaterial3: true,
+    scaffoldBackgroundColor: palette.background,
+    brightness: brightness,
+    extensions: [palette],
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: palette.accent,
+      brightness: brightness,
+      surface: palette.surface,
     ),
-  ),
-  inputDecorationTheme: InputDecorationTheme(
-    filled: true,
-    fillColor: AppColors.surface,
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: AppColors.border),
+    textTheme: TextTheme(
+      headlineSmall: TextStyle(color: palette.ink, fontWeight: FontWeight.w700),
+      titleMedium: TextStyle(color: palette.ink, fontWeight: FontWeight.w600),
+      bodyMedium: TextStyle(color: palette.ink),
+      bodySmall: TextStyle(color: palette.muted),
     ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: AppColors.border),
+    cardTheme: CardThemeData(
+      color: palette.surface,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: palette.border),
+      ),
     ),
-  ),
-  filledButtonTheme: FilledButtonThemeData(
-    style: FilledButton.styleFrom(
-      backgroundColor: AppColors.accent,
-      foregroundColor: Colors.black,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: palette.surface,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: palette.border),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: palette.border),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: palette.accent),
+      ),
     ),
-  ),
-);
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: buttonColor,
+        foregroundColor: palette.onAccent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+      ),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: palette.surfaceMuted,
+      side: BorderSide(color: palette.border),
+      labelStyle: TextStyle(color: palette.ink, fontSize: 12),
+    ),
+    dialogTheme: DialogThemeData(backgroundColor: palette.surface),
+    popupMenuTheme: PopupMenuThemeData(color: palette.surface),
+    dividerTheme: DividerThemeData(color: palette.border),
+    iconTheme: IconThemeData(color: palette.ink),
+  );
+}

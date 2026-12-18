@@ -57,12 +57,12 @@ class _ConfigFormState extends State<ConfigForm> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Konfigurasi komunikasi sensor',
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
-                    color: AppColors.ink,
+                    color: context.palette.ink,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -72,7 +72,7 @@ class _ConfigFormState extends State<ConfigForm> {
                   'Perubahan ditulis via Modbus FC06 ke register '
                   'konfigurasi profil; bila register belum terverifikasi, '
                   'aplikasi meminta konfirmasi dulu.',
-                  style: const TextStyle(fontSize: 13, color: AppColors.muted),
+                  style: TextStyle(fontSize: 13, color: context.palette.muted),
                 ),
                 const SizedBox(height: 16),
                 Wrap(
@@ -146,13 +146,13 @@ class _ConfigFormState extends State<ConfigForm> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                const Text(
+                Text(
                   'Setelah mengubah slave/baud/parity, sambung ulang dengan '
                   'setting baru lalu jalankan Auto-Scan untuk memastikan '
                   'sensor menjawab di setting tersebut. Kode nilai parity '
                   '(0=None, 1=Even, 2=Odd) mengikuti pola umum dan bisa '
                   'berbeda per merek, cek datasheet.',
-                  style: TextStyle(fontSize: 12, color: AppColors.muted),
+                  style: TextStyle(fontSize: 12, color: context.palette.muted),
                 ),
               ],
             ),
