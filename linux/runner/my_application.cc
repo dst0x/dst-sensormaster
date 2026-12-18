@@ -33,7 +33,8 @@ static void my_application_activate(GApplication* application) {
   // gtk_header_bar_set_show_close_button(header_bar, TRUE);
   // gtk_window_set_titlebar(window, GTK_WIDGET(header_bar));
 
-  gtk_window_set_title(window, "sensor_modbus");
+  gtk_window_set_title(window, "Sensor Modbus Mertani");
+  gtk_window_set_icon_name(window, APPLICATION_ID);
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   // Impeller OpenGLES di Linux masih sering bermasalah di driver GPU

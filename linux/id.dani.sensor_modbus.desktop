@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sensor Modbus Mertani
+Comment=Baca, pantau, dan konfigurasi sensor industri via Modbus RTU
+Exec=sensor_modbus
+Icon=id.dani.sensor_modbus
+Terminal=false
+Categories=Utility;Engineering;
+StartupWMClass=id.dani.sensor_modbus
