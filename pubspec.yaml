@@ -1,0 +1,22 @@
+name: sensor_modbus
+description: "dst-sensormaster: baca, pantau, dan konfigurasi sensor industri via USB-to-RS485 Modbus RTU (Android, Ubuntu/Linux, Windows)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ffi: ^2.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/katalog_sensor.json
+    - assets/profil_sensor.json

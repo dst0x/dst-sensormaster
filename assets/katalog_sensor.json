@@ -1,0 +1,7288 @@
+{
+ "source": "Folder Google Drive sensor Dani, katalog 450 file",
+ "totalFiles": 450,
+ "entries": [
+  {
+   "category": "Cuaca / AWS",
+   "name": "07395.333_R_VP2_ISS_with_WL_Cons_web.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "07395.333_R_VP2_ISS_with_WL_Cons_web.pdf",
+   "sizeKb": 3214,
+   "modified": "2026-05-25",
+   "sensor": true,
+   "files": [
+    "07395.333_R_VP2_ISS_with_WL_Cons_web.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "07395_234_Manual_VP2_Console_RevZ_web.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "07395_234_Manual_VP2_Console_RevZ_web.pdf",
+   "sizeKb": 3646,
+   "modified": "2026-05-25",
+   "sensor": true,
+   "files": [
+    "07395_234_Manual_VP2_Console_RevZ_web.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "1957-PS-021-MaxiMet-Manual-Issue-9.pdf",
+   "brand": "",
+   "model": "PS-021",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "1957-PS-021-MaxiMet-Manual-Issue-9.pdf",
+   "sizeKb": 5919,
+   "modified": "2024-07-11",
+   "sensor": true,
+   "files": [
+    "1957-PS-021-MaxiMet-Manual-Issue-9.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "5.4110.xx.x00_Laser_Precipitation_Monitor_eng.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "5.4110.xx.x00_Laser_Precipitation_Monitor_eng.pdf",
+   "sizeKb": 2674,
+   "modified": "2024-09-10",
+   "sensor": true,
+   "files": [
+    "5.4110.xx.x00_Laser_Precipitation_Monitor_eng.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "BGT-CF4 Mini 5 elements intergated weather station (Sensor).pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "BGT-CF4 Mini 5 elements intergated weather station (Sensor).pdf",
+   "sizeKb": 321,
+   "modified": "2023-05-11",
+   "sensor": true,
+   "files": [
+    "BGT-CF4 Mini 5 elements intergated weather station (Sensor).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "BGT-PAR Photosynthetic Active Radiation Sensor.pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "BGT-PAR Photosynthetic Active Radiation Sensor.pdf",
+   "sizeKb": 421,
+   "modified": "2021-11-04",
+   "sensor": true,
+   "files": [
+    "BGT-PAR Photosynthetic Active Radiation Sensor.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "BGT-PAR1(L) PAR Sensor 10th Sep 2025.pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "BGT-PAR1(L) PAR Sensor 10th Sep 2025.pdf",
+   "sizeKb": 433,
+   "modified": "2026-11-04",
+   "sensor": true,
+   "files": [
+    "BGT-PAR1(L) PAR Sensor 10th Sep 2025.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "BGT-PAR2 photosynthetically active radiation sensor Manual.pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "BGT-PAR2 photosynthetically active radiation sensor Manual.pdf",
+   "sizeKb": 250,
+   "modified": "2021-10-22",
+   "sensor": true,
+   "files": [
+    "BGT-PAR2 photosynthetically active radiation sensor Manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "bgt_par.pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "bgt_par.pdf",
+   "sizeKb": 281,
+   "modified": "2021-11-28",
+   "sensor": true,
+   "files": [
+    "bgt_par.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "biar_kala_evaporation_sensor.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "biar_kala_evaporation_sensor.pdf",
+   "sizeKb": 2551,
+   "modified": "2023-10-23",
+   "sensor": true,
+   "files": [
+    "biar_kala_evaporation_sensor.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "CWT-SI Solar irradiance sensor config tool instruction.pdf",
+   "brand": "CWT",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "CWT-SI Solar irradiance sensor config tool instruction.pdf",
+   "sizeKb": 591,
+   "modified": "2021-11-15",
+   "sensor": true,
+   "files": [
+    "CWT-SI Solar irradiance sensor config tool instruction.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "CWT-SI Solar irradiance sensor manaul (RS485 type).pdf",
+   "brand": "CWT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "CWT-SI Solar irradiance sensor manaul (RS485 type).pdf",
+   "sizeKb": 353,
+   "modified": "2022-02-08",
+   "sensor": true,
+   "files": [
+    "CWT-SI Solar irradiance sensor manaul (RS485 type).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "CWT-SWD-A-8-S manual (Aluminum encloser, RS485 type).pdf",
+   "brand": "CWT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "CWT-SWD-A-8-S manual (Aluminum encloser, RS485 type).pdf",
+   "sizeKb": 377,
+   "modified": "2021-09-30",
+   "sensor": true,
+   "files": [
+    "CWT-SWD-A-8-S manual (Aluminum encloser, RS485 type).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "CWT-SWD-C-360 manual (carbon encloser, RS485 type).pdf",
+   "brand": "CWT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "CWT-SWD-C-360 manual (carbon encloser, RS485 type).pdf",
+   "sizeKb": 363,
+   "modified": "2021-09-30",
+   "sensor": true,
+   "files": [
+    "CWT-SWD-C-360 manual (carbon encloser, RS485 type).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "CWT-SWS-A-RS485 manual (Aluminum encloser, RS485 type).pdf",
+   "brand": "CWT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "CWT-SWS-A-RS485 manual (Aluminum encloser, RS485 type).pdf",
+   "sizeKb": 343,
+   "modified": "2021-09-30",
+   "sensor": true,
+   "files": [
+    "CWT-SWS-A-RS485 manual (Aluminum encloser, RS485 type).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "CWT-SWS-C-RS485 manual (carbon encloser, RS485 type).pdf",
+   "brand": "CWT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "CWT-SWS-C-RS485 manual (carbon encloser, RS485 type).pdf",
+   "sizeKb": 321,
+   "modified": "2021-11-04",
+   "sensor": true,
+   "files": [
+    "CWT-SWS-C-RS485 manual (carbon encloser, RS485 type).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Datasheet Rainfall Zoglab.pdf",
+   "brand": "Zoglab",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Datasheet Rainfall Zoglab.pdf",
+   "sizeKb": 54,
+   "modified": "2023-05-25",
+   "sensor": true,
+   "files": [
+    "Datasheet Rainfall Zoglab.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Datasheet-ATM.1ST_N.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Datasheet-ATM.1ST_N.pdf",
+   "sizeKb": 1983,
+   "modified": "2024-09-27",
+   "sensor": true,
+   "files": [
+    "Datasheet-ATM.1ST_N.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Davis_Vantage_Pro_2_Console_Manual.pdf",
+   "brand": "Davis",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Davis_Vantage_Pro_2_Console_Manual.pdf",
+   "sizeKb": 1788,
+   "modified": "2022-04-10",
+   "sensor": true,
+   "files": [
+    "Davis_Vantage_Pro_2_Console_Manual.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "DigiLTN-Lightning-Sensor-User-Manual-RS485-SDI-12-Interface.pdf",
+   "brand": "DigiLTN",
+   "model": "RS485-SDI-12",
+   "docType": "siap-baca",
+   "interface": "RS485, SDI-12",
+   "note": "",
+   "fileName": "DigiLTN-Lightning-Sensor-User-Manual-RS485-SDI-12-Interface.pdf",
+   "sizeKb": 1081,
+   "modified": "2026-03-15",
+   "sensor": true,
+   "files": [
+    "DigiLTN-Lightning-Sensor-User-Manual-RS485-SDI-12-Interface.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "dokumentasi_teknis_xf500_xf500l_compact_weather_station.md",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "dokumentasi_teknis_xf500_xf500l_compact_weather_station.md",
+   "sizeKb": 44,
+   "modified": "2026-11-22",
+   "sensor": true,
+   "files": [
+    "dokumentasi_teknis_xf500_xf500l_compact_weather_station.md"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Evaporation_LSI_DYI010.pdf",
+   "brand": "LSI",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Evaporation_LSI_DYI010.pdf",
+   "sizeKb": 306,
+   "modified": "2023-10-26",
+   "sensor": true,
+   "files": [
+    "Evaporation_LSI_DYI010.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Evaporation_RIKA_RK400-10.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Evaporation_RIKA_RK400-10.pdf",
+   "sizeKb": 315,
+   "modified": "2024-10-08",
+   "sensor": true,
+   "files": [
+    "Evaporation_RIKA_RK400-10.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "FST100-2008翻斗式雨量计说明书V1.3-英文版.pdf",
+   "brand": "FST",
+   "model": "FST100",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "FST100-2008翻斗式雨量计说明书V1.3-英文版.pdf",
+   "sizeKb": 442,
+   "modified": "2024-10-20",
+   "sensor": true,
+   "files": [
+    "FST100-2008翻斗式雨量计说明书V1.3-英文版.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "guide_air_temp_hum_PTPNX(1).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "guide_air_temp_hum_PTPNX(1).pdf",
+   "sizeKb": 302,
+   "modified": "2025-12-09",
+   "sensor": true,
+   "files": [
+    "guide_air_temp_hum_PTPNX(1).pdf",
+    "guide_air_temp_hum_PTPNX.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "HC-A (analog type).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "Analog",
+   "note": "",
+   "fileName": "HC-A (analog type).pdf",
+   "sizeKb": 282,
+   "modified": "2021-11-04",
+   "sensor": true,
+   "files": [
+    "HC-A (analog type).pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "HP_6.2_User_Manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "HP_6.2_User_Manual.pdf",
+   "sizeKb": 2444,
+   "modified": "2024-10-18",
+   "sensor": true,
+   "files": [
+    "HP_6.2_User_Manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "HP_6_Installation_Guide.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "HP_6_Installation_Guide.pdf",
+   "sizeKb": 1645,
+   "modified": "2024-09-06",
+   "sensor": true,
+   "files": [
+    "HP_6_Installation_Guide.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "HP_6_PRO_MODBUS_Quickstart.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "HP_6_PRO_MODBUS_Quickstart.pdf",
+   "sizeKb": 210,
+   "modified": "2024-09-06",
+   "sensor": true,
+   "files": [
+    "HP_6_PRO_MODBUS_Quickstart.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "HP_6_User_Manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "HP_6_User_Manual.pdf",
+   "sizeKb": 2454,
+   "modified": "2024-09-06",
+   "sensor": true,
+   "files": [
+    "HP_6_User_Manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "INSTUM_03446_en.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "INSTUM_03446_en.pdf",
+   "sizeKb": 2946,
+   "modified": "2023-11-10",
+   "sensor": true,
+   "files": [
+    "INSTUM_03446_en.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "INSTUM_03489_en.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "INSTUM_03489_en.pdf",
+   "sizeKb": 699,
+   "modified": "2023-11-10",
+   "sensor": true,
+   "files": [
+    "INSTUM_03489_en.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "INSTUM_04371_en.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "INSTUM_04371_en.pdf",
+   "sizeKb": 761,
+   "modified": "2023-11-10",
+   "sensor": true,
+   "files": [
+    "INSTUM_04371_en.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Laser Precipitation_Biral_5.4110.xx_.xxx.pdf",
+   "brand": "Biral",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Laser Precipitation_Biral_5.4110.xx_.xxx.pdf",
+   "sizeKb": 1389,
+   "modified": "2024-01-21",
+   "sensor": true,
+   "files": [
+    "Laser Precipitation_Biral_5.4110.xx_.xxx.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Leaf Wetness_INFWIN_LWS10.pdf",
+   "brand": "INFWIN",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Leaf Wetness_INFWIN_LWS10.pdf",
+   "sizeKb": 826,
+   "modified": "2024-04-23",
+   "sensor": true,
+   "files": [
+    "Leaf Wetness_INFWIN_LWS10.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Manual for BGT-ABS25 0.2mm 0.5mm Tipping Bucket Rain Gauge (Black Plastic Type) (1).pdf",
+   "brand": "BGT",
+   "model": "ABS25",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "Manual for BGT-ABS25 0.2mm 0.5mm Tipping Bucket Rain Gauge (Black Plastic Type) (1).pdf",
+   "sizeKb": 434,
+   "modified": "2026-05-08",
+   "sensor": true,
+   "files": [
+    "Manual for BGT-ABS25 0.2mm 0.5mm Tipping Bucket Rain Gauge (Black Plastic Type) (1).pdf",
+    "Manual for BGT-ABS25 0.2mm 0.5mm Tipping Bucket Rain Gauge (Black Plastic Type).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "manual_hies_clima.pdf",
+   "brand": "Hies",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "manual_hies_clima.pdf",
+   "sizeKb": 6739,
+   "modified": "2024-09-09",
+   "sensor": true,
+   "files": [
+    "manual_hies_clima.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "ml-01-manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "ml-01-manual.pdf",
+   "sizeKb": 955,
+   "modified": "2024-10-27",
+   "sensor": true,
+   "files": [
+    "ml-01-manual.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "ml-01-quick-start-guide-eng-jp-04-2022.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "ml-01-quick-start-guide-eng-jp-04-2022.pdf",
+   "sizeKb": 4264,
+   "modified": "2024-10-27",
+   "sensor": true,
+   "files": [
+    "ml-01-quick-start-guide-eng-jp-04-2022.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "PAR Sensor_EKO_ML-020P.pdf",
+   "brand": "EKO",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "PAR Sensor_EKO_ML-020P.pdf",
+   "sizeKb": 856,
+   "modified": "2024-10-14",
+   "sensor": true,
+   "files": [
+    "PAR Sensor_EKO_ML-020P.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "PAR Sensor_RIKA_RK200-02.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "PAR Sensor_RIKA_RK200-02.pdf",
+   "sizeKb": 217,
+   "modified": "2024-02-04",
+   "sensor": true,
+   "files": [
+    "PAR Sensor_RIKA_RK200-02.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "PAR Sensor_SENTEC_SEM228P.pdf",
+   "brand": "Sentec, SENTEC",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "PAR Sensor_SENTEC_SEM228P.pdf",
+   "sizeKb": 431,
+   "modified": "2024-11-27",
+   "sensor": true,
+   "files": [
+    "PAR Sensor_SENTEC_SEM228P.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "PAR Sensor_Zhao Taisheng_ZTS-300AL-GH(1).pdf",
+   "brand": "Zhao Taisheng",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "PAR Sensor_Zhao Taisheng_ZTS-300AL-GH(1).pdf",
+   "sizeKb": 455,
+   "modified": "2024-07-30",
+   "sensor": true,
+   "files": [
+    "PAR Sensor_Zhao Taisheng_ZTS-300AL-GH(1).pdf",
+    "PAR Sensor_Zhao Taisheng_ZTS-300AL-GH.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "PAR Sensor_Zhao Taisheng_ZTS-300AL-GH_IND.pdf",
+   "brand": "Zhao Taisheng",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "PAR Sensor_Zhao Taisheng_ZTS-300AL-GH_IND.pdf",
+   "sizeKb": 463,
+   "modified": "2026-05-28",
+   "sensor": true,
+   "files": [
+    "PAR Sensor_Zhao Taisheng_ZTS-300AL-GH_IND.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "PR-300AL-GH-N01.pdf",
+   "brand": "",
+   "model": "N01",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "PR-300AL-GH-N01.pdf",
+   "sizeKb": 715,
+   "modified": "2023-01-11",
+   "sensor": true,
+   "files": [
+    "PR-300AL-GH-N01.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Protocol RS485 Modbus-Temp sensor WD01.pdf",
+   "brand": "",
+   "model": "WD01",
+   "docType": "siap-baca",
+   "interface": "RS485, Modbus",
+   "note": "",
+   "fileName": "Protocol RS485 Modbus-Temp sensor WD01.pdf",
+   "sizeKb": 128,
+   "modified": "2025-01-06",
+   "sensor": true,
+   "files": [
+    "Protocol RS485 Modbus-Temp sensor WD01.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Pyranometer_RIKA_RK200-03.pdf",
+   "brand": "RIKA, Rika, METER",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Pyranometer_RIKA_RK200-03.pdf",
+   "sizeKb": 296,
+   "modified": "2026-05-12",
+   "sensor": true,
+   "files": [
+    "Pyranometer_RIKA_RK200-03.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Rainfall 200mm_TEXAS_tr-525-w2.pdf",
+   "brand": "Texas",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Rainfall 200mm_TEXAS_tr-525-w2.pdf",
+   "sizeKb": 655,
+   "modified": "2023-10-22",
+   "sensor": true,
+   "files": [
+    "Rainfall 200mm_TEXAS_tr-525-w2.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Rainfall 8in_TEXAS_tr-525usw.pdf",
+   "brand": "Texas",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Rainfall 8in_TEXAS_tr-525usw.pdf",
+   "sizeKb": 604,
+   "modified": "2023-10-20",
+   "sensor": true,
+   "files": [
+    "Rainfall 8in_TEXAS_tr-525usw.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Rainfall 9 in_TEXAS_ tr-525m.pdf",
+   "brand": "Texas",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Rainfall 9 in_TEXAS_ tr-525m.pdf",
+   "sizeKb": 601,
+   "modified": "2023-10-22",
+   "sensor": true,
+   "files": [
+    "Rainfall 9 in_TEXAS_ tr-525m.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Rainfall Meteorological_PRONAMIC.pdf",
+   "brand": "Pronamic",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Rainfall Meteorological_PRONAMIC.pdf",
+   "sizeKb": 1108,
+   "modified": "2023-10-24",
+   "sensor": true,
+   "files": [
+    "Rainfall Meteorological_PRONAMIC.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Rainfall Professional_PRONAMIC.pdf",
+   "brand": "Pronamic",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Rainfall Professional_PRONAMIC.pdf",
+   "sizeKb": 665,
+   "modified": "2023-12-21",
+   "sensor": true,
+   "files": [
+    "Rainfall Professional_PRONAMIC.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Rainfall_Barani_MeteoRain.pdf",
+   "brand": "Barani",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Rainfall_Barani_MeteoRain.pdf",
+   "sizeKb": 419,
+   "modified": "2024-07-11",
+   "sensor": true,
+   "files": [
+    "Rainfall_Barani_MeteoRain.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Rainfall_BGT_WS-601ABS2.pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Rainfall_BGT_WS-601ABS2.pdf",
+   "sizeKb": 684,
+   "modified": "2024-01-07",
+   "sensor": true,
+   "files": [
+    "Rainfall_BGT_WS-601ABS2.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Rainfall_BGT_WS-601SS.pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Rainfall_BGT_WS-601SS.pdf",
+   "sizeKb": 760,
+   "modified": "2024-09-05",
+   "sensor": true,
+   "files": [
+    "Rainfall_BGT_WS-601SS.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Rainfall_BGT_WS-601SS2(1).pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "Rainfall_BGT_WS-601SS2(1).pdf",
+   "sizeKb": 541,
+   "modified": "2024-09-05",
+   "sensor": true,
+   "files": [
+    "Rainfall_BGT_WS-601SS2(1).pdf",
+    "Rainfall_BGT_WS-601SS2.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Rainfall_Hyquest_TB4.pdf",
+   "brand": "Hyquest",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Rainfall_Hyquest_TB4.pdf",
+   "sizeKb": 1127,
+   "modified": "2024-03-27",
+   "sensor": true,
+   "files": [
+    "Rainfall_Hyquest_TB4.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Rainfall_Hyquest_TB7.pdf",
+   "brand": "Hyquest",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Rainfall_Hyquest_TB7.pdf",
+   "sizeKb": 975,
+   "modified": "2024-03-27",
+   "sensor": true,
+   "files": [
+    "Rainfall_Hyquest_TB7.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Rainfall_LSI.pdf",
+   "brand": "LSI",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Rainfall_LSI.pdf",
+   "sizeKb": 705,
+   "modified": "2024-07-14",
+   "sensor": true,
+   "files": [
+    "Rainfall_LSI.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Rainfall_RIKA_RK400-01.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Rainfall_RIKA_RK400-01.pdf",
+   "sizeKb": 260,
+   "modified": "2024-05-22",
+   "sensor": true,
+   "files": [
+    "Rainfall_RIKA_RK400-01.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RikaRK330-01(1).pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "RikaRK330-01(1).pdf",
+   "sizeKb": 150,
+   "modified": "2025-08-19",
+   "sensor": true,
+   "files": [
+    "RikaRK330-01(1).pdf",
+    "RikaRK330-01.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK100-01G Wind speed specification V5.0.pdf",
+   "brand": "",
+   "model": "RK100-01G",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "RK100-01G Wind speed specification V5.0.pdf",
+   "sizeKb": 3970,
+   "modified": "2026-02-01",
+   "sensor": true,
+   "files": [
+    "RK100-01G Wind speed specification V5.0.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK100-01G+Wind+speed+sensor+user+manual+V5.0.pdf",
+   "brand": "",
+   "model": "RK100-01G",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK100-01G+Wind+speed+sensor+user+manual+V5.0.pdf",
+   "sizeKb": 218,
+   "modified": "2026-03-09",
+   "sensor": true,
+   "files": [
+    "RK100-01G+Wind+speed+sensor+user+manual+V5.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK100-02_wind_speed_sensor.pdf",
+   "brand": "",
+   "model": "RK100",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK100-02_wind_speed_sensor.pdf",
+   "sizeKb": 1112,
+   "modified": "2020-07-22",
+   "sensor": true,
+   "files": [
+    "RK100-02_wind_speed_sensor.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK110-01 Wind Direction Sensor communication protocol V1.0.pdf",
+   "brand": "",
+   "model": "RK110-01",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK110-01 Wind Direction Sensor communication protocol V1.0.pdf",
+   "sizeKb": 126,
+   "modified": "2024-09-20",
+   "sensor": true,
+   "files": [
+    "RK110-01 Wind Direction Sensor communication protocol V1.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK110-01G wind direction specification V5.0.pdf",
+   "brand": "",
+   "model": "RK110-01G",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "RK110-01G wind direction specification V5.0.pdf",
+   "sizeKb": 2672,
+   "modified": "2026-02-01",
+   "sensor": true,
+   "files": [
+    "RK110-01G wind direction specification V5.0.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK110-01G+Wind+Direction+Sensor+user+manual+v5.0.pdf",
+   "brand": "",
+   "model": "RK110-01G",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK110-01G+Wind+Direction+Sensor+user+manual+v5.0.pdf",
+   "sizeKb": 207,
+   "modified": "2026-03-09",
+   "sensor": true,
+   "files": [
+    "RK110-01G+Wind+Direction+Sensor+user+manual+v5.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK110-02_wind_direction.pdf",
+   "brand": "",
+   "model": "RK110",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK110-02_wind_direction.pdf",
+   "sizeKb": 1048,
+   "modified": "2020-07-22",
+   "sensor": true,
+   "files": [
+    "RK110-02_wind_direction.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK200-03++Pyranometer+user+manualv1.0.pdf",
+   "brand": "METER",
+   "model": "RK200-03",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK200-03++Pyranometer+user+manualv1.0.pdf",
+   "sizeKb": 333,
+   "modified": "2024-12-12",
+   "sensor": true,
+   "files": [
+    "RK200-03++Pyranometer+user+manualv1.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK200-04 Solar Radiation.pdf",
+   "brand": "",
+   "model": "RK200-04",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK200-04 Solar Radiation.pdf",
+   "sizeKb": 153,
+   "modified": "2021-11-15",
+   "sensor": true,
+   "files": [
+    "RK200-04 Solar Radiation.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK200-17 UV sensor user manualv1.0.pdf",
+   "brand": "",
+   "model": "RK200-17",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK200-17 UV sensor user manualv1.0.pdf",
+   "sizeKb": 136,
+   "modified": "2025-01-22",
+   "sensor": true,
+   "files": [
+    "RK200-17 UV sensor user manualv1.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK330-01 Atmospheric Temperture, Humidity & Pressure Sensor  user manualv3.0.pdf",
+   "brand": "",
+   "model": "RK330-01",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK330-01 Atmospheric Temperture, Humidity & Pressure Sensor  user manualv3.0.pdf",
+   "sizeKb": 113,
+   "modified": "2025-10-06",
+   "sensor": true,
+   "files": [
+    "RK330-01 Atmospheric Temperture, Humidity & Pressure Sensor  user manualv3.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK400-10 Evaporation sensor communication protocol V1.0.pdf",
+   "brand": "",
+   "model": "RK400-10",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK400-10 Evaporation sensor communication protocol V1.0.pdf",
+   "sizeKb": 443,
+   "modified": "2024-02-02",
+   "sensor": true,
+   "files": [
+    "RK400-10 Evaporation sensor communication protocol V1.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK400-10 Evaporation Sensor user manualv1.0.pdf",
+   "brand": "",
+   "model": "RK400-10",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK400-10 Evaporation Sensor user manualv1.0.pdf",
+   "sizeKb": 177,
+   "modified": "2024-07-07",
+   "sensor": true,
+   "files": [
+    "RK400-10 Evaporation Sensor user manualv1.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "RK900-09 miniature ultrasonic weather Station user manual.pdf",
+   "brand": "",
+   "model": "RK900-09",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK900-09 miniature ultrasonic weather Station user manual.pdf",
+   "sizeKb": 204,
+   "modified": "2024-06-12",
+   "sensor": true,
+   "files": [
+    "RK900-09 miniature ultrasonic weather Station user manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Sensor 5 in 1_BGT_BGTW87XM1.pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Sensor 5 in 1_BGT_BGTW87XM1.pdf",
+   "sizeKb": 343,
+   "modified": "2024-12-25",
+   "sensor": true,
+   "files": [
+    "Sensor 5 in 1_BGT_BGTW87XM1.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Sensor 5 in 1_BGT_BGTW87XP1.pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Sensor 5 in 1_BGT_BGTW87XP1.pdf",
+   "sizeKb": 288,
+   "modified": "2023-11-10",
+   "sensor": true,
+   "files": [
+    "Sensor 5 in 1_BGT_BGTW87XP1.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Sensor 5 in 1_GILL_MaxiMet500.pdf",
+   "brand": "Gill, GILL",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Sensor 5 in 1_GILL_MaxiMet500.pdf",
+   "sizeKb": 196,
+   "modified": "2024-01-21",
+   "sensor": true,
+   "files": [
+    "Sensor 5 in 1_GILL_MaxiMet500.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Sensor 5 in 1_GILL_MaxiMet501.pdf",
+   "brand": "Gill, GILL",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Sensor 5 in 1_GILL_MaxiMet501.pdf",
+   "sizeKb": 209,
+   "modified": "2024-01-21",
+   "sensor": true,
+   "files": [
+    "Sensor 5 in 1_GILL_MaxiMet501.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Sensor 5 in 1_GILL_MaxiMet600.pdf",
+   "brand": "Gill, GILL",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Sensor 5 in 1_GILL_MaxiMet600.pdf",
+   "sizeKb": 215,
+   "modified": "2024-01-21",
+   "sensor": true,
+   "files": [
+    "Sensor 5 in 1_GILL_MaxiMet600.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Sensor 5 in 1_Handan Yantai_XF500 Compact Weather Station.pdf",
+   "brand": "Handan Yantai",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Sensor 5 in 1_Handan Yantai_XF500 Compact Weather Station.pdf",
+   "sizeKb": 457,
+   "modified": "2026-11-22",
+   "sensor": true,
+   "files": [
+    "Sensor 5 in 1_Handan Yantai_XF500 Compact Weather Station.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Sensor 5 in 1_Handan Yantai_XF500L Compact Weather Station.pdf",
+   "brand": "Handan Yantai",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Sensor 5 in 1_Handan Yantai_XF500L Compact Weather Station.pdf",
+   "sizeKb": 448,
+   "modified": "2026-11-22",
+   "sensor": true,
+   "files": [
+    "Sensor 5 in 1_Handan Yantai_XF500L Compact Weather Station.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Sensor 5 in 1_RIKA_RK900-09.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Sensor 5 in 1_RIKA_RK900-09.pdf",
+   "sizeKb": 167,
+   "modified": "2024-05-07",
+   "sensor": true,
+   "files": [
+    "Sensor 5 in 1_RIKA_RK900-09.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Sentec_SEM228P_PAR Sensor.pdf",
+   "brand": "Sentec, SENTEC",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Sentec_SEM228P_PAR Sensor.pdf",
+   "sizeKb": 516,
+   "modified": "2024-01-29",
+   "sensor": true,
+   "files": [
+    "Sentec_SEM228P_PAR Sensor.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Sentec_SEM228V_UV Sensor.pdf",
+   "brand": "Sentec, SENTEC",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Sentec_SEM228V_UV Sensor.pdf",
+   "sizeKb": 449,
+   "modified": "2021-12-04",
+   "sensor": true,
+   "files": [
+    "Sentec_SEM228V_UV Sensor.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Sentect_SEMI1000 Manual_5or6 in 1.pdf",
+   "brand": "Sentec, SENTEC",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Sentect_SEMI1000 Manual_5or6 in 1.pdf",
+   "sizeKb": 925,
+   "modified": "2021-12-04",
+   "sensor": true,
+   "files": [
+    "Sentect_SEMI1000 Manual_5or6 in 1.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Shield_BARANI_MeteoShield Pro.pdf",
+   "brand": "Barani",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Shield_BARANI_MeteoShield Pro.pdf",
+   "sizeKb": 611,
+   "modified": "2023-12-29",
+   "sensor": true,
+   "files": [
+    "Shield_BARANI_MeteoShield Pro.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "sm9568b-stainless-steel-uv-sensor-manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "sm9568b-stainless-steel-uv-sensor-manual.pdf",
+   "sizeKb": 381,
+   "modified": "2023-06-22",
+   "sensor": true,
+   "files": [
+    "sm9568b-stainless-steel-uv-sensor-manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Solar Radiation Accessories Ventilation_EKO_MV-01.pdf",
+   "brand": "EKO",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Solar Radiation Accessories Ventilation_EKO_MV-01.pdf",
+   "sizeKb": 130,
+   "modified": "2024-01-21",
+   "sensor": true,
+   "files": [
+    "Solar Radiation Accessories Ventilation_EKO_MV-01.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Solar Radiation Pyranometer_INFWIN_PYR20.pdf",
+   "brand": "METER, INFWIN",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Solar Radiation Pyranometer_INFWIN_PYR20.pdf",
+   "sizeKb": 835,
+   "modified": "2024-02-04",
+   "sensor": true,
+   "files": [
+    "Solar Radiation Pyranometer_INFWIN_PYR20.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Solar Radiation Pyranometer_KippZonen_SP Lite2.pdf",
+   "brand": "KippZonen, METER",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Solar Radiation Pyranometer_KippZonen_SP Lite2.pdf",
+   "sizeKb": 167,
+   "modified": "2024-02-04",
+   "sensor": true,
+   "files": [
+    "Solar Radiation Pyranometer_KippZonen_SP Lite2.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Solar Radiation_BARANI_MeteoSolar SR20.pdf",
+   "brand": "Barani",
+   "model": "SR20",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Solar Radiation_BARANI_MeteoSolar SR20.pdf",
+   "sizeKb": 152,
+   "modified": "2023-11-01",
+   "sensor": true,
+   "files": [
+    "Solar Radiation_BARANI_MeteoSolar SR20.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Solar Radiation_EKO_ML-01.pdf",
+   "brand": "EKO",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Solar Radiation_EKO_ML-01.pdf",
+   "sizeKb": 503,
+   "modified": "2026-05-05",
+   "sensor": true,
+   "files": [
+    "Solar Radiation_EKO_ML-01.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Solar Radiation_EKO_MS-60S.pdf",
+   "brand": "EKO",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Solar Radiation_EKO_MS-60S.pdf",
+   "sizeKb": 692,
+   "modified": "2024-01-21",
+   "sensor": true,
+   "files": [
+    "Solar Radiation_EKO_MS-60S.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Solar Radiation_EKO_MS-80S.pdf",
+   "brand": "EKO",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Solar Radiation_EKO_MS-80S.pdf",
+   "sizeKb": 633,
+   "modified": "2024-01-21",
+   "sensor": true,
+   "files": [
+    "Solar Radiation_EKO_MS-80S.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Solar Radiation_LSI_DPA952.pdf",
+   "brand": "LSI",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Solar Radiation_LSI_DPA952.pdf",
+   "sizeKb": 362,
+   "modified": "2023-10-24",
+   "sensor": true,
+   "files": [
+    "Solar Radiation_LSI_DPA952.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Solar Radiation_Rika_RK200-04.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Solar Radiation_Rika_RK200-04.pdf",
+   "sizeKb": 392,
+   "modified": "2023-11-01",
+   "sensor": true,
+   "files": [
+    "Solar Radiation_Rika_RK200-04.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Sunshine Duration_LSI_DPD504.1.pdf",
+   "brand": "LSI",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Sunshine Duration_LSI_DPD504.1.pdf",
+   "sizeKb": 292,
+   "modified": "2024-01-01",
+   "sensor": true,
+   "files": [
+    "Sunshine Duration_LSI_DPD504.1.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Temp Hum Indoor_RIKA_RK330-02.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Temp Hum Indoor_RIKA_RK330-02.pdf",
+   "sizeKb": 131,
+   "modified": "2024-05-09",
+   "sensor": true,
+   "files": [
+    "Temp Hum Indoor_RIKA_RK330-02.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Temp Hum Press_RIKA_RK33001B.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Temp Hum Press_RIKA_RK33001B.pdf",
+   "sizeKb": 398,
+   "modified": "2023-11-10",
+   "sensor": true,
+   "files": [
+    "Temp Hum Press_RIKA_RK33001B.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Temp Hum_BARANI_MeteoTemp.pdf",
+   "brand": "Barani",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Temp Hum_BARANI_MeteoTemp.pdf",
+   "sizeKb": 360,
+   "modified": "2023-11-09",
+   "sensor": true,
+   "files": [
+    "Temp Hum_BARANI_MeteoTemp.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Temp Hum_LSI_DMA975.pdf",
+   "brand": "LSI",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Temp Hum_LSI_DMA975.pdf",
+   "sizeKb": 474,
+   "modified": "2023-10-22",
+   "sensor": true,
+   "files": [
+    "Temp Hum_LSI_DMA975.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Temp Sensor Datasheet WD01.pdf",
+   "brand": "",
+   "model": "WD01",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Temp Sensor Datasheet WD01.pdf",
+   "sizeKb": 160,
+   "modified": "2025-01-06",
+   "sensor": true,
+   "files": [
+    "Temp Sensor Datasheet WD01.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "thies_clima_report.pdf",
+   "brand": "Thies, Hies",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "thies_clima_report.pdf",
+   "sizeKb": 784,
+   "modified": "2024-09-09",
+   "sensor": true,
+   "files": [
+    "thies_clima_report.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "tr-525i_rainfall_user_s_manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "tr-525i_rainfall_user_s_manual.pdf",
+   "sizeKb": 862,
+   "modified": "2023-11-10",
+   "sensor": true,
+   "files": [
+    "tr-525i_rainfall_user_s_manual.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "ultrasonic wind speed & direction sensor.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "ultrasonic wind speed & direction sensor.pdf",
+   "sizeKb": 489,
+   "modified": "2021-11-29",
+   "sensor": true,
+   "files": [
+    "ultrasonic wind speed & direction sensor.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "UM-ALS20-Ambient-Light-Sensor.pdf",
+   "brand": "",
+   "model": "ALS20",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "UM-ALS20-Ambient-Light-Sensor.pdf",
+   "sizeKb": 837,
+   "modified": "2023-09-05",
+   "sensor": true,
+   "files": [
+    "UM-ALS20-Ambient-Light-Sensor.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "UM-DigiTHP-Air-Humidity-Temperature-and-Barometric-Pressure-Sensor.pdf",
+   "brand": "DigiTHP",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "UM-DigiTHP-Air-Humidity-Temperature-and-Barometric-Pressure-Sensor.pdf",
+   "sizeKb": 728,
+   "modified": "2026-03-10",
+   "sensor": true,
+   "files": [
+    "UM-DigiTHP-Air-Humidity-Temperature-and-Barometric-Pressure-Sensor.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "User guide of Veinasa-ZW Solar Ultraviolet Radiation Sensor.pdf",
+   "brand": "Veinasa",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "User guide of Veinasa-ZW Solar Ultraviolet Radiation Sensor.pdf",
+   "sizeKb": 691,
+   "modified": "2023-09-05",
+   "sensor": true,
+   "files": [
+    "User guide of Veinasa-ZW Solar Ultraviolet Radiation Sensor.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "UV Radiation_Rika_RK200-07.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "UV Radiation_Rika_RK200-07.pdf",
+   "sizeKb": 306,
+   "modified": "2023-11-01",
+   "sensor": true,
+   "files": [
+    "UV Radiation_Rika_RK200-07.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "UV Radiation_Zhao Taisheng_ZTS-300AL-UV.pdf",
+   "brand": "Zhao Taisheng",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "UV Radiation_Zhao Taisheng_ZTS-300AL-UV.pdf",
+   "sizeKb": 634,
+   "modified": "2024-05-22",
+   "sensor": true,
+   "files": [
+    "UV Radiation_Zhao Taisheng_ZTS-300AL-UV.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "UV Sensor (China).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "UV Sensor (China).pdf",
+   "sizeKb": 827,
+   "modified": "2021-12-04",
+   "sensor": true,
+   "files": [
+    "UV Sensor (China).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "UV Sensor (English).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "UV Sensor (English).pdf",
+   "sizeKb": 386,
+   "modified": "2023-11-06",
+   "sensor": true,
+   "files": [
+    "UV Sensor (English).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "UV Sensor.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "UV Sensor.pdf",
+   "sizeKb": 827,
+   "modified": "2021-12-04",
+   "sensor": true,
+   "files": [
+    "UV Sensor.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "UV_BGT_BGT-UV(L).pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "UV_BGT_BGT-UV(L).pdf",
+   "sizeKb": 313,
+   "modified": "2026-04-24",
+   "sensor": true,
+   "files": [
+    "UV_BGT_BGT-UV(L).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "UVA UVB Radiometers_EKO_MS-10S_MS-11S.pdf",
+   "brand": "EKO, METER",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "UVA UVB Radiometers_EKO_MS-10S_MS-11S.pdf",
+   "sizeKb": 524,
+   "modified": "2024-01-21",
+   "sensor": true,
+   "files": [
+    "UVA UVB Radiometers_EKO_MS-10S_MS-11S.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "vantage_pro._commandpdf.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "vantage_pro._commandpdf.pdf",
+   "sizeKb": 375,
+   "modified": "2021-12-29",
+   "sensor": true,
+   "files": [
+    "vantage_pro._commandpdf.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Direction_RIKA_RK110-01.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Direction_RIKA_RK110-01.pdf",
+   "sizeKb": 216,
+   "modified": "2024-02-06",
+   "sensor": true,
+   "files": [
+    "Wind Direction_RIKA_RK110-01.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Direction_Rika_RK110-02.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Direction_Rika_RK110-02.pdf",
+   "sizeKb": 292,
+   "modified": "2023-11-01",
+   "sensor": true,
+   "files": [
+    "Wind Direction_Rika_RK110-02.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Speed Direction 3axis_GILL_WindMaster Pro.pdf",
+   "brand": "Gill, GILL",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Speed Direction 3axis_GILL_WindMaster Pro.pdf",
+   "sizeKb": 186,
+   "modified": "2024-01-21",
+   "sensor": true,
+   "files": [
+    "Wind Speed Direction 3axis_GILL_WindMaster Pro.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Speed Direction 3axis_GILL_WindMaster.pdf",
+   "brand": "Gill, GILL",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Speed Direction 3axis_GILL_WindMaster.pdf",
+   "sizeKb": 220,
+   "modified": "2024-01-21",
+   "sensor": true,
+   "files": [
+    "Wind Speed Direction 3axis_GILL_WindMaster.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Speed Direction Ultrasonic_GILL_WindSonic60.pdf",
+   "brand": "Gill, GILL",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Speed Direction Ultrasonic_GILL_WindSonic60.pdf",
+   "sizeKb": 235,
+   "modified": "2024-01-21",
+   "sensor": true,
+   "files": [
+    "Wind Speed Direction Ultrasonic_GILL_WindSonic60.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Speed Direction Ultrasonic_GILL_WindSonic75.pdf",
+   "brand": "Gill, GILL",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Speed Direction Ultrasonic_GILL_WindSonic75.pdf",
+   "sizeKb": 325,
+   "modified": "2024-01-21",
+   "sensor": true,
+   "files": [
+    "Wind Speed Direction Ultrasonic_GILL_WindSonic75.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Speed Direction Ultrasonic_LSI_DNB105.2.pdf",
+   "brand": "LSI",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Speed Direction Ultrasonic_LSI_DNB105.2.pdf",
+   "sizeKb": 455,
+   "modified": "2023-10-24",
+   "sensor": true,
+   "files": [
+    "Wind Speed Direction Ultrasonic_LSI_DNB105.2.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Speed Direction Ultrasonic_RIKA_RK120-03.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Speed Direction Ultrasonic_RIKA_RK120-03.pdf",
+   "sizeKb": 268,
+   "modified": "2024-02-04",
+   "sensor": true,
+   "files": [
+    "Wind Speed Direction Ultrasonic_RIKA_RK120-03.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Speed Direction Ultrasonic_RIKA_RK120-07.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Speed Direction Ultrasonic_RIKA_RK120-07.pdf",
+   "sizeKb": 157,
+   "modified": "2024-01-26",
+   "sensor": true,
+   "files": [
+    "Wind Speed Direction Ultrasonic_RIKA_RK120-07.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Speed Direction_BARANI_MeteoWind 2.pdf",
+   "brand": "Barani",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Speed Direction_BARANI_MeteoWind 2.pdf",
+   "sizeKb": 267,
+   "modified": "2023-11-09",
+   "sensor": true,
+   "files": [
+    "Wind Speed Direction_BARANI_MeteoWind 2.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Speed Direction_LSI_DNA921.pdf",
+   "brand": "LSI",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Speed Direction_LSI_DNA921.pdf",
+   "sizeKb": 464,
+   "modified": "2023-10-24",
+   "sensor": true,
+   "files": [
+    "Wind Speed Direction_LSI_DNA921.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Speed Direction_RIKA_RK120-01.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Speed Direction_RIKA_RK120-01.pdf",
+   "sizeKb": 313,
+   "modified": "2024-01-26",
+   "sensor": true,
+   "files": [
+    "Wind Speed Direction_RIKA_RK120-01.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Speed_RIKA_RK100-01.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Speed_RIKA_RK100-01.pdf",
+   "sizeKb": 265,
+   "modified": "2024-02-06",
+   "sensor": true,
+   "files": [
+    "Wind Speed_RIKA_RK100-01.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "Wind Speed_Rika_RK100-02.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Wind Speed_Rika_RK100-02.pdf",
+   "sizeKb": 316,
+   "modified": "2023-11-01",
+   "sensor": true,
+   "files": [
+    "Wind Speed_Rika_RK100-02.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "WS601SS SH Full Steel Stainless Tipping bucket Rain gauge manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "WS601SS SH Full Steel Stainless Tipping bucket Rain gauge manual.pdf",
+   "sizeKb": 760,
+   "modified": "2023-08-30",
+   "sensor": true,
+   "files": [
+    "WS601SS SH Full Steel Stainless Tipping bucket Rain gauge manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "xf500_compact_weather_station_user_guide.md",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "xf500_compact_weather_station_user_guide.md",
+   "sizeKb": 21,
+   "modified": "2026-11-22",
+   "sensor": true,
+   "files": [
+    "xf500_compact_weather_station_user_guide.md"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "xf500l_compact_weather_station_manual.md",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "xf500l_compact_weather_station_manual.md",
+   "sizeKb": 20,
+   "modified": "2026-11-22",
+   "sensor": true,
+   "files": [
+    "xf500l_compact_weather_station_manual.md"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "xy-md02-manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "xy-md02-manual.pdf",
+   "sizeKb": 836,
+   "modified": "2026-07-22",
+   "sensor": true,
+   "files": [
+    "xy-md02-manual.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "zoglab_rain_sensor.pdf",
+   "brand": "Zoglab",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "zoglab_rain_sensor.pdf",
+   "sizeKb": 634,
+   "modified": "2024-02-06",
+   "sensor": true,
+   "files": [
+    "zoglab_rain_sensor.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Cuaca / AWS",
+   "name": "普锐森社光合有效辐射传感器（485型）.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "普锐森社光合有效辐射传感器（485型）.pdf",
+   "sizeKb": 665,
+   "modified": "2023-01-11",
+   "sensor": true,
+   "files": [
+    "普锐森社光合有效辐射传感器（485型）.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "2_Hydro-STIV Portable_Setup_Instructions.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "2_Hydro-STIV Portable_Setup_Instructions.pdf",
+   "sizeKb": 299,
+   "modified": "2025-07-17",
+   "sensor": true,
+   "files": [
+    "2_Hydro-STIV Portable_Setup_Instructions.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "3_Hydro-STIV Portable_Calibration Procedure.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "3_Hydro-STIV Portable_Calibration Procedure.pdf",
+   "sizeKb": 888,
+   "modified": "2025-07-17",
+   "sensor": true,
+   "files": [
+    "3_Hydro-STIV Portable_Calibration Procedure.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "4_Hydro-STIV Portable_Final operation check.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "4_Hydro-STIV Portable_Final operation check.pdf",
+   "sizeKb": 565,
+   "modified": "2025-07-17",
+   "sensor": true,
+   "files": [
+    "4_Hydro-STIV Portable_Final operation check.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Camera_GEOLUX_HydroCam.pdf",
+   "brand": "Geolux",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Camera_GEOLUX_HydroCam.pdf",
+   "sizeKb": 234,
+   "modified": "2024-04-02",
+   "sensor": true,
+   "files": [
+    "Camera_GEOLUX_HydroCam.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Communication Protocol JBRD-500WL Flowmeter.pdf",
+   "brand": "METER",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Communication Protocol JBRD-500WL Flowmeter.pdf",
+   "sizeKb": 186,
+   "modified": "2024-11-11",
+   "sensor": true,
+   "files": [
+    "Communication Protocol JBRD-500WL Flowmeter.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Communication Protocol JBRD-600WL Flowmeter.pdf",
+   "brand": "METER",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Communication Protocol JBRD-600WL Flowmeter.pdf",
+   "sizeKb": 186,
+   "modified": "2024-11-11",
+   "sensor": true,
+   "files": [
+    "Communication Protocol JBRD-600WL Flowmeter.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Flowmeter communication protocol.pdf",
+   "brand": "METER",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Flowmeter communication protocol.pdf",
+   "sizeKb": 688,
+   "modified": "2024-10-07",
+   "sensor": true,
+   "files": [
+    "Flowmeter communication protocol.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Flowmeter Electromagnetic_HOLYKELL_4800E.pdf",
+   "brand": "Holykell, METER",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Flowmeter Electromagnetic_HOLYKELL_4800E.pdf",
+   "sizeKb": 1550,
+   "modified": "2024-01-01",
+   "sensor": true,
+   "files": [
+    "Flowmeter Electromagnetic_HOLYKELL_4800E.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Flowmeter_AQUAS_SMR63.pdf",
+   "brand": "METER, AQUAS",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Flowmeter_AQUAS_SMR63.pdf",
+   "sizeKb": 5494,
+   "modified": "2023-10-26",
+   "sensor": true,
+   "files": [
+    "Flowmeter_AQUAS_SMR63.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Flowmeter_Gallop_GRD-900.pdf",
+   "brand": "METER, Gallop",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Flowmeter_Gallop_GRD-900.pdf",
+   "sizeKb": 386,
+   "modified": "2024-07-23",
+   "sensor": true,
+   "files": [
+    "Flowmeter_Gallop_GRD-900.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Flowmeter_Geolux_RSS-2-300W.pdf",
+   "brand": "Geolux, METER",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Flowmeter_Geolux_RSS-2-300W.pdf",
+   "sizeKb": 223,
+   "modified": "2024-03-26",
+   "sensor": true,
+   "files": [
+    "Flowmeter_Geolux_RSS-2-300W.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Flowmeter_Geolux_RSS-2-300WL.pdf",
+   "brand": "Geolux, METER",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Flowmeter_Geolux_RSS-2-300WL.pdf",
+   "sizeKb": 220,
+   "modified": "2024-01-01",
+   "sensor": true,
+   "files": [
+    "Flowmeter_Geolux_RSS-2-300WL.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Flowmeter_Hebei Jubo_JBRD-600LL.pdf",
+   "brand": "METER, Jubo, Hebei Jubo",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Flowmeter_Hebei Jubo_JBRD-600LL.pdf",
+   "sizeKb": 1024,
+   "modified": "2026-04-22",
+   "sensor": true,
+   "files": [
+    "Flowmeter_Hebei Jubo_JBRD-600LL.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Flowmeter_Holykell_HRF600.pdf",
+   "brand": "Holykell, METER",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Flowmeter_Holykell_HRF600.pdf",
+   "sizeKb": 838,
+   "modified": "2023-12-12",
+   "sensor": true,
+   "files": [
+    "Flowmeter_Holykell_HRF600.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Flowmeter_Holykell_HRF600S.pdf",
+   "brand": "Holykell, METER",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Flowmeter_Holykell_HRF600S.pdf",
+   "sizeKb": 824,
+   "modified": "2023-12-12",
+   "sensor": true,
+   "files": [
+    "Flowmeter_Holykell_HRF600S.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Flowmeter_Holykell_UF2000B UF2000M.pdf",
+   "brand": "Holykell, METER",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Flowmeter_Holykell_UF2000B UF2000M.pdf",
+   "sizeKb": 2255,
+   "modified": "2026-08-09",
+   "sensor": true,
+   "files": [
+    "Flowmeter_Holykell_UF2000B UF2000M.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Flowmeter_MAC_MRCM-600.pdf",
+   "brand": "MAC, METER",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Flowmeter_MAC_MRCM-600.pdf",
+   "sizeKb": 1088,
+   "modified": "2024-07-29",
+   "sensor": true,
+   "files": [
+    "Flowmeter_MAC_MRCM-600.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Hydro-STIV Portable License Agreement_checkbox.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Hydro-STIV Portable License Agreement_checkbox.pdf",
+   "sizeKb": 348,
+   "modified": "2025-07-17",
+   "sensor": true,
+   "files": [
+    "Hydro-STIV Portable License Agreement_checkbox.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "JBRD-600WL Flow Meter.pdf",
+   "brand": "METER",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "JBRD-600WL Flow Meter.pdf",
+   "sizeKb": 246,
+   "modified": "2024-11-11",
+   "sensor": true,
+   "files": [
+    "JBRD-600WL Flow Meter.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Flow / Debit",
+   "name": "Jubo Flow meter instruction manual（bluetooth）.pdf",
+   "brand": "METER, Jubo",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "Bluetooth",
+   "note": "",
+   "fileName": "Jubo Flow meter instruction manual（bluetooth）.pdf",
+   "sizeKb": 707,
+   "modified": "2026-08-05",
+   "sensor": true,
+   "files": [
+    "Jubo Flow meter instruction manual（bluetooth）.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "AQD5000 manual-EN-SAFEGAS-V1.0-20230105.pdf",
+   "brand": "Safegas",
+   "model": "AQD5000",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "AQD5000 manual-EN-SAFEGAS-V1.0-20230105.pdf",
+   "sizeKb": 1709,
+   "modified": "2025-11-30",
+   "sensor": true,
+   "files": [
+    "AQD5000 manual-EN-SAFEGAS-V1.0-20230105.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "AQMS-1000 Air Quality Monitoring System V202405.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "AQMS-1000 Air Quality Monitoring System V202405.pdf",
+   "sizeKb": 4365,
+   "modified": "2024-06-03",
+   "sensor": true,
+   "files": [
+    "AQMS-1000 Air Quality Monitoring System V202405.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "AQMS_Winsen_ZEHSO4.pdf",
+   "brand": "Winsen",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "AQMS_Winsen_ZEHSO4.pdf",
+   "sizeKb": 573,
+   "modified": "2024-05-15",
+   "sensor": true,
+   "files": [
+    "AQMS_Winsen_ZEHSO4.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "AQMS_Zoglab_AQI.pdf",
+   "brand": "Zoglab",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "AQMS_Zoglab_AQI.pdf",
+   "sizeKb": 980,
+   "modified": "2024-05-08",
+   "sensor": true,
+   "files": [
+    "AQMS_Zoglab_AQI.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "CL4, CD4, OZ1, CL2 User manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "CL4, CD4, OZ1, CL2 User manual.pdf",
+   "sizeKb": 461,
+   "modified": "2025-12-18",
+   "sensor": true,
+   "files": [
+    "CL4, CD4, OZ1, CL2 User manual.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "CO2 Indoor Outdoor_RIKA_RK300-03.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "CO2 Indoor Outdoor_RIKA_RK300-03.pdf",
+   "sizeKb": 234,
+   "modified": "2024-05-09",
+   "sensor": true,
+   "files": [
+    "CO2 Indoor Outdoor_RIKA_RK300-03.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "CO2_Winsen_MH-411D.pdf",
+   "brand": "Winsen",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "CO2_Winsen_MH-411D.pdf",
+   "sizeKb": 903,
+   "modified": "2024-05-15",
+   "sensor": true,
+   "files": [
+    "CO2_Winsen_MH-411D.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "CWT-BY Air Environment Sensor Manual (1).pdf",
+   "brand": "CWT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "CWT-BY Air Environment Sensor Manual (1).pdf",
+   "sizeKb": 360,
+   "modified": "2022-10-24",
+   "sensor": true,
+   "files": [
+    "CWT-BY Air Environment Sensor Manual (1).pdf",
+    "CWT-BY Air Environment Sensor Manual(1).pdf",
+    "CWT-BY Air Environment Sensor Manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "DigiGas-TOXIC-Hazardous-Gas-Concentration-Sensor-User-Manual-RS485-SDI-12-Interface.pdf",
+   "brand": "DigiGas",
+   "model": "RS485-SDI-12",
+   "docType": "siap-baca",
+   "interface": "RS485, SDI-12",
+   "note": "",
+   "fileName": "DigiGas-TOXIC-Hazardous-Gas-Concentration-Sensor-User-Manual-RS485-SDI-12-Interface.pdf",
+   "sizeKb": 1516,
+   "modified": "2026-03-10",
+   "sensor": true,
+   "files": [
+    "DigiGas-TOXIC-Hazardous-Gas-Concentration-Sensor-User-Manual-RS485-SDI-12-Interface.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "DigiGas-VOC-TVOC-eCO2-and-Air-Quality-Index-Sensor-User-Manual-RS485-SDI-12-Interface.pdf",
+   "brand": "DigiGas",
+   "model": "RS485-SDI-12",
+   "docType": "siap-baca",
+   "interface": "RS485, SDI-12",
+   "note": "",
+   "fileName": "DigiGas-VOC-TVOC-eCO2-and-Air-Quality-Index-Sensor-User-Manual-RS485-SDI-12-Interface.pdf",
+   "sizeKb": 1862,
+   "modified": "2026-03-10",
+   "sensor": true,
+   "files": [
+    "DigiGas-VOC-TVOC-eCO2-and-Air-Quality-Index-Sensor-User-Manual-RS485-SDI-12-Interface.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "DS205 infrared CO2 Module User Manual.pdf",
+   "brand": "",
+   "model": "DS205",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "DS205 infrared CO2 Module User Manual.pdf",
+   "sizeKb": 795,
+   "modified": "2022-03-15",
+   "sensor": true,
+   "files": [
+    "DS205 infrared CO2 Module User Manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "Gas Sensor Parameters-20260608.pdf",
+   "brand": "METER",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Gas Sensor Parameters-20260608.pdf",
+   "sizeKb": 1158,
+   "modified": "2026-07-06",
+   "sensor": true,
+   "files": [
+    "Gas Sensor Parameters-20260608.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "HARD-406 ENG USER MANUAL 1.0.pdf",
+   "brand": "",
+   "model": "HARD-406",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "HARD-406 ENG USER MANUAL 1.0.pdf",
+   "sizeKb": 1448,
+   "modified": "2026-10-19",
+   "sensor": true,
+   "files": [
+    "HARD-406 ENG USER MANUAL 1.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "Multi Sensor Air & Gas.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Multi Sensor Air & Gas.pdf",
+   "sizeKb": 331,
+   "modified": "2021-12-04",
+   "sensor": true,
+   "files": [
+    "Multi Sensor Air & Gas.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "NH3 Indoor_RIKA_RK300-07.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "NH3 Indoor_RIKA_RK300-07.pdf",
+   "sizeKb": 235,
+   "modified": "2024-05-05",
+   "sensor": true,
+   "files": [
+    "NH3 Indoor_RIKA_RK300-07.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "NO2-406 User Manual ENG 1.0.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "NO2-406 User Manual ENG 1.0.pdf",
+   "sizeKb": 2148,
+   "modified": "2025-05-25",
+   "sensor": true,
+   "files": [
+    "NO2-406 User Manual ENG 1.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "Noise_RIKA_RK300-06 Microphone.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Noise_RIKA_RK300-06 Microphone.pdf",
+   "sizeKb": 398,
+   "modified": "2024-06-17",
+   "sensor": true,
+   "files": [
+    "Noise_RIKA_RK300-06 Microphone.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "Noise_RIKA_RK300-06 Mushroom.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Noise_RIKA_RK300-06 Mushroom.pdf",
+   "sizeKb": 136,
+   "modified": "2024-06-17",
+   "sensor": true,
+   "files": [
+    "Noise_RIKA_RK300-06 Mushroom.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "PM2.5 PM10_RIKA_RK300-02.pdf",
+   "brand": "RIKA, Rika",
+   "model": "PM10_RIKA_RK300-02",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "PM2.5 PM10_RIKA_RK300-02.pdf",
+   "sizeKb": 212,
+   "modified": "2024-05-15",
+   "sensor": true,
+   "files": [
+    "PM2.5 PM10_RIKA_RK300-02.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "PM2.5 PM10_Winsen_ZH03B.pdf",
+   "brand": "Winsen",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "PM2.5 PM10_Winsen_ZH03B.pdf",
+   "sizeKb": 1342,
+   "modified": "2024-05-15",
+   "sensor": true,
+   "files": [
+    "PM2.5 PM10_Winsen_ZH03B.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "PM2.5 PM10_ZOGLAB_PMS100.pdf",
+   "brand": "Zoglab",
+   "model": "PM10_ZOGLAB_PMS100",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "PM2.5 PM10_ZOGLAB_PMS100.pdf",
+   "sizeKb": 1409,
+   "modified": "2024-05-08",
+   "sensor": true,
+   "files": [
+    "PM2.5 PM10_ZOGLAB_PMS100.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "PMS100 Particulate Matter Sensor Installation Guide-20240819.pdf",
+   "brand": "",
+   "model": "PMS100",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "PMS100 Particulate Matter Sensor Installation Guide-20240819.pdf",
+   "sizeKb": 151,
+   "modified": "2024-08-25",
+   "sensor": true,
+   "files": [
+    "PMS100 Particulate Matter Sensor Installation Guide-20240819.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "rika_rk300-07_nh3_ammonia_concentration_sensor_SCAN.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-terbaca",
+   "interface": "",
+   "note": "",
+   "fileName": "rika_rk300-07_nh3_ammonia_concentration_sensor_SCAN.pdf",
+   "sizeKb": 1024,
+   "modified": "2024-06-17",
+   "sensor": true,
+   "files": [
+    "rika_rk300-07_nh3_ammonia_concentration_sensor_SCAN.pdf"
+   ],
+   "extractStatus": "tidak-terbaca"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "rk300-07 nh3 concentration sensor user manualv2.0.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "rk300-07 nh3 concentration sensor user manualv2.0.pdf",
+   "sizeKb": 493,
+   "modified": "2024-06-17",
+   "sensor": true,
+   "files": [
+    "rk300-07 nh3 concentration sensor user manualv2.0.pdf",
+    "rk300-07 新款nh3 concentration sensor user manualv2.0(1).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "UPDATE_CWT-BY Air Environment Sensor Manual-1.pdf",
+   "brand": "CWT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "Versi terbaru ditandai di nama file",
+   "fileName": "UPDATE_CWT-BY Air Environment Sensor Manual-1.pdf",
+   "sizeKb": 360,
+   "modified": "2022-10-13",
+   "sensor": true,
+   "files": [
+    "UPDATE_CWT-BY Air Environment Sensor Manual-1.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Gas / Udara",
+   "name": "VOC_Winsen_4R-PID.pdf",
+   "brand": "Winsen",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "VOC_Winsen_4R-PID.pdf",
+   "sizeKb": 879,
+   "modified": "2024-05-15",
+   "sensor": true,
+   "files": [
+    "VOC_Winsen_4R-PID.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "1_How to check IMEI and serial number .pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "1_How to check IMEI and serial number .pdf",
+   "sizeKb": 300,
+   "modified": "2025-07-17",
+   "sensor": true,
+   "files": [
+    "1_How to check IMEI and serial number .pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "8 Ways to Power a Proteus.pdf",
+   "brand": "Proteus",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "8 Ways to Power a Proteus.pdf",
+   "sizeKb": 1433,
+   "modified": "2022-10-04",
+   "sensor": true,
+   "files": [
+    "8 Ways to Power a Proteus.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "A-Comparison-of-Proteus-and-UV-Vis-Technology-v1.6.pdf",
+   "brand": "Proteus",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "A-Comparison-of-Proteus-and-UV-Vis-Technology-v1.6.pdf",
+   "sizeKb": 534,
+   "modified": "2022-10-04",
+   "sensor": true,
+   "files": [
+    "A-Comparison-of-Proteus-and-UV-Vis-Technology-v1.6.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Application-note-field-measurement-BOD.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Application-note-field-measurement-BOD.pdf",
+   "sizeKb": 1000,
+   "modified": "2022-10-04",
+   "sensor": true,
+   "files": [
+    "Application-note-field-measurement-BOD.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "BGA-Modbus协议.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "BGA-Modbus协议.pdf",
+   "sizeKb": 121,
+   "modified": "2021-11-09",
+   "sensor": true,
+   "files": [
+    "BGA-Modbus协议.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "BGT-WCLN(K) Online Clean Brush for Water Quality Sensor User Manual.pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "BGT-WCLN(K) Online Clean Brush for Water Quality Sensor User Manual.pdf",
+   "sizeKb": 304,
+   "modified": "2025-07-17",
+   "sensor": true,
+   "files": [
+    "BGT-WCLN(K) Online Clean Brush for Water Quality Sensor User Manual.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "BGT-WDO(K) Online Fluorescence Dissolved Oxygen Sensor User Manual.pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "BGT-WDO(K) Online Fluorescence Dissolved Oxygen Sensor User Manual.pdf",
+   "sizeKb": 310,
+   "modified": "2025-05-07",
+   "sensor": true,
+   "files": [
+    "BGT-WDO(K) Online Fluorescence Dissolved Oxygen Sensor User Manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "BGT-WPH(K) Online PH Sensor User Manual.pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "BGT-WPH(K) Online PH Sensor User Manual.pdf",
+   "sizeKb": 313,
+   "modified": "2026-08-03",
+   "sensor": true,
+   "files": [
+    "BGT-WPH(K) Online PH Sensor User Manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "BGT-WZF Evaporation sensor manual.pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "BGT-WZF Evaporation sensor manual.pdf",
+   "sizeKb": 202,
+   "modified": "2023-09-06",
+   "sensor": true,
+   "files": [
+    "BGT-WZF Evaporation sensor manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "BOD-201X USER MANUAL ENG 1.0.pdf",
+   "brand": "",
+   "model": "BOD-201X",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "BOD-201X USER MANUAL ENG 1.0.pdf",
+   "sizeKb": 1571,
+   "modified": "2025-05-25",
+   "sensor": true,
+   "files": [
+    "BOD-201X USER MANUAL ENG 1.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "BOD-Modbus 协议.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "BOD-Modbus 协议.pdf",
+   "sizeKb": 86,
+   "modified": "2021-10-31",
+   "sensor": true,
+   "files": [
+    "BOD-Modbus 协议.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Buku Panduan Daruifuno Conductivity Sensor.pdf",
+   "brand": "Daruifuno",
+   "model": "",
+   "docType": "tidak-terbaca",
+   "interface": "",
+   "note": "",
+   "fileName": "Buku Panduan Daruifuno Conductivity Sensor.pdf",
+   "sizeKb": 4479,
+   "modified": "2024-05-26",
+   "sensor": true,
+   "files": [
+    "Buku Panduan Daruifuno Conductivity Sensor.pdf"
+   ],
+   "extractStatus": "tidak-terbaca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Buku Panduan Daruifuno pH  Sensor DPH790.pdf",
+   "brand": "Daruifuno",
+   "model": "DPH790",
+   "docType": "tidak-terbaca",
+   "interface": "",
+   "note": "",
+   "fileName": "Buku Panduan Daruifuno pH  Sensor DPH790.pdf",
+   "sizeKb": 4598,
+   "modified": "2024-05-26",
+   "sensor": true,
+   "files": [
+    "Buku Panduan Daruifuno pH  Sensor DPH790.pdf"
+   ],
+   "extractStatus": "tidak-terbaca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Buku Panduan Digital dissolved oxygen sensor.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-terbaca",
+   "interface": "",
+   "note": "",
+   "fileName": "Buku Panduan Digital dissolved oxygen sensor.pdf",
+   "sizeKb": 899,
+   "modified": "2024-03-07",
+   "sensor": true,
+   "files": [
+    "Buku Panduan Digital dissolved oxygen sensor.pdf"
+   ],
+   "extractStatus": "tidak-terbaca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Buku Panduan Digital Multi-parameter controller.pdf",
+   "brand": "METER",
+   "model": "",
+   "docType": "tidak-terbaca",
+   "interface": "",
+   "note": "",
+   "fileName": "Buku Panduan Digital Multi-parameter controller.pdf",
+   "sizeKb": 2625,
+   "modified": "2024-03-07",
+   "sensor": true,
+   "files": [
+    "Buku Panduan Digital Multi-parameter controller.pdf"
+   ],
+   "extractStatus": "tidak-terbaca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Buku Panduan Digital Turbidity Sensor.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-terbaca",
+   "interface": "",
+   "note": "",
+   "fileName": "Buku Panduan Digital Turbidity Sensor.pdf",
+   "sizeKb": 1257,
+   "modified": "2024-03-07",
+   "sensor": true,
+   "files": [
+    "Buku Panduan Digital Turbidity Sensor.pdf"
+   ],
+   "extractStatus": "tidak-terbaca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Buku Panduan NH4-N Sensor.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-terbaca",
+   "interface": "",
+   "note": "",
+   "fileName": "Buku Panduan NH4-N Sensor.pdf",
+   "sizeKb": 3492,
+   "modified": "2024-03-07",
+   "sensor": true,
+   "files": [
+    "Buku Panduan NH4-N Sensor.pdf"
+   ],
+   "extractStatus": "tidak-terbaca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Buku Panduan UV Online COD Sensor.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-terbaca",
+   "interface": "",
+   "note": "",
+   "fileName": "Buku Panduan UV Online COD Sensor.pdf",
+   "sizeKb": 3471,
+   "modified": "2024-03-07",
+   "sensor": true,
+   "files": [
+    "Buku Panduan UV Online COD Sensor.pdf"
+   ],
+   "extractStatus": "tidak-terbaca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "CHL-modbus协议.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "CHL-modbus协议.pdf",
+   "sizeKb": 117,
+   "modified": "2021-11-09",
+   "sensor": true,
+   "files": [
+    "CHL-modbus协议.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "CL Sensor Setup Manual for MCC200-A4 - 认证订单.pdf",
+   "brand": "",
+   "model": "MCC200-A4",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "CL Sensor Setup Manual for MCC200-A4 - 认证订单.pdf",
+   "sizeKb": 368,
+   "modified": "2025-12-18",
+   "sensor": true,
+   "files": [
+    "CL Sensor Setup Manual for MCC200-A4 - 认证订单.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "COD Modbus Instruction-en(1).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "Duplikat/versi mirip",
+   "fileName": "COD Modbus Instruction-en(1).pdf",
+   "sizeKb": 908,
+   "modified": "2021-11-23",
+   "sensor": true,
+   "files": [
+    "COD Modbus Instruction-en(1).pdf",
+    "COD Modbus Instruction-en.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "COD sensor calibration solution preparation.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "COD sensor calibration solution preparation.pdf",
+   "sizeKb": 38,
+   "modified": "2023-08-23",
+   "sensor": true,
+   "files": [
+    "COD sensor calibration solution preparation.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "COD Sensor Setup Manual for MCC200.pdf",
+   "brand": "",
+   "model": "MCC200",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "COD Sensor Setup Manual for MCC200.pdf",
+   "sizeKb": 425,
+   "modified": "2024-08-25",
+   "sensor": true,
+   "files": [
+    "COD Sensor Setup Manual for MCC200.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "COD sensor user manual(1).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "COD sensor user manual(1).pdf",
+   "sizeKb": 833,
+   "modified": "2023-11-12",
+   "sensor": true,
+   "files": [
+    "COD sensor user manual(1).pdf",
+    "COD Sensor User Manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "COD-BOD-TSS Three-in-one Modbus-protocol(1).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "Duplikat/versi mirip",
+   "fileName": "COD-BOD-TSS Three-in-one Modbus-protocol(1).pdf",
+   "sizeKb": 89,
+   "modified": "2022-02-15",
+   "sensor": true,
+   "files": [
+    "COD-BOD-TSS Three-in-one Modbus-protocol(1).pdf",
+    "COD-BOD-TSS Three-in-one Modbus-protocol.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Conductivity Modbus Instruction.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "Conductivity Modbus Instruction.pdf",
+   "sizeKb": 1049,
+   "modified": "2022-11-14",
+   "sensor": true,
+   "files": [
+    "Conductivity Modbus Instruction.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Conductivity Modbus Protocol(1).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "Duplikat/versi mirip",
+   "fileName": "Conductivity Modbus Protocol(1).pdf",
+   "sizeKb": 115,
+   "modified": "2022-03-09",
+   "sensor": true,
+   "files": [
+    "Conductivity Modbus Protocol(1).pdf",
+    "Conductivity Modbus Protocol.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Connecting a Proteus via an RS232 Adapter.pdf",
+   "brand": "Proteus",
+   "model": "RS232",
+   "docType": "bukan-modbus",
+   "interface": "RS232",
+   "note": "",
+   "fileName": "Connecting a Proteus via an RS232 Adapter.pdf",
+   "sizeKb": 1091,
+   "modified": "2022-12-06",
+   "sensor": true,
+   "files": [
+    "Connecting a Proteus via an RS232 Adapter.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "DDM-202S(RS485) online salinity sensor user manual.pdf",
+   "brand": "",
+   "model": "DDM-202S",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "DDM-202S(RS485) online salinity sensor user manual.pdf",
+   "sizeKb": 286,
+   "modified": "2025-10-30",
+   "sensor": true,
+   "files": [
+    "DDM-202S(RS485) online salinity sensor user manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "DEC79 User manual.pdf",
+   "brand": "",
+   "model": "DEC79",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "DEC79 User manual.pdf",
+   "sizeKb": 449,
+   "modified": "2023-10-17",
+   "sensor": true,
+   "files": [
+    "DEC79 User manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "DEC790 setup manual for MCC200.pdf",
+   "brand": "",
+   "model": "DEC790, MCC200",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "DEC790 setup manual for MCC200.pdf",
+   "sizeKb": 280,
+   "modified": "2024-08-25",
+   "sensor": true,
+   "files": [
+    "DEC790 setup manual for MCC200.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Digital Conductivity Sensor (salinity sensor).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Digital Conductivity Sensor (salinity sensor).pdf",
+   "sizeKb": 104,
+   "modified": "2022-06-20",
+   "sensor": true,
+   "files": [
+    "Digital Conductivity Sensor (salinity sensor).pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Digital pH Controller.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-terbaca",
+   "interface": "",
+   "note": "",
+   "fileName": "Digital pH Controller.pdf",
+   "sizeKb": 7210,
+   "modified": "2023-01-16",
+   "sensor": true,
+   "files": [
+    "Digital pH Controller.pdf"
+   ],
+   "extractStatus": "tidak-terbaca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Digital pH sensor (1).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-terbaca",
+   "interface": "",
+   "note": "",
+   "fileName": "Digital pH sensor (1).pdf",
+   "sizeKb": 1370,
+   "modified": "2023-01-16",
+   "sensor": true,
+   "files": [
+    "Digital pH sensor (1).pdf"
+   ],
+   "extractStatus": "tidak-terbaca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "DO Modbus Protocol.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "DO Modbus Protocol.pdf",
+   "sizeKb": 147,
+   "modified": "2021-11-22",
+   "sensor": true,
+   "files": [
+    "DO Modbus Protocol.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "DO-Modbus.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "DO-Modbus.pdf",
+   "sizeKb": 220,
+   "modified": "2022-11-14",
+   "sensor": true,
+   "files": [
+    "DO-Modbus.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "DPH7 pH User Manual-New version.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "Versi terbaru ditandai di nama file",
+   "fileName": "DPH7 pH User Manual-New version.pdf",
+   "sizeKb": 379,
+   "modified": "2023-11-12",
+   "sensor": true,
+   "files": [
+    "DPH7 pH User Manual-New version.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "DSS580 Salinity Sensor User Manual.pdf",
+   "brand": "",
+   "model": "DSS580",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "DSS580 Salinity Sensor User Manual.pdf",
+   "sizeKb": 188,
+   "modified": "2022-08-14",
+   "sensor": true,
+   "files": [
+    "DSS580 Salinity Sensor User Manual.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Eureka Manta User Manual.pdf",
+   "brand": "Eureka",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Eureka Manta User Manual.pdf",
+   "sizeKb": 3298,
+   "modified": "2023-04-08",
+   "sensor": true,
+   "files": [
+    "Eureka Manta User Manual.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "in-line refractometer RS485 protocal (English).pdf",
+   "brand": "METER",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "in-line refractometer RS485 protocal (English).pdf",
+   "sizeKb": 254,
+   "modified": "2025-01-12",
+   "sensor": true,
+   "files": [
+    "in-line refractometer RS485 protocal (English).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "KCL-206 USER MANUAL ENG 1.0.pdf",
+   "brand": "",
+   "model": "KCL-206",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "KCL-206 USER MANUAL ENG 1.0.pdf",
+   "sizeKb": 674,
+   "modified": "2025-05-25",
+   "sensor": true,
+   "files": [
+    "KCL-206 USER MANUAL ENG 1.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "KDM-202 EC TDS  User Manual(1).pdf",
+   "brand": "",
+   "model": "KDM-202",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "KDM-202 EC TDS  User Manual(1).pdf",
+   "sizeKb": 871,
+   "modified": "2025-05-25",
+   "sensor": true,
+   "files": [
+    "KDM-202 EC TDS  User Manual(1).pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Kieran-Khamis-SWIG-2017-Proteus-BOD.pdf",
+   "brand": "Proteus",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Kieran-Khamis-SWIG-2017-Proteus-BOD.pdf",
+   "sizeKb": 2923,
+   "modified": "2022-10-04",
+   "sensor": true,
+   "files": [
+    "Kieran-Khamis-SWIG-2017-Proteus-BOD.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "KOG-206.pdf",
+   "brand": "",
+   "model": "KOG-206",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "KOG-206.pdf",
+   "sizeKb": 216,
+   "modified": "2025-10-30",
+   "sensor": true,
+   "files": [
+    "KOG-206.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "mc-20-specifications.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "mc-20-specifications.pdf",
+   "sizeKb": 122,
+   "modified": "2024-07-02",
+   "sensor": true,
+   "files": [
+    "mc-20-specifications.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "MP301 Integrated Multi-parameter Analyzer Operation ManualR1012_201013.pdf",
+   "brand": "METER",
+   "model": "MP301",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "MP301 Integrated Multi-parameter Analyzer Operation ManualR1012_201013.pdf",
+   "sizeKb": 1520,
+   "modified": "2024-04-25",
+   "sensor": true,
+   "files": [
+    "MP301 Integrated Multi-parameter Analyzer Operation ManualR1012_201013.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "MP301 Multi-Parameter Probes.pdf",
+   "brand": "METER",
+   "model": "MP301",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "MP301 Multi-Parameter Probes.pdf",
+   "sizeKb": 226,
+   "modified": "2024-04-25",
+   "sensor": true,
+   "files": [
+    "MP301 Multi-Parameter Probes.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "MP301Integrated Multi-parameter Analyzer Operation ManualR1022_240704.pdf",
+   "brand": "METER",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "MP301Integrated Multi-parameter Analyzer Operation ManualR1022_240704.pdf",
+   "sizeKb": 3662,
+   "modified": "2024-08-26",
+   "sensor": true,
+   "files": [
+    "MP301Integrated Multi-parameter Analyzer Operation ManualR1022_240704.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "NH4-modbus协议.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "NH4-modbus协议.pdf",
+   "sizeKb": 117,
+   "modified": "2022-03-09",
+   "sensor": true,
+   "files": [
+    "NH4-modbus协议.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "NH4-N Sensor user manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "NH4-N Sensor user manual.pdf",
+   "sizeKb": 310,
+   "modified": "2023-11-12",
+   "sensor": true,
+   "files": [
+    "NH4-N Sensor user manual.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Nh4_N Modbus Instruction-en.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "Nh4_N Modbus Instruction-en.pdf",
+   "sizeKb": 677,
+   "modified": "2022-11-14",
+   "sensor": true,
+   "files": [
+    "Nh4_N Modbus Instruction-en.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Oil-206 ENG User Manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Oil-206 ENG User Manual.pdf",
+   "sizeKb": 723,
+   "modified": "2025-05-25",
+   "sensor": true,
+   "files": [
+    "Oil-206 ENG User Manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "OIW Modbus Instruction-en.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "OIW Modbus Instruction-en.pdf",
+   "sizeKb": 303,
+   "modified": "2022-11-14",
+   "sensor": true,
+   "files": [
+    "OIW Modbus Instruction-en.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "OIW Sensor Modbus Protocol.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "OIW Sensor Modbus Protocol.pdf",
+   "sizeKb": 116,
+   "modified": "2022-03-09",
+   "sensor": true,
+   "files": [
+    "OIW Sensor Modbus Protocol.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Online COD sensor Modbus protocol.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "Online COD sensor Modbus protocol.pdf",
+   "sizeKb": 112,
+   "modified": "2021-10-11",
+   "sensor": true,
+   "files": [
+    "Online COD sensor Modbus protocol.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Online Digital pH Sensor Manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Online Digital pH Sensor Manual.pdf",
+   "sizeKb": 208,
+   "modified": "2022-08-14",
+   "sensor": true,
+   "files": [
+    "Online Digital pH Sensor Manual.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Online digital PH sensor.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Online digital PH sensor.pdf",
+   "sizeKb": 96,
+   "modified": "2022-06-20",
+   "sensor": true,
+   "files": [
+    "Online digital PH sensor.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "OPD79 dissolved oxygen user manual--M12+bare wire.pdf",
+   "brand": "",
+   "model": "OPD79, M12",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "OPD79 dissolved oxygen user manual--M12+bare wire.pdf",
+   "sizeKb": 346,
+   "modified": "2024-08-25",
+   "sensor": true,
+   "files": [
+    "OPD79 dissolved oxygen user manual--M12+bare wire.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "OPD79 Universal Setup Manual for MCC200.pdf",
+   "brand": "",
+   "model": "OPD79, MCC200",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "OPD79 Universal Setup Manual for MCC200.pdf",
+   "sizeKb": 275,
+   "modified": "2024-08-25",
+   "sensor": true,
+   "files": [
+    "OPD79 Universal Setup Manual for MCC200.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "OPTU85 Turbidity sensor User Manual.pdf",
+   "brand": "",
+   "model": "OPTU85",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "OPTU85 Turbidity sensor User Manual.pdf",
+   "sizeKb": 650,
+   "modified": "2023-11-12",
+   "sensor": true,
+   "files": [
+    "OPTU85 Turbidity sensor User Manual.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "OPTU850 user manual new.pdf",
+   "brand": "",
+   "model": "OPTU850",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "OPTU850 user manual new.pdf",
+   "sizeKb": 621,
+   "modified": "2026-10-19",
+   "sensor": true,
+   "files": [
+    "OPTU850 user manual new.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "ORP Modbus protocol.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "ORP Modbus protocol.pdf",
+   "sizeKb": 119,
+   "modified": "2022-03-09",
+   "sensor": true,
+   "files": [
+    "ORP Modbus protocol.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "pH Modbus Instruction-en(1).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "Duplikat/versi mirip",
+   "fileName": "pH Modbus Instruction-en(1).pdf",
+   "sizeKb": 1146,
+   "modified": "2022-11-14",
+   "sensor": true,
+   "files": [
+    "pH Modbus Instruction-en(1).pdf",
+    "pH Modbus Instruction-en.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "pH Modbus Protocol(1).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "Duplikat/versi mirip",
+   "fileName": "pH Modbus Protocol(1).pdf",
+   "sizeKb": 118,
+   "modified": "2022-06-20",
+   "sensor": true,
+   "files": [
+    "pH Modbus Protocol(1).pdf",
+    "pH Modbus Protocol.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "PH Sensor Setup Manual for MCC200.pdf",
+   "brand": "",
+   "model": "MCC200",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "PH Sensor Setup Manual for MCC200.pdf",
+   "sizeKb": 396,
+   "modified": "2024-08-25",
+   "sensor": true,
+   "files": [
+    "PH Sensor Setup Manual for MCC200.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "PH-A (analog type).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "Analog",
+   "note": "",
+   "fileName": "PH-A (analog type).pdf",
+   "sizeKb": 291,
+   "modified": "2021-10-01",
+   "sensor": true,
+   "files": [
+    "PH-A (analog type).pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "pH-ModBus 8.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "pH-ModBus 8.pdf",
+   "sizeKb": 94,
+   "modified": "2022-08-19",
+   "sensor": true,
+   "files": [
+    "pH-ModBus 8.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "PHK-202.pdf",
+   "brand": "",
+   "model": "PHK-202",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "PHK-202.pdf",
+   "sizeKb": 346,
+   "modified": "2025-05-25",
+   "sensor": true,
+   "files": [
+    "PHK-202.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "POIL-500 Oil in Water On-line Analyzer.pdf",
+   "brand": "",
+   "model": "POIL-500",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "POIL-500 Oil in Water On-line Analyzer.pdf",
+   "sizeKb": 176,
+   "modified": "2024-11-18",
+   "sensor": true,
+   "files": [
+    "POIL-500 Oil in Water On-line Analyzer.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "POIL-600 Oil in Water On-line Analyzer.pdf",
+   "brand": "",
+   "model": "POIL-600",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "POIL-600 Oil in Water On-line Analyzer.pdf",
+   "sizeKb": 222,
+   "modified": "2024-11-18",
+   "sensor": true,
+   "files": [
+    "POIL-600 Oil in Water On-line Analyzer.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Proteus-Communication-Protocol-v1.1.pdf",
+   "brand": "Proteus",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Proteus-Communication-Protocol-v1.1.pdf",
+   "sizeKb": 146,
+   "modified": "2022-10-04",
+   "sensor": true,
+   "files": [
+    "Proteus-Communication-Protocol-v1.1.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Proteus-Datasheet-23-05-22-V2.1.pdf",
+   "brand": "Proteus",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Proteus-Datasheet-23-05-22-V2.1.pdf",
+   "sizeKb": 543,
+   "modified": "2022-10-04",
+   "sensor": true,
+   "files": [
+    "Proteus-Datasheet-23-05-22-V2.1.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Proteus-IBP-v1.1.pdf",
+   "brand": "Proteus",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Proteus-IBP-v1.1.pdf",
+   "sizeKb": 243,
+   "modified": "2022-10-04",
+   "sensor": true,
+   "files": [
+    "Proteus-IBP-v1.1.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Proteus-MODBUS-output-operating-manual-v1.2.pdf",
+   "brand": "Proteus",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "Proteus-MODBUS-output-operating-manual-v1.2.pdf",
+   "sizeKb": 619,
+   "modified": "2022-10-04",
+   "sensor": true,
+   "files": [
+    "Proteus-MODBUS-output-operating-manual-v1.2.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Proteus-user-manual-v2.3(1).pdf",
+   "brand": "Proteus",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "Proteus-user-manual-v2.3(1).pdf",
+   "sizeKb": 3869,
+   "modified": "2022-10-04",
+   "sensor": true,
+   "files": [
+    "Proteus-user-manual-v2.3(1).pdf",
+    "Proteus-user-manual-v2.3.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "PSS-800 SS（Sludge Concentration）Sensor (1).pdf",
+   "brand": "",
+   "model": "PSS-800",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "PSS-800 SS（Sludge Concentration）Sensor (1).pdf",
+   "sizeKb": 179,
+   "modified": "2024-04-25",
+   "sensor": true,
+   "files": [
+    "PSS-800 SS（Sludge Concentration）Sensor (1).pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "PSS-800 Suspended Solids (Sludge Concentration) Sensor Operation ManualR1010 200430.pdf",
+   "brand": "",
+   "model": "PSS-800",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "PSS-800 Suspended Solids (Sludge Concentration) Sensor Operation ManualR1010 200430.pdf",
+   "sizeKb": 663,
+   "modified": "2024-04-25",
+   "sensor": true,
+   "files": [
+    "PSS-800 Suspended Solids (Sludge Concentration) Sensor Operation ManualR1010 200430.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "PUVCOD-600 Spectrometer Organic Sensor.pdf",
+   "brand": "METER",
+   "model": "PUVCOD-600",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "PUVCOD-600 Spectrometer Organic Sensor.pdf",
+   "sizeKb": 242,
+   "modified": "2024-05-26",
+   "sensor": true,
+   "files": [
+    "PUVCOD-600 Spectrometer Organic Sensor.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "PUVCOD-600 Spectroscopic Organic Material Online Sensor Operation Manual（COD BOD TOC）R2002 230320 R3001 230626(钟卫华特定).pdf",
+   "brand": "",
+   "model": "PUVCOD-600, R2002, R3001",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "PUVCOD-600 Spectroscopic Organic Material Online Sensor Operation Manual（COD BOD TOC）R2002 230320 R3001 230626(钟卫华特定).pdf",
+   "sizeKb": 1215,
+   "modified": "2024-05-26",
+   "sensor": true,
+   "files": [
+    "PUVCOD-600 Spectroscopic Organic Material Online Sensor Operation Manual（COD BOD TOC）R2002 230320 R3001 230626(钟卫华特定).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Refractometer_ZHYQ_CZ-B.pdf",
+   "brand": "METER, ZHYQ",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Refractometer_ZHYQ_CZ-B.pdf",
+   "sizeKb": 613,
+   "modified": "2024-07-30",
+   "sensor": true,
+   "files": [
+    "Refractometer_ZHYQ_CZ-B.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Refractometer_ZHYQ_CZ-H.pdf",
+   "brand": "METER, ZHYQ",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Refractometer_ZHYQ_CZ-H.pdf",
+   "sizeKb": 784,
+   "modified": "2024-07-30",
+   "sensor": true,
+   "files": [
+    "Refractometer_ZHYQ_CZ-H.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Refractometer_ZHYQ_CZ-L.pdf",
+   "brand": "METER, ZHYQ",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Refractometer_ZHYQ_CZ-L.pdf",
+   "sizeKb": 543,
+   "modified": "2024-07-30",
+   "sensor": true,
+   "files": [
+    "Refractometer_ZHYQ_CZ-L.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "RK500-07+Turbidity++Sensor+user+manual+V5.0.pdf",
+   "brand": "",
+   "model": "RK500-07",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK500-07+Turbidity++Sensor+user+manual+V5.0.pdf",
+   "sizeKb": 344,
+   "modified": "2026-10-19",
+   "sensor": true,
+   "files": [
+    "RK500-07+Turbidity++Sensor+user+manual+V5.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "RK500-12+pH+Sensor+user+manual+V5.1.pdf",
+   "brand": "",
+   "model": "RK500-12",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK500-12+pH+Sensor+user+manual+V5.1.pdf",
+   "sizeKb": 444,
+   "modified": "2026-10-19",
+   "sensor": true,
+   "files": [
+    "RK500-12+pH+Sensor+user+manual+V5.1.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "RK500-13+Online+EC_Salinity_TDS+Sensor+user+manual+V5.0.pdf",
+   "brand": "",
+   "model": "RK500-13",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "RK500-13+Online+EC_Salinity_TDS+Sensor+user+manual+V5.0.pdf",
+   "sizeKb": 373,
+   "modified": "2026-10-19",
+   "sensor": true,
+   "files": [
+    "RK500-13+Online+EC_Salinity_TDS+Sensor+user+manual+V5.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Salinity Modbus Instruction.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "Salinity Modbus Instruction.pdf",
+   "sizeKb": 449,
+   "modified": "2022-08-14",
+   "sensor": true,
+   "files": [
+    "Salinity Modbus Instruction.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "SOP for Sampling for Proteus Derived Parameters.pdf",
+   "brand": "METER, Proteus",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "SOP for Sampling for Proteus Derived Parameters.pdf",
+   "sizeKb": 126,
+   "modified": "2020-11-10",
+   "sensor": true,
+   "files": [
+    "SOP for Sampling for Proteus Derived Parameters.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "TSS Modbus Protovol.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "TSS Modbus Protovol.pdf",
+   "sizeKb": 114,
+   "modified": "2022-03-20",
+   "sensor": true,
+   "files": [
+    "TSS Modbus Protovol.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "TSS_Modbus protocol.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "TSS_Modbus protocol.pdf",
+   "sizeKb": 109,
+   "modified": "2021-11-22",
+   "sensor": true,
+   "files": [
+    "TSS_Modbus protocol.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "TU Sensor Setup Manual for MCC200.pdf",
+   "brand": "",
+   "model": "MCC200",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "TU Sensor Setup Manual for MCC200.pdf",
+   "sizeKb": 270,
+   "modified": "2024-08-25",
+   "sensor": true,
+   "files": [
+    "TU Sensor Setup Manual for MCC200.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Turbidity sensor Modbus protocol .pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "Turbidity sensor Modbus protocol .pdf",
+   "sizeKb": 171,
+   "modified": "2022-04-26",
+   "sensor": true,
+   "files": [
+    "Turbidity sensor Modbus protocol .pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Turbidity sensor Modbus protocol for (1).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "Turbidity sensor Modbus protocol for (1).pdf",
+   "sizeKb": 171,
+   "modified": "2021-10-08",
+   "sensor": true,
+   "files": [
+    "Turbidity sensor Modbus protocol for (1).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Turbidity Sensor-Modbus Instruction-en.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "Turbidity Sensor-Modbus Instruction-en.pdf",
+   "sizeKb": 330,
+   "modified": "2022-11-14",
+   "sensor": true,
+   "files": [
+    "Turbidity Sensor-Modbus Instruction-en.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Two point calibration COD2点校准.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Two point calibration COD2点校准.pdf",
+   "sizeKb": 36,
+   "modified": "2023-08-23",
+   "sensor": true,
+   "files": [
+    "Two point calibration COD2点校准.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "UM-ECTDS10-ISO-Isolated-Solution-Conductivity-Transmitter-V4.0.pdf",
+   "brand": "",
+   "model": "ECTDS10-ISO",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "UM-ECTDS10-ISO-Isolated-Solution-Conductivity-Transmitter-V4.0.pdf",
+   "sizeKb": 549,
+   "modified": "2023-01-08",
+   "sensor": true,
+   "files": [
+    "UM-ECTDS10-ISO-Isolated-Solution-Conductivity-Transmitter-V4.0.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "Wiper_Veinasa_Veinasa-QJS.pdf",
+   "brand": "Veinasa",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Wiper_Veinasa_Veinasa-QJS.pdf",
+   "sizeKb": 601,
+   "modified": "2025-05-29",
+   "sensor": true,
+   "files": [
+    "Wiper_Veinasa_Veinasa-QJS.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "WQMS_AQUAS_SMR12.pdf",
+   "brand": "AQUAS",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "WQMS_AQUAS_SMR12.pdf",
+   "sizeKb": 264,
+   "modified": "2023-10-27",
+   "sensor": true,
+   "files": [
+    "WQMS_AQUAS_SMR12.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "WQMS_ClearWater_Phospate.pdf",
+   "brand": "ClearWater",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "WQMS_ClearWater_Phospate.pdf",
+   "sizeKb": 107,
+   "modified": "2024-01-30",
+   "sensor": true,
+   "files": [
+    "WQMS_ClearWater_Phospate.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "WQMS_Daruifuno_MLSS321 Sensor setup manual for MCC200.pdf",
+   "brand": "Daruifuno",
+   "model": "MCC200",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "WQMS_Daruifuno_MLSS321 Sensor setup manual for MCC200.pdf",
+   "sizeKb": 386,
+   "modified": "2025-12-18",
+   "sensor": true,
+   "files": [
+    "WQMS_Daruifuno_MLSS321 Sensor setup manual for MCC200.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "WQMS_Probest_PCM200-TP Fosfat.pdf",
+   "brand": "Probest",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "WQMS_Probest_PCM200-TP Fosfat.pdf",
+   "sizeKb": 279,
+   "modified": "2024-06-11",
+   "sensor": true,
+   "files": [
+    "WQMS_Probest_PCM200-TP Fosfat.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "WQMS_Probest_PFDO-700.pdf",
+   "brand": "Probest",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "WQMS_Probest_PFDO-700.pdf",
+   "sizeKb": 176,
+   "modified": "2024-06-11",
+   "sensor": true,
+   "files": [
+    "WQMS_Probest_PFDO-700.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "WQMS_Probest_PSS-800.pdf",
+   "brand": "Probest",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "WQMS_Probest_PSS-800.pdf",
+   "sizeKb": 179,
+   "modified": "2024-04-25",
+   "sensor": true,
+   "files": [
+    "WQMS_Probest_PSS-800.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Kualitas Air / WQMS",
+   "name": "WQMS_Probest_PTU-800.pdf",
+   "brand": "Probest",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "WQMS_Probest_PTU-800.pdf",
+   "sizeKb": 173,
+   "modified": "2024-06-11",
+   "sensor": true,
+   "files": [
+    "WQMS_Probest_PTU-800.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "0001(1).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "0001(1).pdf",
+   "sizeKb": 509,
+   "modified": "2020-07-22",
+   "sensor": false,
+   "files": [
+    "0001(1).pdf",
+    "0001.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "0002(1).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "0002(1).pdf",
+   "sizeKb": 3269,
+   "modified": "2020-06-28",
+   "sensor": false,
+   "files": [
+    "0002(1).pdf",
+    "0002.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "001 - 13 SEP 2045.docx",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "001 - 13 SEP 2045.docx",
+   "sizeKb": 324,
+   "modified": "2026-11-22",
+   "sensor": false,
+   "files": [
+    "001 - 13 SEP 2045.docx"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "2023.6 Delfino  Catalogue.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "2023.6 Delfino  Catalogue.pdf",
+   "sizeKb": 3047,
+   "modified": "2023-10-17",
+   "sensor": false,
+   "files": [
+    "2023.6 Delfino  Catalogue.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "ai_studio_code(1).html",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "ai_studio_code(1).html",
+   "sizeKb": 35,
+   "modified": "2026-11-21",
+   "sensor": false,
+   "files": [
+    "ai_studio_code(1).html",
+    "ai_studio_code(2).html",
+    "ai_studio_code.html"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "Cable_Jointing Process Manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "Cable_Jointing Process Manual.pdf",
+   "sizeKb": 411,
+   "modified": "2025-03-11",
+   "sensor": false,
+   "files": [
+    "Cable_Jointing Process Manual.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "dashboard-mertani-web.html",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "dashboard-mertani-web.html",
+   "sizeKb": 2233,
+   "modified": "2026-11-21",
+   "sensor": false,
+   "files": [
+    "dashboard-mertani-web.html"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "Data Kalibrasi.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "Data Kalibrasi.pdf",
+   "sizeKb": 45,
+   "modified": "2023-07-11",
+   "sensor": false,
+   "files": [
+    "Data Kalibrasi.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "datasheet-pzem-003_017.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "datasheet-pzem-003_017.pdf",
+   "sizeKb": 460,
+   "modified": "2024-12-15",
+   "sensor": false,
+   "files": [
+    "datasheet-pzem-003_017.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "davis_pcb.pdf",
+   "brand": "Davis",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "davis_pcb.pdf",
+   "sizeKb": 5126,
+   "modified": "2023-01-02",
+   "sensor": false,
+   "files": [
+    "davis_pcb.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "Detailed explanation of modbus protocol.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "Detailed explanation of modbus protocol.pdf",
+   "sizeKb": 709,
+   "modified": "2026-08-05",
+   "sensor": false,
+   "files": [
+    "Detailed explanation of modbus protocol.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "drive-download-20261120T073128Z-1-001.zip",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "drive-download-20261120T073128Z-1-001.zip",
+   "sizeKb": 7571,
+   "modified": "2026-11-20",
+   "sensor": false,
+   "files": [
+    "drive-download-20261120T073128Z-1-001.zip"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "Easy+MODBUS+Starter+Kit+Quick+Guide.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "Easy+MODBUS+Starter+Kit+Quick+Guide.pdf",
+   "sizeKb": 256,
+   "modified": "2024-08-28",
+   "sensor": false,
+   "files": [
+    "Easy+MODBUS+Starter+Kit+Quick+Guide.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "FIX_DATASHEET.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "FIX_DATASHEET.pdf",
+   "sizeKb": 4891,
+   "modified": "2025-07-11",
+   "sensor": false,
+   "files": [
+    "FIX_DATASHEET.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "Installation Guide PowerLogic PM5350.pdf",
+   "brand": "",
+   "model": "PM5350",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "Installation Guide PowerLogic PM5350.pdf",
+   "sizeKb": 1786,
+   "modified": "2023-07-06",
+   "sensor": false,
+   "files": [
+    "Installation Guide PowerLogic PM5350.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "Instruction Sheet PowerLogic PM5350.pdf",
+   "brand": "",
+   "model": "PM5350",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "Instruction Sheet PowerLogic PM5350.pdf",
+   "sizeKb": 3532,
+   "modified": "2023-07-06",
+   "sensor": false,
+   "files": [
+    "Instruction Sheet PowerLogic PM5350.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "Lembar Data PowerLogic PM5350.pdf",
+   "brand": "",
+   "model": "PM5350",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "Lembar Data PowerLogic PM5350.pdf",
+   "sizeKb": 106,
+   "modified": "2023-07-06",
+   "sensor": false,
+   "files": [
+    "Lembar Data PowerLogic PM5350.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "mc-20-manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "mc-20-manual.pdf",
+   "sizeKb": 2462,
+   "modified": "2024-07-02",
+   "sensor": false,
+   "files": [
+    "mc-20-manual.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "MODBUS Communication Protocol Instructions.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "MODBUS Communication Protocol Instructions.pdf",
+   "sizeKb": 11,
+   "modified": "2024-09-29",
+   "sensor": false,
+   "files": [
+    "MODBUS Communication Protocol Instructions.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "Modbus Register Plane for EST - 1.05.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "Modbus Register Plane for EST - 1.05.pdf",
+   "sizeKb": 106,
+   "modified": "2025-12-18",
+   "sensor": false,
+   "files": [
+    "Modbus Register Plane for EST - 1.05.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "MODBUS+Sensor+Calibration+Guide+201807.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "MODBUS+Sensor+Calibration+Guide+201807.pdf",
+   "sizeKb": 99,
+   "modified": "2024-08-28",
+   "sensor": false,
+   "files": [
+    "MODBUS+Sensor+Calibration+Guide+201807.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "Modbus_Modicon.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "Modbus_Modicon.pdf",
+   "sizeKb": 172,
+   "modified": "2025-03-11",
+   "sensor": false,
+   "files": [
+    "Modbus_Modicon.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "ModSan Operation Manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "ModSan Operation Manual.pdf",
+   "sizeKb": 345,
+   "modified": "2025-11-30",
+   "sensor": false,
+   "files": [
+    "ModSan Operation Manual.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "page0001(1).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "page0001(1).pdf",
+   "sizeKb": 3175,
+   "modified": "2020-06-28",
+   "sensor": false,
+   "files": [
+    "page0001(1).pdf",
+    "page0001.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "page0002(1).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "page0002(1).pdf",
+   "sizeKb": 591,
+   "modified": "2020-07-22",
+   "sensor": false,
+   "files": [
+    "page0002(1).pdf",
+    "page0002.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "panduan_pemasangan_connector_gill.pdf",
+   "brand": "Gill, GILL",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "panduan_pemasangan_connector_gill.pdf",
+   "sizeKb": 6510,
+   "modified": "2024-08-08",
+   "sensor": false,
+   "files": [
+    "panduan_pemasangan_connector_gill.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "Panel Builders Catalog.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "Panel Builders Catalog.pdf",
+   "sizeKb": 34331,
+   "modified": "2023-07-06",
+   "sensor": false,
+   "files": [
+    "Panel Builders Catalog.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "Peacefair PZEM-003_017 300V Modbus RS485 Electric Voltimetro Ampere Kwh Wattmeter Smart Power Energie Meter DC-Peacefair PZEM-003_017 300V Modbus RS485 Electric Voltimetro Ampere Kwh Wattmeter Smart Power Energie Meter DC价格-Peacefair PZ.pdf",
+   "brand": "METER, Peacefair",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "RS485, Modbus",
+   "note": "",
+   "fileName": "Peacefair PZEM-003_017 300V Modbus RS485 Electric Voltimetro Ampere Kwh Wattmeter Smart Power Energie Meter DC-Peacefair PZEM-003_017 300V Modbus RS485 Electric Voltimetro Ampere Kwh Wattmeter Smart Power Energie Meter DC价格-Peacefair PZ.pdf",
+   "sizeKb": 9675,
+   "modified": "2024-12-25",
+   "sensor": false,
+   "files": [
+    "Peacefair PZEM-003_017 300V Modbus RS485 Electric Voltimetro Ampere Kwh Wattmeter Smart Power Energie Meter DC-Peacefair PZEM-003_017 300V Modbus RS485 Electric Voltimetro Ampere Kwh Wattmeter Smart Power Energie Meter DC价格-Peacefair PZ.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "PI25VIC1007.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "PI25VIC1007.pdf",
+   "sizeKb": 118,
+   "modified": "2026-06-29",
+   "sensor": false,
+   "files": [
+    "PI25VIC1007.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "PM5350 FW Update through DLF3000.pdf",
+   "brand": "",
+   "model": "PM5350, DLF3000",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "PM5350 FW Update through DLF3000.pdf",
+   "sizeKb": 1035,
+   "modified": "2023-07-06",
+   "sensor": false,
+   "files": [
+    "PM5350 FW Update through DLF3000.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "PM5350_Change details_2.02.6.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "PM5350_Change details_2.02.6.pdf",
+   "sizeKb": 150,
+   "modified": "2019-03-21",
+   "sensor": false,
+   "files": [
+    "PM5350_Change details_2.02.6.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "Power Monitoring and Control Catalog.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "Power Monitoring and Control Catalog.pdf",
+   "sizeKb": 70253,
+   "modified": "2023-07-06",
+   "sensor": false,
+   "files": [
+    "Power Monitoring and Control Catalog.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "Precautions for Re-shooting.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "Precautions for Re-shooting.pdf",
+   "sizeKb": 202,
+   "modified": "2025-09-11",
+   "sensor": false,
+   "files": [
+    "Precautions for Re-shooting.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "QY-B4000.pdf",
+   "brand": "QY",
+   "model": "B4000",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "QY-B4000.pdf",
+   "sizeKb": 1002,
+   "modified": "2025-07-01",
+   "sensor": false,
+   "files": [
+    "QY-B4000.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "QY-B5300-4.pdf",
+   "brand": "QY",
+   "model": "B5300-4",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "QY-B5300-4.pdf",
+   "sizeKb": 497,
+   "modified": "2025-03-05",
+   "sensor": false,
+   "files": [
+    "QY-B5300-4.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "QY-F5150-WP.pdf",
+   "brand": "QY",
+   "model": "F5150-WP",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "QY-F5150-WP.pdf",
+   "sizeKb": 675,
+   "modified": "2025-04-13",
+   "sensor": false,
+   "files": [
+    "QY-F5150-WP.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "QY-P5133-2.pdf",
+   "brand": "QY",
+   "model": "P5133-2",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "QY-P5133-2.pdf",
+   "sizeKb": 358,
+   "modified": "2025-04-13",
+   "sensor": false,
+   "files": [
+    "QY-P5133-2.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "QY-RK3568 Series User Guide V1.0-20240325.pdf",
+   "brand": "QY",
+   "model": "RK3568",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "QY-RK3568 Series User Guide V1.0-20240325.pdf",
+   "sizeKb": 1473,
+   "modified": "2026-04-13",
+   "sensor": false,
+   "files": [
+    "QY-RK3568 Series User Guide V1.0-20240325.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "RS485 China.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "RS485 China.pdf",
+   "sizeKb": 823,
+   "modified": "2022-03-21",
+   "sensor": false,
+   "files": [
+    "RS485 China.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "RT5BF01 RS485 Wireless Transponder Module Manual.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "RT5BF01 RS485 Wireless Transponder Module Manual.pdf",
+   "sizeKb": 878,
+   "modified": "2022-11-06",
+   "sensor": false,
+   "files": [
+    "RT5BF01 RS485 Wireless Transponder Module Manual.pdf"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Lainnya (non-sensor)",
+   "name": "tamaris_vriver_lebak_banten.zip",
+   "brand": "",
+   "model": "",
+   "docType": "non-sensor (dilewati)",
+   "interface": "",
+   "note": "",
+   "fileName": "tamaris_vriver_lebak_banten.zip",
+   "sizeKb": 151,
+   "modified": "2026-11-20",
+   "sensor": false,
+   "files": [
+    "tamaris_vriver_lebak_banten.zip"
+   ],
+   "extractStatus": "non-sensor (dilewati)"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "(L703 PAKAI YANG INI) F518-RS485-Modbus-Protocol-EN-MACSENSOR-V24-V1.3.pdf",
+   "brand": "MACSENSOR, MAC",
+   "model": "L703, F518-RS485, V24-V1",
+   "docType": "siap-baca",
+   "interface": "RS485, Modbus",
+   "note": "VERSI AKTIF (PAKAI YANG INI)",
+   "fileName": "(L703 PAKAI YANG INI) F518-RS485-Modbus-Protocol-EN-MACSENSOR-V24-V1.3.pdf",
+   "sizeKb": 151,
+   "modified": "2026-11-04",
+   "sensor": true,
+   "files": [
+    "(L703 PAKAI YANG INI) F518-RS485-Modbus-Protocol-EN-MACSENSOR-V24-V1.3.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "(L706 PAKAI YANG INI) RS485_HT-Communication Protocol-EN-MACSENSOR-V2024-TS.pdf",
+   "brand": "MACSENSOR, MAC",
+   "model": "L706, RS485_HT, V2024-TS",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "VERSI AKTIF (PAKAI YANG INI)",
+   "fileName": "(L706 PAKAI YANG INI) RS485_HT-Communication Protocol-EN-MACSENSOR-V2024-TS.pdf",
+   "sizeKb": 108,
+   "modified": "2026-11-04",
+   "sensor": true,
+   "files": [
+    "(L706 PAKAI YANG INI) RS485_HT-Communication Protocol-EN-MACSENSOR-V2024-TS.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "58349-EN-Operating-instructions-VEGAPULS-C-23-Modbus-and-Levelmaster-protocol.pdf",
+   "brand": "VEGA",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "58349-EN-Operating-instructions-VEGAPULS-C-23-Modbus-and-Levelmaster-protocol.pdf",
+   "sizeKb": 4008,
+   "modified": "2025-11-25",
+   "sensor": true,
+   "files": [
+    "58349-EN-Operating-instructions-VEGAPULS-C-23-Modbus-and-Levelmaster-protocol.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "ba_eng_mic+xxxiu.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "ba_eng_mic+xxxiu.pdf",
+   "sizeKb": 623,
+   "modified": "2026-03-02",
+   "sensor": true,
+   "files": [
+    "ba_eng_mic+xxxiu.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "BGT-GL102 SERIES Ultrasonic Level transmitter.pdf",
+   "brand": "BGT",
+   "model": "GL102",
+   "docType": "tidak-terbaca",
+   "interface": "",
+   "note": "",
+   "fileName": "BGT-GL102 SERIES Ultrasonic Level transmitter.pdf",
+   "sizeKb": 5740,
+   "modified": "2022-10-20",
+   "sensor": true,
+   "files": [
+    "BGT-GL102 SERIES Ultrasonic Level transmitter.pdf"
+   ],
+   "extractStatus": "tidak-terbaca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "BGT-RD101 Radar level sensor(20m).pdf",
+   "brand": "BGT",
+   "model": "RD101",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "BGT-RD101 Radar level sensor(20m).pdf",
+   "sizeKb": 604,
+   "modified": "2022-10-20",
+   "sensor": true,
+   "files": [
+    "BGT-RD101 Radar level sensor(20m).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "ChinaSimba Radar Level Transmitter RS485 MODBUS Protocol[20220424] (1).pdf",
+   "brand": "ChinaSimba",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485, Modbus",
+   "note": "Duplikat/versi mirip",
+   "fileName": "ChinaSimba Radar Level Transmitter RS485 MODBUS Protocol[20220424] (1).pdf",
+   "sizeKb": 319,
+   "modified": "2026-10-04",
+   "sensor": true,
+   "files": [
+    "ChinaSimba Radar Level Transmitter RS485 MODBUS Protocol[20220424] (1).pdf",
+    "ChinaSimba Radar Level Transmitter RS485 MODBUS Protocol[20220424].pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Communication Protocol JBRD-300CG Ultrasonic Water Level.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Communication Protocol JBRD-300CG Ultrasonic Water Level.pdf",
+   "sizeKb": 62,
+   "modified": "2024-11-11",
+   "sensor": true,
+   "files": [
+    "Communication Protocol JBRD-300CG Ultrasonic Water Level.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Communication Protocol JBRD-800SW JBRD-800XC-P Water Level Radar .pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Communication Protocol JBRD-800SW JBRD-800XC-P Water Level Radar .pdf",
+   "sizeKb": 192,
+   "modified": "2024-11-11",
+   "sensor": true,
+   "files": [
+    "Communication Protocol JBRD-800SW JBRD-800XC-P Water Level Radar .pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Debugging for 7X series ULT-RS485.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "Debugging for 7X series ULT-RS485.pdf",
+   "sizeKb": 66,
+   "modified": "2024-09-29",
+   "sensor": true,
+   "files": [
+    "Debugging for 7X series ULT-RS485.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Debugging OF RS485 FOR VRPWRD86A.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "Debugging OF RS485 FOR VRPWRD86A.pdf",
+   "sizeKb": 165,
+   "modified": "2024-09-29",
+   "sensor": true,
+   "files": [
+    "Debugging OF RS485 FOR VRPWRD86A.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "F518-RS485-Modbus-Protocol-EN-MACSENSOR-V24-V1.3.pdf",
+   "brand": "MACSENSOR, MAC",
+   "model": "F518-RS485, V24-V1",
+   "docType": "duplikat",
+   "interface": "RS485, Modbus",
+   "note": "",
+   "fileName": "F518-RS485-Modbus-Protocol-EN-MACSENSOR-V24-V1.3.pdf",
+   "sizeKb": 151,
+   "modified": "2025-09-10",
+   "sensor": true,
+   "files": [
+    "F518-RS485-Modbus-Protocol-EN-MACSENSOR-V24-V1.3.pdf"
+   ],
+   "extractStatus": "duplikat"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "GX-701P MODBUS-RTU Protocol 2022.3.1.pdf",
+   "brand": "",
+   "model": "GX-701P",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "GX-701P MODBUS-RTU Protocol 2022.3.1.pdf",
+   "sizeKb": 182,
+   "modified": "2022-10-05",
+   "sensor": true,
+   "files": [
+    "GX-701P MODBUS-RTU Protocol 2022.3.1.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Holykell Pressure & Level Instruments.pdf",
+   "brand": "Holykell",
+   "model": "",
+   "docType": "tidak-terbaca",
+   "interface": "",
+   "note": "",
+   "fileName": "Holykell Pressure & Level Instruments.pdf",
+   "sizeKb": 5954,
+   "modified": "2022-03-20",
+   "sensor": true,
+   "files": [
+    "Holykell Pressure & Level Instruments.pdf"
+   ],
+   "extractStatus": "tidak-terbaca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "HOLYKELL-P&L-Modbus-RTU-Protocol-EN-V2.07-Client-Version.pdf",
+   "brand": "Holykell",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "HOLYKELL-P&L-Modbus-RTU-Protocol-EN-V2.07-Client-Version.pdf",
+   "sizeKb": 216,
+   "modified": "2022-06-13",
+   "sensor": true,
+   "files": [
+    "HOLYKELL-P&L-Modbus-RTU-Protocol-EN-V2.07-Client-Version.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "HPT200-CD-RS485 Protocol-EN-Holykell-V2023-TS.pdf",
+   "brand": "Holykell",
+   "model": "HPT200-CD-RS485, V2023-TS",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "HPT200-CD-RS485 Protocol-EN-Holykell-V2023-TS.pdf",
+   "sizeKb": 199,
+   "modified": "2023-06-24",
+   "sensor": true,
+   "files": [
+    "HPT200-CD-RS485 Protocol-EN-Holykell-V2023-TS.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "HPT606-Manual-EN-Holykell-V23-CS (1).pdf",
+   "brand": "Holykell",
+   "model": "HPT606, V23-CS",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "HPT606-Manual-EN-Holykell-V23-CS (1).pdf",
+   "sizeKb": 895,
+   "modified": "2026-07-02",
+   "sensor": true,
+   "files": [
+    "HPT606-Manual-EN-Holykell-V23-CS (1).pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "HPT607-Manual-EN-Holykell-V23-CS (1).pdf",
+   "brand": "Holykell",
+   "model": "HPT607, V23-CS",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "HPT607-Manual-EN-Holykell-V23-CS (1).pdf",
+   "sizeKb": 869,
+   "modified": "2026-07-02",
+   "sensor": true,
+   "files": [
+    "HPT607-Manual-EN-Holykell-V23-CS (1).pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "HR2000-Manual-EN-Holykell-V2024.pdf",
+   "brand": "Holykell",
+   "model": "HR2000",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "HR2000-Manual-EN-Holykell-V2024.pdf",
+   "sizeKb": 408,
+   "modified": "2024-01-31",
+   "sensor": true,
+   "files": [
+    "HR2000-Manual-EN-Holykell-V2024.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "HR2000-Protocol-EN-Holykell-V2024.pdf",
+   "brand": "Holykell",
+   "model": "HR2000",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "HR2000-Protocol-EN-Holykell-V2024.pdf",
+   "sizeKb": 754,
+   "modified": "2024-01-31",
+   "sensor": true,
+   "files": [
+    "HR2000-Protocol-EN-Holykell-V2024.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "INSTUM_01369_en.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "INSTUM_01369_en.pdf",
+   "sizeKb": 1073,
+   "modified": "2023-11-10",
+   "sensor": true,
+   "files": [
+    "INSTUM_01369_en.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "INSTUM_01372_en.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "INSTUM_01372_en.pdf",
+   "sizeKb": 1076,
+   "modified": "2023-11-10",
+   "sensor": true,
+   "files": [
+    "INSTUM_01372_en.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "JBRD-300CG Ultrasonic Water Level.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "JBRD-300CG Ultrasonic Water Level.pdf",
+   "sizeKb": 764,
+   "modified": "2024-11-11",
+   "sensor": true,
+   "files": [
+    "JBRD-300CG Ultrasonic Water Level.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "JBRD-800SW Water Level Radar.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "JBRD-800SW Water Level Radar.pdf",
+   "sizeKb": 1238,
+   "modified": "2024-11-11",
+   "sensor": true,
+   "files": [
+    "JBRD-800SW Water Level Radar.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "JBRD-800XC-P Water Level Radar.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "JBRD-800XC-P Water Level Radar.pdf",
+   "sizeKb": 649,
+   "modified": "2024-11-11",
+   "sensor": true,
+   "files": [
+    "JBRD-800XC-P Water Level Radar.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "L703 PLTBS8JL-MODBUS-RTU-EN-MACSENSOR-V2023.pdf",
+   "brand": "MACSENSOR, MAC",
+   "model": "L703",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "L703 PLTBS8JL-MODBUS-RTU-EN-MACSENSOR-V2023.pdf",
+   "sizeKb": 158,
+   "modified": "2024-10-14",
+   "sensor": true,
+   "files": [
+    "L703 PLTBS8JL-MODBUS-RTU-EN-MACSENSOR-V2023.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_BGT_GX-701P.pdf",
+   "brand": "BGT",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_BGT_GX-701P.pdf",
+   "sizeKb": 225,
+   "modified": "2024-07-28",
+   "sensor": true,
+   "files": [
+    "Level_BGT_GX-701P.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_GEOLUX_LX-80 10 Hz.pdf",
+   "brand": "Geolux",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_GEOLUX_LX-80 10 Hz.pdf",
+   "sizeKb": 275,
+   "modified": "2026-05-14",
+   "sensor": true,
+   "files": [
+    "Level_GEOLUX_LX-80 10 Hz.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_GEOLUX_LX-80 15m.pdf",
+   "brand": "Geolux",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_GEOLUX_LX-80 15m.pdf",
+   "sizeKb": 254,
+   "modified": "2024-04-02",
+   "sensor": true,
+   "files": [
+    "Level_GEOLUX_LX-80 15m.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_GEOLUX_LX-80 30 m.pdf",
+   "brand": "Geolux",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_GEOLUX_LX-80 30 m.pdf",
+   "sizeKb": 254,
+   "modified": "2024-04-02",
+   "sensor": true,
+   "files": [
+    "Level_GEOLUX_LX-80 30 m.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_GEOLUX_LX-80 8m.pdf",
+   "brand": "Geolux",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_GEOLUX_LX-80 8m.pdf",
+   "sizeKb": 254,
+   "modified": "2024-04-02",
+   "sensor": true,
+   "files": [
+    "Level_GEOLUX_LX-80 8m.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_HOLYKELL_HPT604.pdf",
+   "brand": "Holykell",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_HOLYKELL_HPT604.pdf",
+   "sizeKb": 810,
+   "modified": "2023-10-25",
+   "sensor": true,
+   "files": [
+    "Level_HOLYKELL_HPT604.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_HOLYKELL_HPT605.pdf",
+   "brand": "Holykell",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_HOLYKELL_HPT605.pdf",
+   "sizeKb": 845,
+   "modified": "2023-10-25",
+   "sensor": true,
+   "files": [
+    "Level_HOLYKELL_HPT605.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_HOLYKELL_HPT606_Lama.pdf",
+   "brand": "Holykell",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "Versi lama",
+   "fileName": "Level_HOLYKELL_HPT606_Lama.pdf",
+   "sizeKb": 700,
+   "modified": "2024-07-11",
+   "sensor": true,
+   "files": [
+    "Level_HOLYKELL_HPT606_Lama.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_HOLYKELL_HPT607.pdf",
+   "brand": "Holykell",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_HOLYKELL_HPT607.pdf",
+   "sizeKb": 719,
+   "modified": "2026-09-08",
+   "sensor": true,
+   "files": [
+    "Level_HOLYKELL_HPT607.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_HOLYKELL_HR2000.pdf",
+   "brand": "Holykell",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_HOLYKELL_HR2000.pdf",
+   "sizeKb": 710,
+   "modified": "2024-01-31",
+   "sensor": true,
+   "files": [
+    "Level_HOLYKELL_HR2000.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_HOLYKELL_UE3003.pdf",
+   "brand": "Holykell",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_HOLYKELL_UE3003.pdf",
+   "sizeKb": 481,
+   "modified": "2024-05-14",
+   "sensor": true,
+   "files": [
+    "Level_HOLYKELL_UE3003.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_MAC_L703.pdf",
+   "brand": "MAC",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_MAC_L703.pdf",
+   "sizeKb": 1028,
+   "modified": "2026-05-18",
+   "sensor": true,
+   "files": [
+    "Level_MAC_L703.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_MAC_L706.pdf",
+   "brand": "MAC",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_MAC_L706.pdf",
+   "sizeKb": 1122,
+   "modified": "2024-07-28",
+   "sensor": true,
+   "files": [
+    "Level_MAC_L706.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_MAC_UL103.pdf",
+   "brand": "MAC",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_MAC_UL103.pdf",
+   "sizeKb": 808,
+   "modified": "2024-11-27",
+   "sensor": true,
+   "files": [
+    "Level_MAC_UL103.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_MAC_UL20.pdf",
+   "brand": "MAC",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_MAC_UL20.pdf",
+   "sizeKb": 827,
+   "modified": "2026-06-18",
+   "sensor": true,
+   "files": [
+    "Level_MAC_UL20.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "LEVEL_MassaSonic_Pulstar Plus.pdf",
+   "brand": "Massa",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "LEVEL_MassaSonic_Pulstar Plus.pdf",
+   "sizeKb": 1065,
+   "modified": "2024-03-17",
+   "sensor": true,
+   "files": [
+    "LEVEL_MassaSonic_Pulstar Plus.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_MAXBOTIX_MB7368 7369.pdf",
+   "brand": "MaxBotix",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_MAXBOTIX_MB7368 7369.pdf",
+   "sizeKb": 1990,
+   "modified": "2024-01-26",
+   "sensor": true,
+   "files": [
+    "Level_MAXBOTIX_MB7368 7369.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_RIKA_RKL-01.pdf",
+   "brand": "RIKA, Rika",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_RIKA_RKL-01.pdf",
+   "sizeKb": 483,
+   "modified": "2024-07-28",
+   "sensor": true,
+   "files": [
+    "Level_RIKA_RKL-01.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_VEGA_VEGAPULSC21.pdf",
+   "brand": "VEGA",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_VEGA_VEGAPULSC21.pdf",
+   "sizeKb": 356,
+   "modified": "2023-10-23",
+   "sensor": true,
+   "files": [
+    "Level_VEGA_VEGAPULSC21.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_VEGA_VEGAPULSC22.pdf",
+   "brand": "VEGA",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_VEGA_VEGAPULSC22.pdf",
+   "sizeKb": 337,
+   "modified": "2023-11-10",
+   "sensor": true,
+   "files": [
+    "Level_VEGA_VEGAPULSC22.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Level_VEGA_VEGAPULSC23.pdf",
+   "brand": "VEGA",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Level_VEGA_VEGAPULSC23.pdf",
+   "sizeKb": 343,
+   "modified": "2024-07-11",
+   "sensor": true,
+   "files": [
+    "Level_VEGA_VEGAPULSC23.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "MACSENSOR-L707-Borehole-Level-Sensor-Datasheet.pdf",
+   "brand": "MACSENSOR, MAC",
+   "model": "L707",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "MACSENSOR-L707-Borehole-Level-Sensor-Datasheet.pdf",
+   "sizeKb": 1134,
+   "modified": "2025-10-08",
+   "sensor": true,
+   "files": [
+    "MACSENSOR-L707-Borehole-Level-Sensor-Datasheet.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Manual for BGT-RD105 Radar Level Sensor（2025-8-25）.pdf",
+   "brand": "BGT",
+   "model": "RD105",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Manual for BGT-RD105 Radar Level Sensor（2025-8-25）.pdf",
+   "sizeKb": 567,
+   "modified": "2025-08-24",
+   "sensor": true,
+   "files": [
+    "Manual for BGT-RD105 Radar Level Sensor（2025-8-25）.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Manuals-Ultrasonic-Level-Meter-Version2.0-Holykell.pdf",
+   "brand": "Holykell, METER",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Manuals-Ultrasonic-Level-Meter-Version2.0-Holykell.pdf",
+   "sizeKb": 3787,
+   "modified": "2022-10-25",
+   "sensor": true,
+   "files": [
+    "Manuals-Ultrasonic-Level-Meter-Version2.0-Holykell.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "MassaPulStarFlatPackSerialCommunicationGuide190219.pdf",
+   "brand": "Massa",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "MassaPulStarFlatPackSerialCommunicationGuide190219.pdf",
+   "sizeKb": 853,
+   "modified": "2024-08-04",
+   "sensor": true,
+   "files": [
+    "MassaPulStarFlatPackSerialCommunicationGuide190219.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "microsonic_mic+35_IU_TC.pdf",
+   "brand": "Microsonic",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "microsonic_mic+35_IU_TC.pdf",
+   "sizeKb": 4147,
+   "modified": "2026-03-02",
+   "sensor": true,
+   "files": [
+    "microsonic_mic+35_IU_TC.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "MKU-AiW3648_80GHz Operation_Manual_DY0910.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "MKU-AiW3648_80GHz Operation_Manual_DY0910.pdf",
+   "sizeKb": 3508,
+   "modified": "2025-09-28",
+   "sensor": true,
+   "files": [
+    "MKU-AiW3648_80GHz Operation_Manual_DY0910.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "MKU-AiW4120MPMC_120GHz Operation_Manual_DY0723.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "MKU-AiW4120MPMC_120GHz Operation_Manual_DY0723.pdf",
+   "sizeKb": 7360,
+   "modified": "2025-09-28",
+   "sensor": true,
+   "files": [
+    "MKU-AiW4120MPMC_120GHz Operation_Manual_DY0723.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "ms-40_40s_manual20231013v8.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "ms-40_40s_manual20231013v8.pdf",
+   "sizeKb": 2708,
+   "modified": "2024-07-15",
+   "sensor": true,
+   "files": [
+    "ms-40_40s_manual20231013v8.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "ms-95s_manual20221117v1.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "ms-95s_manual20221117v1.pdf",
+   "sizeKb": 2426,
+   "modified": "2024-08-07",
+   "sensor": true,
+   "files": [
+    "ms-95s_manual20221117v1.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "PLTBS8JL-MODBUS-RTU-EN-MACSENSOR-V2023.pdf",
+   "brand": "MACSENSOR, MAC",
+   "model": "",
+   "docType": "duplikat",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "PLTBS8JL-MODBUS-RTU-EN-MACSENSOR-V2023.pdf",
+   "sizeKb": 158,
+   "modified": "2024-07-09",
+   "sensor": true,
+   "files": [
+    "PLTBS8JL-MODBUS-RTU-EN-MACSENSOR-V2023.pdf"
+   ],
+   "extractStatus": "duplikat"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Protocol RS485 Modbus-Pressure Sensor YL805.pdf",
+   "brand": "",
+   "model": "YL805",
+   "docType": "siap-baca",
+   "interface": "RS485, Modbus",
+   "note": "",
+   "fileName": "Protocol RS485 Modbus-Pressure Sensor YL805.pdf",
+   "sizeKb": 143,
+   "modified": "2025-01-08",
+   "sensor": true,
+   "files": [
+    "Protocol RS485 Modbus-Pressure Sensor YL805.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "RS485_level sensor Protocol.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "RS485_level sensor Protocol.pdf",
+   "sizeKb": 191,
+   "modified": "2025-06-30",
+   "sensor": true,
+   "files": [
+    "RS485_level sensor Protocol.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "TERBARU HPT607 HPT606 F518-V1.3-RS485-Modbus-Protocol-Holykell-V25 (1).pdf",
+   "brand": "Holykell",
+   "model": "HPT607, HPT606, F518-V1",
+   "docType": "siap-baca",
+   "interface": "RS485, Modbus",
+   "note": "Versi terbaru ditandai di nama file",
+   "fileName": "TERBARU HPT607 HPT606 F518-V1.3-RS485-Modbus-Protocol-Holykell-V25 (1).pdf",
+   "sizeKb": 207,
+   "modified": "2026-07-02",
+   "sensor": true,
+   "files": [
+    "TERBARU HPT607 HPT606 F518-V1.3-RS485-Modbus-Protocol-Holykell-V25 (1).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "Terbaru-F518-HOLYKELL_606_RS485-Modbus-Protocol-EN.pdf",
+   "brand": "Holykell",
+   "model": "F518",
+   "docType": "duplikat",
+   "interface": "RS485, Modbus",
+   "note": "Versi terbaru ditandai di nama file",
+   "fileName": "Terbaru-F518-HOLYKELL_606_RS485-Modbus-Protocol-EN.pdf",
+   "sizeKb": 207,
+   "modified": "2024-05-07",
+   "sensor": true,
+   "files": [
+    "Terbaru-F518-HOLYKELL_606_RS485-Modbus-Protocol-EN.pdf"
+   ],
+   "extractStatus": "duplikat"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "UE3003-Protocol-EN-Holykell-V2024-CS.pdf",
+   "brand": "Holykell",
+   "model": "UE3003, V2024-CS",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "UE3003-Protocol-EN-Holykell-V2024-CS.pdf",
+   "sizeKb": 114,
+   "modified": "2024-06-20",
+   "sensor": true,
+   "files": [
+    "UE3003-Protocol-EN-Holykell-V2024-CS.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "UL103-MANUAL-EN-MACSENSOR-V2021.pdf",
+   "brand": "MACSENSOR, MAC",
+   "model": "UL103-MANUAL-EN, V2021",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "UL103-MANUAL-EN-MACSENSOR-V2021.pdf",
+   "sizeKb": 70,
+   "modified": "2024-11-27",
+   "sensor": true,
+   "files": [
+    "UL103-MANUAL-EN-MACSENSOR-V2021.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "UL103-Protocol-EN-MACSENSOR-V2024-CS.pdf",
+   "brand": "MACSENSOR, MAC",
+   "model": "UL103, V2024-CS",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "UL103-Protocol-EN-MACSENSOR-V2024-CS.pdf",
+   "sizeKb": 405,
+   "modified": "2024-11-27",
+   "sensor": true,
+   "files": [
+    "UL103-Protocol-EN-MACSENSOR-V2024-CS.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "US Series Ultrasonic Level Sensor Modbus.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "Modbus",
+   "note": "",
+   "fileName": "US Series Ultrasonic Level Sensor Modbus.pdf",
+   "sizeKb": 118,
+   "modified": "2022-10-20",
+   "sensor": true,
+   "files": [
+    "US Series Ultrasonic Level Sensor Modbus.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Level Air / AWLR",
+   "name": "YL805-Standard Type Pressure Sensor(1).pdf",
+   "brand": "",
+   "model": "YL805",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "Duplikat/versi mirip",
+   "fileName": "YL805-Standard Type Pressure Sensor(1).pdf",
+   "sizeKb": 207,
+   "modified": "2025-01-08",
+   "sensor": true,
+   "files": [
+    "YL805-Standard Type Pressure Sensor(1).pdf",
+    "YL805-Standard Type Pressure Sensor.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "18553 TEROS 22 Integrator Guide.pdf",
+   "brand": "TEROS",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "18553 TEROS 22 Integrator Guide.pdf",
+   "sizeKb": 338,
+   "modified": "2025-11-01",
+   "sensor": true,
+   "files": [
+    "18553 TEROS 22 Integrator Guide.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "18554_TEROS22_Web.pdf",
+   "brand": "TEROS",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "18554_TEROS22_Web.pdf",
+   "sizeKb": 523,
+   "modified": "2025-11-01",
+   "sensor": true,
+   "files": [
+    "18554_TEROS22_Web.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "20822_TEROS22_Manual_Web.pdf",
+   "brand": "TEROS",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "20822_TEROS22_Manual_Web.pdf",
+   "sizeKb": 813,
+   "modified": "2025-09-30",
+   "sensor": true,
+   "files": [
+    "20822_TEROS22_Manual_Web.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "24-25095_InstallationDetails-EAN-56M-27m Gagelength-3m_PT MerapiTaniInstrumen(Mertani).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "24-25095_InstallationDetails-EAN-56M-27m Gagelength-3m_PT MerapiTaniInstrumen(Mertani).pdf",
+   "sizeKb": 146,
+   "modified": "2025-05-04",
+   "sensor": true,
+   "files": [
+    "24-25095_InstallationDetails-EAN-56M-27m Gagelength-3m_PT MerapiTaniInstrumen(Mertani).pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "24-25114_EDS-92-SoilExtensometer-3m.pdf",
+   "brand": "METER",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "24-25114_EDS-92-SoilExtensometer-3m.pdf",
+   "sizeKb": 209,
+   "modified": "2025-06-16",
+   "sensor": true,
+   "files": [
+    "24-25114_EDS-92-SoilExtensometer-3m.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "chinese - draw wire (rotary encoder) rs485.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "chinese - draw wire (rotary encoder) rs485.pdf",
+   "sizeKb": 1433,
+   "modified": "2025-12-02",
+   "sensor": true,
+   "files": [
+    "chinese - draw wire (rotary encoder) rs485.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "chinese - rotary_encoder_rs485.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "chinese - rotary_encoder_rs485.pdf",
+   "sizeKb": 406,
+   "modified": "2025-12-03",
+   "sensor": true,
+   "files": [
+    "chinese - rotary_encoder_rs485.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Communication Protocol and Wiring Diagram for RS485 Module of Displacement Sensor.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "Communication Protocol and Wiring Diagram for RS485 Module of Displacement Sensor.pdf",
+   "sizeKb": 368,
+   "modified": "2025-11-02",
+   "sensor": true,
+   "files": [
+    "Communication Protocol and Wiring Diagram for RS485 Module of Displacement Sensor.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Draw Wire_Waycon_SX135.pdf",
+   "brand": "Waycon",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Draw Wire_Waycon_SX135.pdf",
+   "sizeKb": 943,
+   "modified": "2024-10-01",
+   "sensor": true,
+   "files": [
+    "Draw Wire_Waycon_SX135.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "EAN-26M_Digital_Inclinometer_Operation R03.pdf",
+   "brand": "METER",
+   "model": "R03",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "EAN-26M_Digital_Inclinometer_Operation R03.pdf",
+   "sizeKb": 5324,
+   "modified": "2025-03-03",
+   "sensor": true,
+   "files": [
+    "EAN-26M_Digital_Inclinometer_Operation R03.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "EDS-92V_Soil extensometer_MS.pdf",
+   "brand": "METER",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "EDS-92V_Soil extensometer_MS.pdf",
+   "sizeKb": 1044,
+   "modified": "2025-05-28",
+   "sensor": true,
+   "files": [
+    "EDS-92V_Soil extensometer_MS.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Ekstensometer_Encardio Rite_EDS-92.pdf",
+   "brand": "Encardio Rite, METER",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Ekstensometer_Encardio Rite_EDS-92.pdf",
+   "sizeKb": 449,
+   "modified": "2025-02-12",
+   "sensor": true,
+   "files": [
+    "Ekstensometer_Encardio Rite_EDS-92.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "english - rotary_encoder_rs485.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "english - rotary_encoder_rs485.pdf",
+   "sizeKb": 263,
+   "modified": "2025-12-03",
+   "sensor": true,
+   "files": [
+    "english - rotary_encoder_rs485.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "EPP-30v_40v_50v-Piezometer-.pdf",
+   "brand": "METER",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "EPP-30v_40v_50v-Piezometer-.pdf",
+   "sizeKb": 1723,
+   "modified": "2025-03-07",
+   "sensor": true,
+   "files": [
+    "EPP-30v_40v_50v-Piezometer-.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "HCA516T HCA526T HIGH ACCURACY DIGITAL INCLINOMETER.pdf",
+   "brand": "METER",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "HCA516T HCA526T HIGH ACCURACY DIGITAL INCLINOMETER.pdf",
+   "sizeKb": 4891,
+   "modified": "2025-07-07",
+   "sensor": true,
+   "files": [
+    "HCA516T HCA526T HIGH ACCURACY DIGITAL INCLINOMETER.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Inclinometer In Place_Encardio Rite_EAN-56 Spec.pdf",
+   "brand": "Encardio Rite, METER",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Inclinometer In Place_Encardio Rite_EAN-56 Spec.pdf",
+   "sizeKb": 922,
+   "modified": "2025-05-04",
+   "sensor": true,
+   "files": [
+    "Inclinometer In Place_Encardio Rite_EAN-56 Spec.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Inclinometer In Place_Encardio Rite_EAN-56.pdf",
+   "brand": "Encardio Rite, METER",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Inclinometer In Place_Encardio Rite_EAN-56.pdf",
+   "sizeKb": 3458,
+   "modified": "2025-05-04",
+   "sensor": true,
+   "files": [
+    "Inclinometer In Place_Encardio Rite_EAN-56.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Inclinometer Portable_Encardio Rite_EAN-26M.pdf",
+   "brand": "Encardio Rite, METER",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Inclinometer Portable_Encardio Rite_EAN-26M.pdf",
+   "sizeKb": 574,
+   "modified": "2024-10-24",
+   "sensor": true,
+   "files": [
+    "Inclinometer Portable_Encardio Rite_EAN-26M.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Inclinometer_RION_PCA826T.pdf",
+   "brand": "METER, RION",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "",
+   "note": "",
+   "fileName": "Inclinometer_RION_PCA826T.pdf",
+   "sizeKb": 5347,
+   "modified": "2024-03-21",
+   "sensor": true,
+   "files": [
+    "Inclinometer_RION_PCA826T.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "NPK-S (RS485 type).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "NPK-S (RS485 type).pdf",
+   "sizeKb": 359,
+   "modified": "2021-04-16",
+   "sensor": true,
+   "files": [
+    "NPK-S (RS485 type).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "PH-S (RS485 type).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "PH-S (RS485 type).pdf",
+   "sizeKb": 284,
+   "modified": "2021-04-16",
+   "sensor": true,
+   "files": [
+    "PH-S (RS485 type).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Piezometer_Encardio Rite_EPP-30V.pdf",
+   "brand": "Encardio Rite, METER",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Piezometer_Encardio Rite_EPP-30V.pdf",
+   "sizeKb": 266,
+   "modified": "2025-02-12",
+   "sensor": true,
+   "files": [
+    "Piezometer_Encardio Rite_EPP-30V.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Piezometer_Encardio Rite_EPP-40V.pdf",
+   "brand": "Encardio Rite, METER",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Piezometer_Encardio Rite_EPP-40V.pdf",
+   "sizeKb": 206,
+   "modified": "2025-02-12",
+   "sensor": true,
+   "files": [
+    "Piezometer_Encardio Rite_EPP-40V.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Piezometer_Encardio Rite_EPP-50V.pdf",
+   "brand": "Encardio Rite, METER",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Piezometer_Encardio Rite_EPP-50V.pdf",
+   "sizeKb": 454,
+   "modified": "2025-02-12",
+   "sensor": true,
+   "files": [
+    "Piezometer_Encardio Rite_EPP-50V.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Sentek Drill & Drop Probe Manual V1.7.pdf",
+   "brand": "Sentek",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Sentek Drill & Drop Probe Manual V1.7.pdf",
+   "sizeKb": 894,
+   "modified": "2025-06-12",
+   "sensor": true,
+   "files": [
+    "Sentek Drill & Drop Probe Manual V1.7.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Sentek RS232-RS485 Modbus Interface Manual V3.7.pdf",
+   "brand": "Sentek",
+   "model": "RS232-RS485",
+   "docType": "siap-baca",
+   "interface": "RS485, Modbus, RS232",
+   "note": "",
+   "fileName": "Sentek RS232-RS485 Modbus Interface Manual V3.7.pdf",
+   "sizeKb": 670,
+   "modified": "2025-08-10",
+   "sensor": true,
+   "files": [
+    "Sentek RS232-RS485 Modbus Interface Manual V3.7.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "TEROS 11-12 Integrator Guide.pdf",
+   "brand": "TEROS",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "TEROS 11-12 Integrator Guide.pdf",
+   "sizeKb": 388,
+   "modified": "2024-10-14",
+   "sensor": true,
+   "files": [
+    "TEROS 11-12 Integrator Guide.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "TEROS11-12_QuickStart.pdf",
+   "brand": "TEROS",
+   "model": "TEROS11",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "TEROS11-12_QuickStart.pdf",
+   "sizeKb": 681,
+   "modified": "2024-10-14",
+   "sensor": true,
+   "files": [
+    "TEROS11-12_QuickStart.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "THC-S (RS485 type).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "THC-S (RS485 type).pdf",
+   "sizeKb": 282,
+   "modified": "2021-04-20",
+   "sensor": true,
+   "files": [
+    "THC-S (RS485 type).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "THCNPK-S (RS485 type).pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "THCNPK-S (RS485 type).pdf",
+   "sizeKb": 319,
+   "modified": "2021-04-16",
+   "sensor": true,
+   "files": [
+    "THCNPK-S (RS485 type).pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "THCPH-S (RS485 type)_5PIN.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "THCPH-S (RS485 type)_5PIN.pdf",
+   "sizeKb": 286,
+   "modified": "2021-04-16",
+   "sensor": true,
+   "files": [
+    "THCPH-S (RS485 type)_5PIN.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "THCPHNPK-S (RS485 type)_5PIN.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "siap-baca",
+   "interface": "RS485",
+   "note": "",
+   "fileName": "THCPHNPK-S (RS485 type)_5PIN.pdf",
+   "sizeKb": 327,
+   "modified": "2021-04-16",
+   "sensor": true,
+   "files": [
+    "THCPHNPK-S (RS485 type)_5PIN.pdf"
+   ],
+   "extractStatus": "siap-baca"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Why-is_TEROS21-22-READING-0.1kPA.pdf",
+   "brand": "TEROS",
+   "model": "",
+   "docType": "bukan-modbus",
+   "interface": "",
+   "note": "",
+   "fileName": "Why-is_TEROS21-22-READING-0.1kPA.pdf",
+   "sizeKb": 29,
+   "modified": "2025-09-30",
+   "sensor": true,
+   "files": [
+    "Why-is_TEROS21-22-READING-0.1kPA.pdf"
+   ],
+   "extractStatus": "bukan-modbus"
+  },
+  {
+   "category": "Tanah / Geoteknik",
+   "name": "Wire Sensor Data Sheet.pdf",
+   "brand": "",
+   "model": "",
+   "docType": "tidak-ada-register",
+   "interface": "",
+   "note": "",
+   "fileName": "Wire Sensor Data Sheet.pdf",
+   "sizeKb": 352,
+   "modified": "2025-11-02",
+   "sensor": true,
+   "files": [
+    "Wire Sensor Data Sheet.pdf"
+   ],
+   "extractStatus": "tidak-ada-register"
+  }
+ ]
+}
