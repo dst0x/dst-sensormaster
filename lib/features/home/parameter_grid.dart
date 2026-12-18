@@ -17,6 +17,8 @@ class ParameterGrid extends StatefulWidget {
   final int slaveId;
   final String settingsLabel;
   final VoidCallback? onConfigure;
+  final bool showOptional;
+  final VoidCallback? onToggleOptional;
 
   const ParameterGrid({
     super.key,
@@ -27,6 +29,8 @@ class ParameterGrid extends StatefulWidget {
     this.slaveId = 1,
     this.settingsLabel = '9600 8N1',
     this.onConfigure,
+    this.showOptional = false,
+    this.onToggleOptional,
   });
 
   @override
@@ -82,6 +86,19 @@ class _ParameterGridState extends State<ParameterGrid> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _header(context),
+          if (widget.profile.parameters.any((p) => p.optional)) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FilterChip(
+                label: const Text('Parameter opsional'),
+                selected: widget.showOptional,
+                onSelected: widget.onToggleOptional == null
+                    ? null
+                    : (_) => widget.onToggleOptional!(),
+              ),
+            ),
+          ],
           const SizedBox(height: 12),
           _grid(context, values),
           const SizedBox(height: 9),
@@ -186,11 +203,14 @@ class _ParameterGridState extends State<ParameterGrid> {
             : constraints.maxWidth > 560
             ? 3
             : 2;
+        final visibleParameters = widget.profile.parameters
+            .where((parameter) => widget.showOptional || !parameter.optional)
+            .toList();
         final tiles = <Widget>[
-          for (var i = 0; i < widget.profile.parameters.length; i++)
+          for (var i = 0; i < visibleParameters.length; i++)
             _parameterTile(
               context,
-              widget.profile.parameters[i],
+              visibleParameters[i],
               values,
               primary: i == 0,
             ),
@@ -217,7 +237,11 @@ class _ParameterGridState extends State<ParameterGrid> {
         // Wrap terukur, bukan GridView di dalam ListView: tinggi
         // tile pasti dan tidak ada celah kosong di bawah grid.
         final tileWidth = (constraints.maxWidth - (columns - 1) * 9) / columns;
-        final tileHeight = tileWidth / (columns == 2 ? 1.42 : 1.65);
+        // Di desktop tile dibatasi tingginya; mengikuti lebar
+        // kolom membuatnya besar dan kosong.
+        final tileHeight = columns == 2
+            ? tileWidth / 1.42
+            : math.min(tileWidth / 1.65, 116.0);
         return Wrap(
           spacing: 9,
           runSpacing: 9,

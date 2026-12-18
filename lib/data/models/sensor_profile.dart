@@ -22,6 +22,9 @@ class SensorParameter {
   final int decimals;
   final bool wordSwap;
   final bool byteSwap;
+  // Parameter opsional boleh tidak ada di unit; kegagalan bacanya
+  // tidak menggagalkan parameter utama.
+  final bool optional;
   const SensorParameter(
     this.name,
     this.address,
@@ -32,6 +35,7 @@ class SensorParameter {
     this.decimals = 2,
     this.wordSwap = false,
     this.byteSwap = false,
+    this.optional = false,
   });
 
   Map<String, dynamic> toJson() => {
@@ -44,6 +48,7 @@ class SensorParameter {
     'decimals': decimals,
     'wordSwap': wordSwap,
     'byteSwap': byteSwap,
+    'optional': optional,
   };
   factory SensorParameter.fromJson(Map<String, dynamic> json) =>
       SensorParameter(
@@ -59,6 +64,7 @@ class SensorParameter {
         decimals: json['decimals'] as int? ?? 2,
         wordSwap: json['wordSwap'] as bool? ?? false,
         byteSwap: json['byteSwap'] as bool? ?? false,
+        optional: json['optional'] as bool? ?? false,
       );
 }
 

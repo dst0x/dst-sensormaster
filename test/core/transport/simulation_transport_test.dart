@@ -17,16 +17,18 @@ void main() {
     );
 
     final response = await virtualSensor.transact(
-      ModbusFrame.readRegisters(1, 3, 0, 1),
+      ModbusFrame.readRegisters(7, 3, 0, 6),
     );
-    final parsed = parseRegisterResponse(response, expectedSlaveId: 1);
-    final moisture = decodeRegister(
-      parsed.registers,
-      RegisterType.uint16,
-      0.1,
+    final parsed = parseRegisterResponse(response, expectedSlaveId: 7);
+    // Urutan register lapangan: suhu, VWC, EC, salinitas, TDS, epsilon.
+    expect(parsed.registers, hasLength(6));
+    final temperature = decodeRegister(
+      [parsed.registers[0]],
+      RegisterType.int16,
+      0.01,
       0,
     );
-    expect(moisture, inInclusiveRange(30, 60));
+    expect(temperature, inInclusiveRange(20, 35));
 
     expect(
       () => virtualSensor.transact(ModbusFrame.readRegisters(9, 3, 0, 1)),

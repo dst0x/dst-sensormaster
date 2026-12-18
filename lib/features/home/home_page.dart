@@ -79,6 +79,7 @@ class _HomePageState extends State<HomePage> {
   int _slaveId = 1;
   SerialSettings _serialSettings = const SerialSettings(9600, 'N', 1);
   bool _connected = false;
+  bool _showOptionalParameters = false;
   Timer? _pollTimer;
   bool _reading = false;
   // Nilai polling dan log frame lewat notifier: yang rebuild hanya
@@ -136,6 +137,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _loadExtractedProfiles() async {
     try {
       final profiles = await _assets.loadExtractedProfiles();
+      if (!mounted) return;
       setState(() {
         _extractedProfiles = profiles;
         _allProfilesCache = null;
@@ -149,6 +151,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _loadCatalog() async {
     try {
       final catalog = await _assets.loadCatalog();
+      if (!mounted) return;
       setState(() {
         _catalogTotalFiles = catalog.totalFiles;
         _catalogEntries = catalog.entries;
@@ -179,12 +182,15 @@ class _HomePageState extends State<HomePage> {
   Future<void> _refreshPorts() async {
     try {
       final ports = await _transportForMode().listPorts();
+      if (!mounted) return;
       setState(() {
         _availablePorts = ports;
         _selectedPort = ports.isNotEmpty ? ports.first : null;
       });
     } catch (error) {
-      setState(() => _statusText = 'Daftar port gagal dibaca: $error');
+      if (mounted) {
+        setState(() => _statusText = 'Daftar port gagal dibaca: $error');
+      }
     }
   }
 
@@ -236,7 +242,11 @@ class _HomePageState extends State<HomePage> {
     }
     try {
       _transport = _transportForMode();
-      await _transport!.open(_selectedPort ?? '', _serialSettings);
+      final transport = _transport!;
+      // Buka/tutup port antre di bus yang sama dengan transaksi,
+      // supaya fd tidak ditutup/dibuka ulang di tengah polling.
+      await _onBus(() => transport.open(_selectedPort ?? '', _serialSettings));
+      if (!mounted) return;
       setState(() {
         _connected = true;
         _statusText = _simulation
@@ -251,13 +261,15 @@ class _HomePageState extends State<HomePage> {
       _readParameters();
       _pollTimer = Timer.periodic(_pollInterval, (_) => _readParameters());
     } catch (error) {
-      setState(() => _statusText = 'Gagal terhubung: $error');
+      if (mounted) setState(() => _statusText = 'Gagal terhubung: $error');
     }
   }
 
   Future<void> _disconnect() async {
     _pollTimer?.cancel();
-    await _transport?.close();
+    final transport = _transport;
+    if (transport != null) await _onBus(transport.close);
+    if (!mounted) return;
     setState(() {
       _connected = false;
       _statusText = 'Terputus.';
@@ -271,18 +283,24 @@ class _HomePageState extends State<HomePage> {
     try {
       final values = <String, double>{};
       final logLines = <String>[];
-      // Parameter berurutan dibaca sekali jalan: Soil 3-in-1 jadi
-      // satu frame slave 7 FC03 reg 0x0000 qty 3, bukan tiga frame
+      // Parameter berurutan dibaca sekali jalan: Soil 6-in-1 jadi
+      // satu frame slave 7 FC03 reg 0x0000 qty 6, bukan enam frame
       // qty 1. Lebih sedikit turnaround RS485, lebih cepat gagal
       // ketahuan kalau sensor diam.
-      final sorted = [..._profile.parameters]
-        ..sort((a, b) => a.address.compareTo(b.address));
+      final sorted =
+          _profile.parameters
+              .where(
+                (parameter) => _showOptionalParameters || !parameter.optional,
+              )
+              .toList()
+            ..sort((a, b) => a.address.compareTo(b.address));
       var index = 0;
       while (index < sorted.length) {
         final groupStart = sorted[index].address;
         var groupEnd = groupStart + sorted[index].type.registerCount;
         final group = [sorted[index]];
         while (index + 1 < sorted.length &&
+            sorted[index + 1].optional == sorted[index].optional &&
             sorted[index + 1].address <= groupEnd &&
             sorted[index + 1].address +
                     sorted[index + 1].type.registerCount -
@@ -310,6 +328,12 @@ class _HomePageState extends State<HomePage> {
             ),
           );
         } catch (error) {
+          // Register opsional yang tidak ada di unit tidak boleh
+          // menggagalkan parameter utama.
+          if (group.first.optional) {
+            logLines.add('Opsional dilewati: $error');
+            continue;
+          }
           for (final line in logLines) {
             _logFrame(line);
           }
@@ -336,6 +360,7 @@ class _HomePageState extends State<HomePage> {
         }
       }
       _consecutiveReadErrors = 0;
+      if (!mounted) return;
       _readings.value = values;
       for (final line in logLines) {
         _logFrame(line);
@@ -364,7 +389,7 @@ class _HomePageState extends State<HomePage> {
                 'komunikasi, lalu Hubungkan lagi.';
           });
         }
-        await transport.close();
+        await _onBus(transport.close);
       } else if (mounted) {
         setState(
           () => _statusText = 'Baca gagal (${_consecutiveReadErrors}x): $error',
@@ -380,6 +405,7 @@ class _HomePageState extends State<HomePage> {
     if (!_simulation && (_selectedPort == null || _selectedPort!.isEmpty)) {
       await _refreshPorts();
       if (_selectedPort == null || _selectedPort!.isEmpty) {
+        if (!mounted) return;
         setState(() {
           _hasScanned = true;
           _scanMessages
@@ -393,6 +419,7 @@ class _HomePageState extends State<HomePage> {
         return;
       }
     }
+    if (!mounted) return;
     final generation = ++_scanGeneration;
     bool cancelled() => generation != _scanGeneration || !mounted;
     final wasConnected = _connected;
@@ -450,7 +477,7 @@ class _HomePageState extends State<HomePage> {
             });
           }
         } finally {
-          await transport.close();
+          await _onBus(transport.close);
         }
       }
       if (!cancelled() && _detectedSensors.isEmpty && mounted) {
@@ -614,6 +641,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _showMessage(String message) {
+    if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(message)));
   }
@@ -814,6 +842,10 @@ class _HomePageState extends State<HomePage> {
           slaveId: _slaveId,
           settingsLabel: _serialSettings.label,
           onConfigure: () => _selectTab(2),
+          showOptional: _showOptionalParameters,
+          onToggleOptional: () => setState(
+            () => _showOptionalParameters = !_showOptionalParameters,
+          ),
         ),
         const SizedBox(height: 9),
         FrameLogCard(lines: _frameLogLines),

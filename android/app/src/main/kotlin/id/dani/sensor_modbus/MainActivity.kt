@@ -26,6 +26,9 @@ class MainActivity : FlutterActivity() {
     private var endpointIn: UsbEndpoint? = null
     private var endpointOut: UsbEndpoint? = null
     private var device: UsbDevice? = null
+    // Satu operasi USB pada satu waktu. Close dari UI di tengah
+    // bulkTransfer thread lain bisa crash native.
+    private val usbLock = Any()
 
     private val usbManager get() = getSystemService(Context.USB_SERVICE) as UsbManager
 
@@ -72,7 +75,7 @@ class MainActivity : FlutterActivity() {
                         val stopBits = call.argument<Int>("stopBits") ?: 1
                         thread {
                             try {
-                                openDevice(port, baudRate, parity, stopBits)
+                                synchronized(usbLock) { openDevice(port, baudRate, parity, stopBits) }
                                 runOnUiThread { result.success(null) }
                             } catch (error: Exception) {
                                 runOnUiThread { result.error("USB", error.message, null) }
@@ -80,7 +83,7 @@ class MainActivity : FlutterActivity() {
                         }
                     }
                     "close" -> {
-                        closeDevice()
+                        synchronized(usbLock) { closeDevice() }
                         result.success(null)
                     }
                     "transact" -> {
@@ -88,7 +91,7 @@ class MainActivity : FlutterActivity() {
                         val timeout = call.argument<Int>("timeoutMs") ?: 800
                         thread {
                             try {
-                                val response = transact(frame, timeout)
+                                val response = synchronized(usbLock) { transact(frame, timeout) }
                                 runOnUiThread { result.success(response) }
                             } catch (error: Exception) {
                                 runOnUiThread { result.error("USB", error.message, null) }
@@ -111,11 +114,14 @@ class MainActivity : FlutterActivity() {
                 latch.countDown()
             }
         }
-        val flags = if (Build.VERSION.SDK_INT >= 33) Context.RECEIVER_NOT_EXPORTED else 0
+        // Broadcast izin USB dikirim sistem lewat PendingIntent;
+        // RECEIVER_NOT_EXPORTED di Android 13+ membuat callback
+        // tidak pernah sampai dan open menggantung 30 detik.
+        val flags = if (Build.VERSION.SDK_INT >= 33) Context.RECEIVER_EXPORTED else 0
         registerReceiver(receiver, IntentFilter(action), flags)
         val permissionIntent = PendingIntent.getBroadcast(
             this, 0, Intent(action).setPackage(packageName),
-            PendingIntent.FLAG_MUTABLE,
+            PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         usbManager.requestPermission(device, permissionIntent)
         latch.await(30, java.util.concurrent.TimeUnit.SECONDS)
@@ -175,6 +181,10 @@ class MainActivity : FlutterActivity() {
                 // SET_LINE_CTL: data bits 8, parity, stop bits
                 val lineCtl = (8 shl 8) or (parityBits shl 4) or (if (stopBits == 2) 2 else 0)
                 connection.controlTransfer(0x41, 0x03, lineCtl, 0, null, 0, 1000)
+                // SET_MHS: DTR tinggi, RTS rendah. RTS tinggi terus
+                // mengunci adapter RS485 di mode kirim.
+                connection.controlTransfer(0x41, 0x07, 0x0301, 0, null, 0, 1000)
+                connection.controlTransfer(0x41, 0x12, 0x000F, 0, null, 0, 1000) // purge
             }
             0x0403 -> { // FTDI
                 connection.controlTransfer(0x40, 0x00, 0, 0, null, 0, 1000) // reset
@@ -187,6 +197,12 @@ class MainActivity : FlutterActivity() {
                 connection.controlTransfer(0x40, 0x03, divisor and 0xFFFF, divisor shr 16, null, 0, 1000)
                 val lineFormat = 8 or (parityBits shl 8) or ((if (stopBits == 2) 2 else 0) shl 11)
                 connection.controlTransfer(0x40, 0x04, lineFormat, 0, null, 0, 1000)
+                // Modem control: DTR tinggi RTS rendah, latency 1 ms
+                // supaya respons pendek tidak tertahan di chip.
+                connection.controlTransfer(0x40, 0x01, 0x0301, 0, null, 0, 1000)
+                connection.controlTransfer(0x40, 0x09, 1, 0, null, 0, 1000)
+                connection.controlTransfer(0x40, 0x00, 1, 0, null, 0, 1000) // purge RX
+                connection.controlTransfer(0x40, 0x00, 2, 0, null, 0, 1000) // purge TX
             }
             0x1A86 -> { // CH340: inisialisasi + baudRate (rumus umum CH341)
                 connection.controlTransfer(0x40, 0xA1, 0, 0, null, 0, 1000)
@@ -209,8 +225,42 @@ class MainActivity : FlutterActivity() {
                 if (parity == "O") lineControl = lineControl or 0x08
                 if (stopBits == 2) lineControl = lineControl or 0x04
                 connection.controlTransfer(0x40, 0x9A, 0x2518, lineControl, null, 0, 1000)
+                // DTR tinggi RTS rendah: request 0xA4, bit
+                // aktif-rendah DTR=bit5, RTS=bit6.
+                connection.controlTransfer(0x40, 0xA4, (0xFF xor 0x20), 0, null, 0, 1000)
             }
-            // PL2303 dan lainnya memakai baud bawaan adapter.
+            0x067B -> { // PL2303
+                // Urutan inisialisasi vendor dari driver kernel Linux;
+                // tanpa ini chip diam walau endpoint terbuka.
+                val one = ByteArray(1)
+                fun vendorRead(value: Int, index: Int) =
+                    connection.controlTransfer(0xC0, 0x01, value, index, one, 1, 1000)
+                fun vendorWrite(value: Int, index: Int) =
+                    connection.controlTransfer(0x40, 0x01, value, index, null, 0, 1000)
+                vendorRead(0x8484, 0)
+                vendorWrite(0x0404, 0)
+                vendorRead(0x8484, 0)
+                vendorRead(0x8383, 0)
+                vendorRead(0x8484, 0)
+                vendorWrite(0x0404, 1)
+                vendorRead(0x8484, 0)
+                vendorRead(0x8383, 0)
+                vendorWrite(0, 1)
+                vendorWrite(1, 0)
+                vendorWrite(2, 0x44)
+                // SET_LINE_CODING: baud LE, stop, parity, data bits.
+                val lineCoding = byteArrayOf(
+                    (baudRate and 0xFF).toByte(), ((baudRate shr 8) and 0xFF).toByte(),
+                    ((baudRate shr 16) and 0xFF).toByte(), ((baudRate shr 24) and 0xFF).toByte(),
+                    (if (stopBits == 2) 2 else 0).toByte(),
+                    parityBits.toByte(),
+                    8,
+                )
+                val coded = connection.controlTransfer(0x21, 0x20, 0, 0, lineCoding, lineCoding.size, 1000)
+                if (coded < 0) throw Exception("Gagal mengatur baud PL2303 ke $baudRate.")
+                // SET_CONTROL_LINE_STATE: DTR tinggi, RTS rendah.
+                connection.controlTransfer(0x21, 0x22, 0x01, 0, null, 0, 1000)
+            }
             else -> Unit
         }
     }
@@ -219,29 +269,66 @@ class MainActivity : FlutterActivity() {
         val connection = connection ?: throw Exception("USB belum dibuka.")
         val endpointOut = endpointOut ?: throw Exception("Endpoint OUT tidak ada.")
         val endpointIn = endpointIn ?: throw Exception("Endpoint IN tidak ada.")
-        // Buang sisa byte dari transaksi sebelumnya.
+        // Buang sisa byte transaksi sebelumnya sampai bus sepi.
         val staleBytes = ByteArray(256)
-        connection.bulkTransfer(endpointIn, staleBytes, staleBytes.size, 30)
+        while (connection.bulkTransfer(endpointIn, staleBytes, staleBytes.size, 30) > 0) {
+            // lanjut menguras
+        }
         val sent = connection.bulkTransfer(endpointOut, frame, frame.size, 1000)
-        if (sent < 0) throw Exception("Gagal mengirim frame ke adapter USB.")
+        if (sent != frame.size) {
+            throw Exception("Gagal mengirim frame ke adapter USB (terkirim $sent/${frame.size} byte).")
+        }
         val readBuffer = ByteArray(256)
         val received = mutableListOf<Byte>()
         val deadline = System.currentTimeMillis() + timeoutMs
+        var lastDataAt = System.currentTimeMillis()
         while (System.currentTimeMillis() < deadline) {
             val remaining = (deadline - System.currentTimeMillis()).toInt().coerceAtLeast(1)
-            val bytesRead = connection.bulkTransfer(endpointIn, readBuffer, readBuffer.size, remaining)
+            // Baca pendek berulang: bulkTransfer Android dengan
+            // timeout panjang bisa menelan frame parsial, dan jeda
+            // antar-byte RTU perlu diamati untuk akhir frame.
+            val bytesRead = connection.bulkTransfer(
+                endpointIn, readBuffer, readBuffer.size, minOf(remaining, 60),
+            )
             if (bytesRead > 0) {
-                // FTDI menyisipkan 2 byte status di awal tiap paket.
-                val firstDataByte = if (device?.vendorId == 0x0403 && bytesRead > 2) 2 else 0
+                // FTDI menyisipkan 2 byte status di awal tiap paket,
+                // termasuk paket yang isinya hanya status itu.
+                val firstDataByte = if (device?.vendorId == 0x0403) minOf(2, bytesRead) else 0
                 for (index in firstDataByte until bytesRead) received.add(readBuffer[index])
-                // Frame Modbus utuh bila CRC cocok dan panjang masuk akal.
-                if (received.size >= 5 && hasValidCrc(received)) break
-            } else if (received.isNotEmpty()) {
+                if (bytesRead > firstDataByte) lastDataAt = System.currentTimeMillis()
+                val body = stripEcho(received, frame)
+                if (body.size >= 5 && hasValidCrc(body)) return body.toByteArray()
+                if (received.size > 512) break
+            } else if (received.isNotEmpty() &&
+                System.currentTimeMillis() - lastDataAt >= 60
+            ) {
                 break
             }
         }
-        if (received.isEmpty()) throw Exception("Tidak ada respons dari sensor (timeout).")
-        return received.toByteArray()
+        val body = stripEcho(received, frame)
+        if (body.isEmpty()) {
+            throw Exception(
+                "Tidak ada respons dari sensor (timeout ${timeoutMs}ms). " +
+                    "Periksa kabel A/B, power, slave ID, dan baud/parity/stop bit.",
+            )
+        }
+        if (!hasValidCrc(body)) {
+            val hex = body.joinToString(" ") { "%02X".format(it.toInt() and 0xFF) }
+            throw Exception("Respons sensor tidak utuh/CRC salah, byte diterima: $hex")
+        }
+        return body.toByteArray()
+    }
+
+    // Adapter RS485 sering menggemakan frame TX. Echo dibuang
+    // supaya yang diparsing hanya respons sensornya; echo saja
+    // bukan respons.
+    private fun stripEcho(received: List<Byte>, frame: ByteArray): List<Byte> {
+        if (received.size <= frame.size) {
+            val isEchoPrefix = received.indices.all { received[it] == frame[it] }
+            return if (isEchoPrefix) emptyList() else received
+        }
+        val startsWithEcho = frame.indices.all { received[it] == frame[it] }
+        return if (startsWithEcho) received.drop(frame.size) else received
     }
 
     private fun hasValidCrc(frame: List<Byte>): Boolean {

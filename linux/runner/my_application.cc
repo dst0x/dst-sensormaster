@@ -36,6 +36,10 @@ static void my_application_activate(GApplication* application) {
   gtk_window_set_title(window, "sensor_modbus");
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
+  // Impeller OpenGLES di Linux masih sering bermasalah di driver GPU
+  // Ubuntu (jendela hang/crash, terutama dengan blur navbar). Skia
+  // lebih stabil untuk aplikasi instrumen ini.
+  fl_dart_project_set_enable_impeller(project, FALSE);
   fl_dart_project_set_dart_entrypoint_arguments(
       project, self->dart_entrypoint_arguments);
 

@@ -45,6 +45,7 @@ class SimulationTransport implements SerialTransport {
         DateTime.now().difference(_startedAt).inMilliseconds / 1000.0;
     final baseValue = switch (parameter.unit) {
       '%RH' => 42.0,
+      '%' => 25.0,
       '°C' => 27.5,
       'µS/cm' => 850.0,
       'm' => 3.42,
