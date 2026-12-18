@@ -14,6 +14,9 @@ class AndroidUsbTransport implements SerialTransport {
   String get name => 'USB-to-RS485 (Android)';
 
   @override
+  String get diagnostics => 'USB Android, setting dari formulir koneksi.';
+
+  @override
   bool get isOpen => _isOpen;
 
   @override

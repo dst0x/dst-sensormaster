@@ -246,6 +246,9 @@ class _HomePageState extends State<HomePage> {
       // Buka/tutup port antre di bus yang sama dengan transaksi,
       // supaya fd tidak ditutup/dibuka ulang di tengah polling.
       await _onBus(() => transport.open(_selectedPort ?? '', _serialSettings));
+      if (transport.diagnostics.isNotEmpty) {
+        _logFrame(transport.diagnostics);
+      }
       if (!mounted) return;
       setState(() {
         _connected = true;

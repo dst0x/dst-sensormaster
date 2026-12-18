@@ -28,6 +28,10 @@ class SerialSettings {
 abstract class SerialTransport {
   String get name;
   bool get isOpen;
+
+  // Ringkasan setting efektif port untuk log debug, kosong bila
+  // transport tidak punya info tambahan.
+  String get diagnostics;
   Future<List<String>> listPorts();
   Future<void> open(String port, SerialSettings settings);
   Future<void> close();

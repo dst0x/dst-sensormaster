@@ -28,16 +28,19 @@ typedef _TcFlush = Int32 Function(Int32, Int32);
 typedef _TcFlushDart = int Function(int, int);
 typedef _Ioctl = Int32 Function(Int32, Uint64, VarArgs<(Pointer<Int32>,)>);
 typedef _IoctlDart = int Function(int, int, Pointer<Int32>);
+typedef _IoctlBuf = Int32 Function(Int32, Uint64, VarArgs<(Pointer<Uint8>,)>);
+typedef _IoctlBufDart = int Function(int, int, Pointer<Uint8>);
 typedef _ErrnoLoc = Pointer<Int32> Function();
 typedef _StrError = Pointer<Utf8> Function(Int32);
 typedef _StrErrorDart = Pointer<Utf8> Function(int);
 
 class LinuxSerial {
   final int _fileDescriptor;
+  final String diagnostics;
   bool _closed = false;
   bool _descriptorClosed = false;
   int _activeTransactions = 0;
-  LinuxSerial._(this._fileDescriptor);
+  LinuxSerial._(this._fileDescriptor, this.diagnostics);
 
   // libc dan fungsi-fungsinya dicache sekali. lookupFunction tiap
   // transaksi/polling membuang waktu dan memperbanyak permukaan
@@ -70,7 +73,20 @@ class LinuxSerial {
   // write() tampak berhasil. mbpoll/libmodbus memasang CLOCAL.
   static const _clocal = 0x0800;
   static const _tcsanow = 0;
+  static const _tciflush = 0;
   static const _tcioflush = 2;
+  static const _hupcl = 0x0400; // 002000
+  // BOTHER 0010000 oktal: baud ditulis numerik di c_ispeed/c_ospeed
+  // struct termios2, bukan kode Bxxxx. Di CH340 jalur kode B9600
+  // pernah terpasang sebagai speed 13 baud (stty di lapangan),
+  // frame tidak pernah keluar pada baud yang benar. Numerik
+  // menghindari terjemahan CBAUD sama sekali dan bisa diverifikasi
+  // dengan membaca balik.
+  static const _bother = 0x1000;
+  static const _tcgets2 = 0x802C542A;
+  static const _tcsets2 = 0x402C542B;
+  static const _tiocmget = 0x5415;
+  static const _tiocoutq = 0x5411;
 
   // termios tidak menerima angka baud langsung, melainkan kode Bxxxx.
   static int _baudCode(int baud) => switch (baud) {
@@ -144,8 +160,96 @@ class LinuxSerial {
       );
     }
 
-    // struct termios glibc: c_iflag/c_oflag/c_cflag/c_lflag (4x uint32),
-    // c_line (uint8), c_cc[32], padding, c_ispeed/c_ospeed (uint32).
+    // Jalur utama: termios2 + BOTHER, baud numerik, lalu baca balik
+    // untuk membuktikan baud yang terpasang. DTR/RTS sengaja tidak
+    // disentuh, sama seperti libmodbus/mbpoll yang terbukti bisa
+    // membaca sensor ini: adapter CH340 RS485 umumnya arah
+    // otomatis, dan memaksa RTS bisa mengunci arah bus.
+    var diagnostics = '';
+    try {
+      diagnostics = _configureTermios2(
+        fileDescriptor,
+        port,
+        baud,
+        parity,
+        stopBits,
+      );
+    } catch (_) {
+      try {
+        diagnostics = _configureTermios(
+          fileDescriptor,
+          port,
+          baud,
+          parity,
+          stopBits,
+        );
+      } catch (_) {
+        _close(fileDescriptor);
+        rethrow;
+      }
+    }
+    _tcflush(fileDescriptor, _tcioflush);
+    return LinuxSerial._(fileDescriptor, diagnostics);
+  }
+
+  // struct termios2 kernel: c_iflag/c_oflag/c_cflag/c_lflag,
+  // c_line, c_cc[19], c_ispeed, c_ospeed (total 44 byte).
+  static String _configureTermios2(
+    int fileDescriptor,
+    String port,
+    int baud,
+    String parity,
+    int stopBits,
+  ) {
+    final ioctl = _libc.lookupFunction<_IoctlBuf, _IoctlBufDart>('ioctl');
+    final termios = calloc<Uint8>(44);
+    try {
+      if (ioctl(fileDescriptor, _tcgets2, termios) != 0) {
+        throw StateError('TCGETS2 $port gagal: ${_errnoText()}');
+      }
+      final fields = termios.asTypedList(44).buffer.asByteData();
+      fields.setUint32(0, 0, Endian.little); // c_iflag raw
+      fields.setUint32(4, 0, Endian.little); // c_oflag raw
+      var controlFlags = _bother | _cs8 | _cread | _clocal | _hupcl;
+      if (stopBits == 2) controlFlags |= _cstopb;
+      if (parity == 'E') controlFlags |= _parenb;
+      if (parity == 'O') controlFlags |= _parenb | _parodd;
+      fields.setUint32(8, controlFlags, Endian.little); // c_cflag
+      fields.setUint32(12, 0, Endian.little); // c_lflag raw
+      // c_cc mulai offset 17; VTIME=5 (offset 22), VMIN=6 (offset 23).
+      fields.setUint8(22, 1);
+      fields.setUint8(23, 0);
+      fields.setUint32(36, baud, Endian.little); // c_ispeed numerik
+      fields.setUint32(40, baud, Endian.little); // c_ospeed numerik
+      if (ioctl(fileDescriptor, _tcsets2, termios) != 0) {
+        throw StateError('TCSETS2 $port gagal: ${_errnoText()}');
+      }
+      // Baca balik: baud efektif harus sama dengan yang diminta.
+      // Kalau driver mengembalikan angka lain (mis. 13), itu
+      // kelihatan di log debug, bukan timeout diam-diam.
+      if (ioctl(fileDescriptor, _tcgets2, termios) != 0) {
+        throw StateError('TCGETS2 ulang $port gagal: ${_errnoText()}');
+      }
+      final effectiveIn = fields.getUint32(36, Endian.little);
+      final effectiveOut = fields.getUint32(40, Endian.little);
+      final effectiveFlags = fields.getUint32(8, Endian.little);
+      return 'Port $port baud efektif masuk $effectiveIn keluar '
+          '$effectiveOut (diminta $baud 8$parity$stopBits), '
+          'c_cflag 0x${effectiveFlags.toRadixString(16)}, '
+          '${_modemLines(fileDescriptor)}.';
+    } finally {
+      calloc.free(termios);
+    }
+  }
+
+  // Cadangan untuk kernel/driver tanpa termios2: jalur glibc lama.
+  static String _configureTermios(
+    int fileDescriptor,
+    String port,
+    int baud,
+    String parity,
+    int stopBits,
+  ) {
     final termios = calloc<Uint8>(128);
     try {
       final tcgetattr = _libc.lookupFunction<_TcAttr, _TcAttrDart>('tcgetattr');
@@ -153,19 +257,16 @@ class LinuxSerial {
         throw StateError('tcgetattr $port gagal: ${_errnoText()}');
       }
       final fields = termios.asTypedList(128).buffer.asByteData();
-      // Mode raw: byte Modbus harus lewat apa adanya, tanpa echo,
-      // tanpa ditafsirkan terminal.
-      fields.setUint32(0, 0, Endian.little); // c_iflag
-      fields.setUint32(4, 0, Endian.little); // c_oflag
-      var controlFlags = _cs8 | _cread | _clocal;
+      fields.setUint32(0, 0, Endian.little);
+      fields.setUint32(4, 0, Endian.little);
+      var controlFlags = _cs8 | _cread | _clocal | _hupcl;
       if (stopBits == 2) controlFlags |= _cstopb;
       if (parity == 'E') controlFlags |= _parenb;
       if (parity == 'O') controlFlags |= _parenb | _parodd;
-      fields.setUint32(8, controlFlags, Endian.little); // c_cflag
-      fields.setUint32(12, 0, Endian.little); // c_lflag
-      // c_cc mulai offset 17; VTIME=5 (offset 22), VMIN=6 (offset 23).
-      fields.setUint8(22, 1); // VTIME: tunggu maks 0,1 detik
-      fields.setUint8(23, 0); // VMIN 0: read langsung kembali
+      fields.setUint32(8, controlFlags, Endian.little);
+      fields.setUint32(12, 0, Endian.little);
+      fields.setUint8(22, 1);
+      fields.setUint8(23, 0);
       final baudCode = _baudCode(baud);
       final cfsetispeed = _libc.lookupFunction<_CfSpeed, _CfSpeedDart>(
         'cfsetispeed',
@@ -185,31 +286,31 @@ class LinuxSerial {
           'Gagal mengatur $port $baud 8$parity$stopBits: ${_errnoText()}',
         );
       }
-      // DTR tinggi, RTS rendah. Pada adapter RS485 yang arahnya
-      // dikendalikan RTS, RTS tinggi terus-menerus mengunci mode
-      // kirim dan respons sensor tidak pernah diterima.
-      final ioctl = _libc.lookupFunction<_Ioctl, _IoctlDart>('ioctl');
-      final dtr = calloc<Int32>()..value = 0x002; // TIOCM_DTR
-      final rts = calloc<Int32>()..value = 0x004; // TIOCM_RTS
-      try {
-        ioctl(fileDescriptor, 0x5416, dtr); // TIOCMBIS
-        ioctl(fileDescriptor, 0x5417, rts); // TIOCMBIC
-      } catch (_) {
-      } finally {
-        calloc.free(dtr);
-        calloc.free(rts);
-      }
-      _libc.lookupFunction<_TcFlush, _TcFlushDart>('tcflush')(
-        fileDescriptor,
-        _tcioflush,
-      );
-    } catch (_) {
-      _close(fileDescriptor);
-      rethrow;
+      return 'Port $port baud $baud 8$parity$stopBits (jalur termios '
+          'glibc, termios2 tidak tersedia), '
+          '${_modemLines(fileDescriptor)}.';
     } finally {
       calloc.free(termios);
     }
-    return LinuxSerial._(fileDescriptor);
+  }
+
+  static String _modemLines(int fileDescriptor) {
+    final ioctl = _libc.lookupFunction<_Ioctl, _IoctlDart>('ioctl');
+    final status = calloc<Int32>();
+    try {
+      if (ioctl(fileDescriptor, _tiocmget, status) != 0) {
+        return 'status DTR/RTS tidak terbaca';
+      }
+      final dtr = status.value & 0x002 != 0;
+      final rts = status.value & 0x004 != 0;
+      return 'DTR ${dtr ? 'tinggi' : 'rendah'}, '
+          'RTS ${rts ? 'tinggi' : 'rendah'} (tidak dipaksa, '
+          'mengikuti default adapter seperti mbpoll)';
+    } catch (_) {
+      return 'status DTR/RTS tidak terbaca';
+    } finally {
+      calloc.free(status);
+    }
   }
 
   Future<Uint8List> transact(Uint8List frame, Duration timeout) async {
@@ -232,7 +333,12 @@ class LinuxSerial {
   Future<Uint8List> _transact(Uint8List frame, Duration timeout) async {
     final write = _write;
     final read = _read;
-    _tcflush(_fileDescriptor, _tcioflush);
+    // Buang sisa byte lama di buffer masuk saja. TCIOFLUSH juga
+    // membuang antrean keluar, tidak perlu di sini.
+    _tcflush(_fileDescriptor, _tciflush);
+    // Jeda sepi RTU 3,5 karakter sebelum frame, supaya sensor dan
+    // adapter arah-otomatis sempat berbalik arah.
+    await Future<void>.delayed(const Duration(milliseconds: 5));
 
     // Satu deadline untuk tulis+baca. Dulu loop tulis mengulang
     // selamanya saat write gagal (adapter dicabut, fd tertutup),
@@ -267,6 +373,26 @@ class LinuxSerial {
       }
     } finally {
       calloc.free(writeBuffer);
+    }
+    // Tunggu antrean keluar benar-benar terkirim (pengganti
+    // tcdrain yang memblokir). Di CH340 write() kembali saat byte
+    // masih di antrean USB; membaca terlalu dini tidak masalah,
+    // tapi memastikan frame keluar membantu diagnosis dan arah
+    // RS485. Batas 150 ms, lewat itu lanjut membaca saja.
+    final ioctl = _libc.lookupFunction<_Ioctl, _IoctlDart>('ioctl');
+    final queued = calloc<Int32>();
+    try {
+      final drainDeadline = DateTime.now().add(
+        const Duration(milliseconds: 150),
+      );
+      while (DateTime.now().isBefore(drainDeadline)) {
+        if (ioctl(_fileDescriptor, _tiocoutq, queued) != 0) break;
+        if (queued.value <= 0) break;
+        await Future<void>.delayed(const Duration(milliseconds: 2));
+      }
+    } catch (_) {
+    } finally {
+      calloc.free(queued);
     }
 
     final received = BytesBuilder();
@@ -374,6 +500,10 @@ class LinuxSerialTransport implements SerialTransport {
 
   @override
   String get name => 'Serial USB (Linux)';
+
+  @override
+  @override
+  String get diagnostics => _port?.diagnostics ?? '';
 
   @override
   bool get isOpen => _port != null;

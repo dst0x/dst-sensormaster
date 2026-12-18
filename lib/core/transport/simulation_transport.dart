@@ -31,6 +31,9 @@ class SimulationTransport implements SerialTransport {
   @override
   String get name => 'Simulasi (sensor virtual)';
   @override
+  String get diagnostics => 'Sensor virtual, tanpa port fisik.';
+
+  @override
   bool get isOpen => _isOpen;
   @override
   Future<List<String>> listPorts() async => ['Sensor virtual'];

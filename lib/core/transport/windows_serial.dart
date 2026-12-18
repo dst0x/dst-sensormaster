@@ -217,6 +217,9 @@ class WindowsSerialTransport implements SerialTransport {
   String get name => 'Serial COM (Windows)';
 
   @override
+  String get diagnostics => 'COM Windows, setting dari formulir koneksi.';
+
+  @override
   bool get isOpen => _port != null;
 
   @override
