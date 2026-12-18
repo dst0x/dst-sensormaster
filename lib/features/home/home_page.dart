@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
@@ -26,13 +27,23 @@ import 'package:sensor_modbus/shared/widgets/glass_nav_bar.dart';
 // Setting auto-scan. Baud diurutkan dari yang paling sering dipakai
 // sensor di lapangan, jadi yang cocok ketemu lebih dulu.
 const _scanBaudRates = [9600, 4800, 19200, 38400, 115200, 2400];
-const _scanParities = ['N', 'E', 'O'];
-const _scanStopBits = [1, 2];
 const _scanSlaveIdMax = 32;
 
 // Timeout pendek supaya memindai 36 kombinasi setting tidak terasa
 // lama; sensor yang setting-nya cocok menjawab jauh lebih cepat.
-const _scanTimeout = Duration(milliseconds: 180);
+const _scanTimeout = Duration(milliseconds: 140);
+
+// Kombinasi setting diurutkan dari yang paling sering di lapangan
+// (8N1 dulu semua baud), bukan baud luar parity dalam, supaya
+// sensor ketemu di menit pertama bukan setelah 36 kombinasi.
+final _scanCombinations = <(int, String, int)>[
+  for (final baud in _scanBaudRates) (baud, 'N', 1),
+  for (final baud in _scanBaudRates) (baud, 'E', 1),
+  for (final baud in _scanBaudRates) (baud, 'O', 1),
+  for (final baud in _scanBaudRates) (baud, 'N', 2),
+  for (final baud in _scanBaudRates) (baud, 'E', 2),
+  for (final baud in _scanBaudRates) (baud, 'O', 2),
+];
 const _pollInterval = Duration(seconds: 1);
 const _maxFrameLogLines = 60;
 
@@ -80,6 +91,13 @@ class _HomePageState extends State<HomePage> {
       '(mode Simulasi bisa dicoba tanpa hardware).';
 
   bool _scanning = false;
+  // Naik tiap scan dibatalkan; loop scan lama berhenti di putaran
+  // berikutnya, tidak berebut port dengan polling/koneksi baru.
+  int _scanGeneration = 0;
+  int _consecutiveReadErrors = 0;
+  // Satu transaksi bus pada satu waktu: polling, scan, dan tulis
+  // konfigurasi antre, frame tidak saling menyela di kabel yang sama.
+  Future<void> _busQueue = Future.value();
   bool _hasScanned = false;
   String _scanProgress = '';
   final List<String> _scanMessages = [];
@@ -106,6 +124,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void dispose() {
+    _scanGeneration++;
     _pollTimer?.cancel();
     _readings.dispose();
     _frameLogLines.dispose();
@@ -183,7 +202,38 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
+  Future<T> _onBus<T>(Future<T> Function() action) {
+    final result = _busQueue.then((_) => action());
+    _busQueue = result.then((_) {}, onError: (_) {});
+    return result;
+  }
+
+  void _cancelScan() {
+    if (!_scanning) return;
+    _scanGeneration++;
+    if (mounted) {
+      setState(() {
+        _scanning = false;
+        _scanProgress = '';
+        _scanMessages.add('Scan dibatalkan.');
+      });
+    }
+  }
+
   Future<void> _connect() async {
+    if (_scanning) _cancelScan();
+    if (!_simulation && (_selectedPort == null || _selectedPort!.isEmpty)) {
+      await _refreshPorts();
+      if (_selectedPort == null || _selectedPort!.isEmpty) {
+        setState(
+          () => _statusText =
+              'Port belum ada. Colok adapter USB-RS485, pastikan '
+              'muncul /dev/ttyUSB0 atau /dev/ttyACM0, pengguna masuk '
+              'grup dialout, lalu refresh port.',
+        );
+        return;
+      }
+    }
     try {
       _transport = _transportForMode();
       await _transport!.open(_selectedPort ?? '', _serialSettings);
@@ -196,6 +246,7 @@ class _HomePageState extends State<HomePage> {
             : 'Terhubung ke $_selectedPort, slave $_slaveId, '
                   '${_serialSettings.label}.';
       });
+      _consecutiveReadErrors = 0;
       _pollTimer?.cancel();
       _readParameters();
       _pollTimer = Timer.periodic(_pollInterval, (_) => _readParameters());
@@ -220,28 +271,71 @@ class _HomePageState extends State<HomePage> {
     try {
       final values = <String, double>{};
       final logLines = <String>[];
-      for (final parameter in _profile.parameters) {
+      // Parameter berurutan dibaca sekali jalan: Soil 3-in-1 jadi
+      // satu frame slave 7 FC03 reg 0x0000 qty 3, bukan tiga frame
+      // qty 1. Lebih sedikit turnaround RS485, lebih cepat gagal
+      // ketahuan kalau sensor diam.
+      final sorted = [..._profile.parameters]
+        ..sort((a, b) => a.address.compareTo(b.address));
+      var index = 0;
+      while (index < sorted.length) {
+        final groupStart = sorted[index].address;
+        var groupEnd = groupStart + sorted[index].type.registerCount;
+        final group = [sorted[index]];
+        while (index + 1 < sorted.length &&
+            sorted[index + 1].address <= groupEnd &&
+            sorted[index + 1].address +
+                    sorted[index + 1].type.registerCount -
+                    groupStart <=
+                32) {
+          index++;
+          group.add(sorted[index]);
+          final end = sorted[index].address + sorted[index].type.registerCount;
+          if (end > groupEnd) groupEnd = end;
+        }
+        index++;
         final request = ModbusFrame.readRegisters(
           _slaveId,
           _profile.function,
-          parameter.address,
-          parameter.type.registerCount,
+          groupStart,
+          groupEnd - groupStart,
         );
-        final response = await transport.transact(request);
+        logLines.add('TX ${ModbusFrame.hex(request)}');
+        final Uint8List response;
+        try {
+          response = await _onBus(
+            () => transport.transact(
+              request,
+              timeout: const Duration(milliseconds: 900),
+            ),
+          );
+        } catch (error) {
+          for (final line in logLines) {
+            _logFrame(line);
+          }
+          rethrow;
+        }
+        logLines.add('RX ${ModbusFrame.hex(response)}');
         final parsed = parseRegisterResponse(
           response,
           expectedSlaveId: _slaveId,
         );
-        values[parameter.name] = decodeRegister(
-          parsed.registers,
-          parameter.type,
-          parameter.scale,
-          parameter.offset,
-          wordSwap: parameter.wordSwap,
-          byteSwap: parameter.byteSwap,
-        );
-        logLines.add('RX ${parameter.name}: ${ModbusFrame.hex(response)}');
+        for (final parameter in group) {
+          final offset = parameter.address - groupStart;
+          values[parameter.name] = decodeRegister(
+            parsed.registers.sublist(
+              offset,
+              offset + parameter.type.registerCount,
+            ),
+            parameter.type,
+            parameter.scale,
+            parameter.offset,
+            wordSwap: parameter.wordSwap,
+            byteSwap: parameter.byteSwap,
+          );
+        }
       }
+      _consecutiveReadErrors = 0;
       _readings.value = values;
       for (final line in logLines) {
         _logFrame(line);
@@ -255,8 +349,27 @@ class _HomePageState extends State<HomePage> {
         setState(() => _statusText = status);
       }
     } catch (error) {
-      setState(() => _statusText = 'Baca gagal: $error');
+      // Parameter pertama saja yang gagal sudah cukup: siklus ini
+      // berhenti, tidak menunggu timeout tiap parameter berikutnya.
+      _consecutiveReadErrors++;
       _logFrame('ERR $error');
+      if (_consecutiveReadErrors >= 5) {
+        _pollTimer?.cancel();
+        if (mounted) {
+          setState(() {
+            _connected = false;
+            _statusText =
+                'Pembacaan berhenti setelah 5x gagal: $error '
+                'Periksa kabel A/B, power sensor, port, dan setting '
+                'komunikasi, lalu Hubungkan lagi.';
+          });
+        }
+        await transport.close();
+      } else if (mounted) {
+        setState(
+          () => _statusText = 'Baca gagal (${_consecutiveReadErrors}x): $error',
+        );
+      }
     } finally {
       _reading = false;
     }
@@ -264,6 +377,24 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _scan() async {
     if (_scanning) return;
+    if (!_simulation && (_selectedPort == null || _selectedPort!.isEmpty)) {
+      await _refreshPorts();
+      if (_selectedPort == null || _selectedPort!.isEmpty) {
+        setState(() {
+          _hasScanned = true;
+          _scanMessages
+            ..clear()
+            ..add(
+              'Port belum ada, scan dilewati. Colok adapter USB-RS485, '
+              'pastikan pengguna masuk grup dialout, lalu Scan ulang. '
+              'Mode Simulasi bisa dicoba tanpa hardware.',
+            );
+        });
+        return;
+      }
+    }
+    final generation = ++_scanGeneration;
+    bool cancelled() => generation != _scanGeneration || !mounted;
     final wasConnected = _connected;
     _pollTimer?.cancel();
     setState(() {
@@ -271,52 +402,58 @@ class _HomePageState extends State<HomePage> {
       _scanMessages.clear();
       _detectedSensors.clear();
     });
+    var lastProgressAt = DateTime.fromMillisecondsSinceEpoch(0);
     try {
       final transport = _transportForMode();
-      final combinationCount =
-          _scanBaudRates.length * _scanParities.length * _scanStopBits.length;
       var combinationsDone = 0;
-      for (final baudRate in _scanBaudRates) {
-        for (final parity in _scanParities) {
-          for (final stopBits in _scanStopBits) {
-            combinationsDone++;
-            if (mounted) {
+      for (final (baudRate, parity, stopBits) in _scanCombinations) {
+        if (cancelled()) break;
+        combinationsDone++;
+        final settings = SerialSettings(baudRate, parity, stopBits);
+        // Sensor virtual hanya menjawab di setting-nya sendiri;
+        // kombinasi lain dilewati biar scan simulasi tidak lama.
+        if (_simulation &&
+            _virtualSensor != null &&
+            settings != _virtualSensor!.settings) {
+          continue;
+        }
+        await _onBus(() => transport.open(_selectedPort ?? '', settings));
+        try {
+          for (var slaveId = 1; slaveId <= _scanSlaveIdMax; slaveId++) {
+            if (cancelled()) break;
+            // Progres diperbarui paling cepat 4x/detik; setState tiap
+            // slave membuat halaman dibangun ulang terus-menerus.
+            final now = DateTime.now();
+            if (now.difference(lastProgressAt).inMilliseconds >= 250 &&
+                mounted) {
+              lastProgressAt = now;
               setState(
                 () => _scanProgress =
-                    'Memindai otomatis $baudRate 8$parity$stopBits … '
-                    '($combinationsDone/$combinationCount)',
+                    'Memindai otomatis ${settings.label}, slave $slaveId '
+                    '($combinationsDone/${_scanCombinations.length} '
+                    'kombinasi) …',
               );
             }
-            final settings = SerialSettings(baudRate, parity, stopBits);
-            // Sensor virtual hanya menjawab di setting-nya sendiri;
-            // kombinasi lain dilewati biar scan simulasi tidak lama.
             if (_simulation &&
                 _virtualSensor != null &&
-                settings != _virtualSensor!.settings) {
+                slaveId != _virtualSensor!.slaveId) {
               continue;
             }
-            await transport.open(_selectedPort ?? '', settings);
-            for (var slaveId = 1; slaveId <= _scanSlaveIdMax; slaveId++) {
-              if (_simulation &&
-                  _virtualSensor != null &&
-                  slaveId != _virtualSensor!.slaveId) {
-                continue;
-              }
-              final detected = await _probeSlave(transport, slaveId, settings);
-              if (detected == null || !mounted) continue;
-              setState(() {
-                _detectedSensors.add(detected);
-                _scanMessages.add(
-                  'Ditemukan: slave $slaveId, ${settings.label}'
-                  '${detected.profile != null ? ' — ${detected.profile!.name}' : ' — profil belum cocok, pilih manual'}',
-                );
-              });
-            }
-            await transport.close();
+            final detected = await _probeSlave(transport, slaveId, settings);
+            if (detected == null || cancelled()) continue;
+            setState(() {
+              _detectedSensors.add(detected);
+              _scanMessages.add(
+                'Ditemukan: slave $slaveId, ${settings.label}'
+                '${detected.profile != null ? ' — ${detected.profile!.name}' : ' — profil belum cocok, pilih manual'}',
+              );
+            });
           }
+        } finally {
+          await transport.close();
         }
       }
-      if (_detectedSensors.isEmpty && mounted) {
+      if (!cancelled() && _detectedSensors.isEmpty && mounted) {
         setState(
           () => _scanMessages.add(
             'Tidak ditemukan sensor pada slave 1-$_scanSlaveIdMax. '
@@ -325,16 +462,18 @@ class _HomePageState extends State<HomePage> {
         );
       }
     } catch (error) {
-      if (mounted) setState(() => _scanMessages.add('Scan gagal: $error'));
+      if (!cancelled() && mounted) {
+        setState(() => _scanMessages.add('Scan gagal: $error'));
+      }
     } finally {
-      if (mounted) {
+      if (!cancelled() && mounted) {
         setState(() {
           _scanning = false;
           _scanProgress = '';
           _hasScanned = true;
         });
+        if (wasConnected) _connect();
       }
-      if (wasConnected) _connect();
     }
   }
 
@@ -347,9 +486,11 @@ class _HomePageState extends State<HomePage> {
     SerialSettings settings,
   ) async {
     try {
-      final response = await transport.transact(
-        ModbusFrame.readRegisters(slaveId, 3, 0, 1),
-        timeout: _scanTimeout,
+      final response = await _onBus(
+        () => transport.transact(
+          ModbusFrame.readRegisters(slaveId, 3, 0, 1),
+          timeout: _scanTimeout,
+        ),
       );
       final answered =
           response.length >= 4 &&
@@ -372,14 +513,16 @@ class _HomePageState extends State<HomePage> {
     for (final candidate in candidates) {
       final firstParameter = candidate.parameters.first;
       try {
-        final response = await transport.transact(
-          ModbusFrame.readRegisters(
-            slaveId,
-            candidate.function,
-            firstParameter.address,
-            firstParameter.type.registerCount,
+        final response = await _onBus(
+          () => transport.transact(
+            ModbusFrame.readRegisters(
+              slaveId,
+              candidate.function,
+              firstParameter.address,
+              firstParameter.type.registerCount,
+            ),
+            timeout: _scanTimeout,
           ),
-          timeout: _scanTimeout,
         );
         parseRegisterResponse(response, expectedSlaveId: slaveId);
         return DetectedSensor(
@@ -433,7 +576,7 @@ class _HomePageState extends State<HomePage> {
         registerValue,
       );
       _logFrame('TX tulis $label: ${ModbusFrame.hex(request)}');
-      final response = await transport.transact(request);
+      final response = await _onBus(() => transport.transact(request));
       _logFrame('RX ${ModbusFrame.hex(response)}');
       _showMessage(
         '$label berhasil ditulis. Sambung ulang dengan setting baru, '
@@ -476,8 +619,11 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _selectTab(int index) {
+    // Pindah ke Konfigurasi/Katalog membatalkan scan yang berjalan,
+    // port bebas dipakai lagi dan UI tidak menunggu scan selesai.
+    if (index > 1) _cancelScan();
     setState(() => _selectedTab = index);
-    if (index == 0 && !_connected) _scan();
+    if (index == 0 && !_connected && !_hasScanned) _scan();
   }
 
   @override
@@ -503,6 +649,7 @@ class _HomePageState extends State<HomePage> {
         scanProgress: _scanProgress,
         scanMessages: _scanMessages,
         onStartScan: _scan,
+        onCancelScan: _cancelScan,
         connectionCard: _connectionCard(),
       ),
       2 => _configPage(),
@@ -621,8 +768,11 @@ class _HomePageState extends State<HomePage> {
       onSimulationChanged: _connected
           ? null
           : (enabled) {
-              setState(() => _simulation = enabled);
-              _refreshPorts();
+              setState(() {
+                _simulation = enabled;
+                _hasScanned = false;
+              });
+              _refreshPorts().then((_) => _scan());
             },
       ports: _availablePorts,
       selectedPort: _selectedPort,
@@ -633,7 +783,7 @@ class _HomePageState extends State<HomePage> {
       onSettingsChanged: (settings) =>
           setState(() => _serialSettings = settings),
       connected: _connected,
-      onConnectToggle: _connected ? _disconnect : _connect,
+      onConnectToggle: _scanning ? null : (_connected ? _disconnect : _connect),
       onRefreshPorts: _refreshPorts,
       statusText: _statusText,
       lastReadAt: _lastReadAt,
@@ -650,6 +800,7 @@ class _HomePageState extends State<HomePage> {
           hasScanned: _hasScanned,
           detected: _detectedSensors,
           onRescan: _scan,
+          onCancelScan: _cancelScan,
           onRead: _readDetected,
         ),
         const SizedBox(height: 12),

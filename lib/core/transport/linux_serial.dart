@@ -23,6 +23,8 @@ typedef _CfSpeed = Int32 Function(Pointer<Uint8>, Uint32);
 typedef _CfSpeedDart = int Function(Pointer<Uint8>, int);
 typedef _TcFlush = Int32 Function(Int32, Int32);
 typedef _TcFlushDart = int Function(int, int);
+typedef _Ioctl = Int32 Function(Int32, Uint64, Pointer<Int32>);
+typedef _IoctlDart = int Function(int, int, Pointer<Int32>);
 typedef _ErrnoLoc = Pointer<Int32> Function();
 typedef _StrError = Pointer<Utf8> Function(Int32);
 typedef _StrErrorDart = Pointer<Utf8> Function(int);
@@ -30,6 +32,7 @@ typedef _StrErrorDart = Pointer<Utf8> Function(int);
 class LinuxSerial {
   final int _fileDescriptor;
   final DynamicLibrary _libc;
+  bool _closed = false;
   LinuxSerial._(this._fileDescriptor, this._libc);
 
   static DynamicLibrary get _lib => DynamicLibrary.open('libc.so.6');
@@ -60,12 +63,19 @@ class LinuxSerial {
     _ => throw StateError('Baud $baud tidak didukung di Linux'),
   };
 
+  static int _errno(DynamicLibrary libc) {
+    try {
+      return libc
+          .lookupFunction<_ErrnoLoc, _ErrnoLoc>('__errno_location')()
+          .value;
+    } catch (_) {
+      return 0;
+    }
+  }
+
   static String _errnoText(DynamicLibrary libc) {
     try {
-      final errnoLocation = libc.lookupFunction<_ErrnoLoc, _ErrnoLoc>(
-        '__errno_location',
-      );
-      final errorNumber = errnoLocation().value;
+      final errorNumber = _errno(libc);
       final strerror = libc.lookupFunction<_StrError, _StrErrorDart>(
         'strerror',
       );
@@ -74,6 +84,12 @@ class LinuxSerial {
       return 'error tidak diketahui';
     }
   }
+
+  // EAGAIN/EWOULDBLOCK dan EINTR bukan kegagalan, coba lagi sampai
+  // deadline. Selain itu port-nya yang bermasalah: adapter dicabut
+  // (EIO), fd sudah ditutup (EBADF), dan seterusnya.
+  static bool _retryable(int errorNumber) =>
+      errorNumber == 11 || errorNumber == 4;
 
   static List<String> listPorts() {
     final ports = <String>[];
@@ -90,6 +106,12 @@ class LinuxSerial {
   }
 
   static LinuxSerial open(String port, int baud, String parity, int stopBits) {
+    if (port.isEmpty) {
+      throw StateError(
+        'Port belum dipilih. Colok adapter USB-RS485, tekan refresh '
+        'port, lalu pilih /dev/ttyUSB0 atau /dev/ttyACM0.',
+      );
+    }
     final libc = _lib;
     final openPort = libc.lookupFunction<_Open, _OpenDart>('open');
     final nativePath = port.toNativeUtf8();
@@ -145,6 +167,19 @@ class LinuxSerial {
           'Gagal mengatur $port $baud 8$parity$stopBits: ${_errnoText(libc)}',
         );
       }
+      // DTR+RTS tinggi: sebagian adapter USB-RS485 memakainya untuk
+      // arah kirim/terima. Gagal di sini bukan alasan menolak port.
+      final modemLines = calloc<Int32>()..value = 0x002 | 0x004;
+      try {
+        libc.lookupFunction<_Ioctl, _IoctlDart>('ioctl')(
+          fileDescriptor,
+          0x5416, // TIOCMBIS
+          modemLines,
+        );
+      } catch (_) {
+      } finally {
+        calloc.free(modemLines);
+      }
       libc.lookupFunction<_TcFlush, _TcFlushDart>('tcflush')(
         fileDescriptor,
         _tcioflush,
@@ -159,6 +194,7 @@ class LinuxSerial {
   }
 
   Future<Uint8List> transact(Uint8List frame, Duration timeout) async {
+    if (_closed) throw StateError('Port serial sudah ditutup');
     final write = _libc.lookupFunction<_ReadWrite, _ReadWriteDart>('write');
     final read = _libc.lookupFunction<_ReadWrite, _ReadWriteDart>('read');
     _libc.lookupFunction<_TcFlush, _TcFlushDart>('tcflush')(
@@ -166,11 +202,19 @@ class LinuxSerial {
       _tcioflush,
     );
 
+    // Satu deadline untuk tulis+baca. Dulu loop tulis mengulang
+    // selamanya saat write gagal (adapter dicabut, fd tertutup),
+    // jadi future-nya tidak pernah selesai dan aplikasi terasa stuck.
+    final deadline = DateTime.now().add(timeout);
     final writeBuffer = calloc<Uint8>(frame.length);
     writeBuffer.asTypedList(frame.length).setAll(0, frame);
     var bytesSent = 0;
     try {
       while (bytesSent < frame.length) {
+        if (_closed) throw StateError('Port serial ditutup saat menulis');
+        if (DateTime.now().isAfter(deadline)) {
+          throw TimeoutException('Menulis ke port serial kehabisan waktu');
+        }
         final written = write(
           _fileDescriptor,
           writeBuffer + bytesSent,
@@ -178,8 +222,13 @@ class LinuxSerial {
         );
         if (written > 0) {
           bytesSent += written;
-        } else if (written < 0) {
+        } else if (written < 0 && _retryable(_errno(_libc))) {
           await Future<void>.delayed(const Duration(milliseconds: 5));
+        } else if (written < 0) {
+          throw StateError(
+            'Gagal menulis ke port serial: ${_errnoText(_libc)}. '
+            'Adapter mungkin tercabut atau port dipakai aplikasi lain.',
+          );
         } else {
           throw StateError('Gagal menulis ke port serial');
         }
@@ -189,33 +238,93 @@ class LinuxSerial {
     }
 
     final received = BytesBuilder();
-    final deadline = DateTime.now().add(timeout);
     final readBuffer = calloc<Uint8>(256);
     try {
-      var quietRounds = 0;
+      var lastDataAt = DateTime.now();
       while (DateTime.now().isBefore(deadline)) {
+        if (_closed) throw StateError('Port serial ditutup saat membaca');
         final bytesRead = read(_fileDescriptor, readBuffer, 256);
         if (bytesRead > 0) {
           received.add(readBuffer.asTypedList(bytesRead).toList());
-          quietRounds = 0;
+          lastDataAt = DateTime.now();
+          if (_frameComplete(received.toBytes(), frame)) break;
+          if (received.length > 512) break;
+          // Beri UI kesempatan bernapas kalau bus ramai noise.
+          await Future<void>.delayed(const Duration(milliseconds: 2));
+        } else if (bytesRead < 0 && !_retryable(_errno(_libc))) {
+          throw StateError(
+            'Gagal membaca port serial: ${_errnoText(_libc)}. '
+            'Adapter mungkin tercabut.',
+          );
         } else {
-          // Frame RTU berakhir saat jeda antar-byte; dua putaran sepi
-          // (~30 ms) setelah ada data dianggap frame lengkap.
-          if (received.isNotEmpty && ++quietRounds >= 2) break;
-          await Future<void>.delayed(const Duration(milliseconds: 15));
+          // Frame RTU berakhir saat jeda antar-byte. Jeda 60 ms:
+          // cukup untuk sensor lambat yang mengirim byte parsial,
+          // dan echo TX saja tidak dihitung frame selesai.
+          final onlyEcho =
+              received.length <= frame.length &&
+              _startsWith(
+                received.toBytes(),
+                frame.sublist(0, received.length),
+              );
+          if (received.isNotEmpty &&
+              !onlyEcho &&
+              DateTime.now().difference(lastDataAt).inMilliseconds >= 60) {
+            break;
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 10));
         }
       }
     } finally {
       calloc.free(readBuffer);
     }
-    if (received.isEmpty) {
-      throw TimeoutException('Tidak ada respons dari sensor');
+    var response = received.toBytes();
+    if (_startsWith(response, frame) && response.length > frame.length) {
+      response = response.sublist(frame.length);
     }
-    return received.toBytes();
+    if (response.isEmpty) {
+      throw TimeoutException(
+        'Tidak ada respons dari sensor. Periksa kabel A/B, power, '
+        'slave ID, dan setting baud/parity/stop bit.',
+      );
+    }
+    return response;
   }
 
-  void close() =>
-      _libc.lookupFunction<_Close, _CloseDart>('close')(_fileDescriptor);
+  // Respons baca register lengkap begitu byteCount terpenuhi;
+  // exception 5 byte, echo tulis 8 byte. Keluar lebih awal bikin
+  // polling dan scan tidak menunggu jeda sepi tiap frame.
+  static bool _frameComplete(List<int> frame, List<int> request) {
+    // Adapter yang menggemakan TX: echo saja belum respons, tunggu
+    // frame berikutnya.
+    if (frame.length <= request.length &&
+        _startsWith(frame, request.sublist(0, frame.length))) {
+      return false;
+    }
+    final body = _startsWith(frame, request)
+        ? frame.sublist(request.length)
+        : frame;
+    if (body.length < 5) return false;
+    frame = body;
+    if (frame[1] & 0x80 != 0) return frame.length >= 5;
+    if (frame[1] == 3 || frame[1] == 4) {
+      return frame.length >= 3 + frame[2] + 2;
+    }
+    return frame.length >= 8;
+  }
+
+  static bool _startsWith(List<int> bytes, List<int> prefix) {
+    if (bytes.length < prefix.length) return false;
+    for (var i = 0; i < prefix.length; i++) {
+      if (bytes[i] != prefix[i]) return false;
+    }
+    return true;
+  }
+
+  void close() {
+    if (_closed) return;
+    _closed = true;
+    _libc.lookupFunction<_Close, _CloseDart>('close')(_fileDescriptor);
+  }
 }
 
 class LinuxSerialTransport implements SerialTransport {
@@ -232,6 +341,7 @@ class LinuxSerialTransport implements SerialTransport {
 
   @override
   Future<void> open(String port, SerialSettings settings) async {
+    _port?.close();
     _port = LinuxSerial.open(
       port,
       settings.baudRate,

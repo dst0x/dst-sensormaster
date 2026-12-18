@@ -11,6 +11,7 @@ class ScanPage extends StatelessWidget {
   final String scanProgress;
   final List<String> scanMessages;
   final VoidCallback onStartScan;
+  final VoidCallback onCancelScan;
   final Widget connectionCard;
 
   const ScanPage({
@@ -21,6 +22,7 @@ class ScanPage extends StatelessWidget {
     required this.scanProgress,
     required this.scanMessages,
     required this.onStartScan,
+    required this.onCancelScan,
     required this.connectionCard,
   });
 
@@ -51,10 +53,22 @@ class ScanPage extends StatelessWidget {
                   style: TextStyle(fontSize: 13, color: context.palette.muted),
                 ),
                 const SizedBox(height: 14),
-                FilledButton.icon(
-                  onPressed: scanning ? null : onStartScan,
-                  icon: const Icon(Icons.radar_outlined, size: 18),
-                  label: Text(scanning ? 'Memindai…' : 'Mulai scan'),
+                Row(
+                  children: [
+                    FilledButton.icon(
+                      onPressed: scanning ? null : onStartScan,
+                      icon: const Icon(Icons.radar_outlined, size: 18),
+                      label: Text(scanning ? 'Memindai…' : 'Mulai scan'),
+                    ),
+                    if (scanning) ...[
+                      const SizedBox(width: 8),
+                      OutlinedButton.icon(
+                        onPressed: onCancelScan,
+                        icon: const Icon(Icons.stop_outlined, size: 18),
+                        label: const Text('Berhenti'),
+                      ),
+                    ],
+                  ],
                 ),
                 if (scanProgress.isNotEmpty) ...[
                   const SizedBox(height: 12),

@@ -8,6 +8,7 @@ class DetectedSensorsCard extends StatelessWidget {
   final bool hasScanned;
   final List<DetectedSensor> detected;
   final VoidCallback onRescan;
+  final VoidCallback onCancelScan;
   final void Function(DetectedSensor) onRead;
 
   const DetectedSensorsCard({
@@ -17,6 +18,7 @@ class DetectedSensorsCard extends StatelessWidget {
     required this.hasScanned,
     required this.detected,
     required this.onRescan,
+    required this.onCancelScan,
     required this.onRead,
   });
 
@@ -46,9 +48,12 @@ class DetectedSensorsCard extends StatelessWidget {
                   ),
                 ),
                 OutlinedButton.icon(
-                  onPressed: scanning ? null : onRescan,
-                  icon: const Icon(Icons.refresh_outlined, size: 16),
-                  label: const Text('Scan ulang'),
+                  onPressed: scanning ? onCancelScan : onRescan,
+                  icon: Icon(
+                    scanning ? Icons.stop_outlined : Icons.refresh_outlined,
+                    size: 16,
+                  ),
+                  label: Text(scanning ? 'Berhenti' : 'Scan ulang'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: context.palette.accent,
                     side: BorderSide(color: context.palette.border),

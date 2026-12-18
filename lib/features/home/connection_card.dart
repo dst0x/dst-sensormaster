@@ -22,7 +22,7 @@ class ConnectionCard extends StatefulWidget {
   final SerialSettings settings;
   final void Function(SerialSettings) onSettingsChanged;
   final bool connected;
-  final VoidCallback onConnectToggle;
+  final VoidCallback? onConnectToggle;
   final VoidCallback onRefreshPorts;
   final String statusText;
   final ValueListenable<DateTime?> lastReadAt;
