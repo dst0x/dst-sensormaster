@@ -1,11 +1,11 @@
 # Kontribusi
 
-1. Baca `docs/ARCHITECTURE.md` sebelum mengubah struktur.
-2. Register sensor wajib dari datasheet; tandai status verifikasi dengan jujur,
-   jangan mengarang register.
-3. Nama file `snake_case`, class `PascalCase`, import `package:sensor_modbus/...`,
-   dokumentasi dartdoc Bahasa Indonesia untuk API publik.
-4. Sebelum commit wajib hijau:
+1. Baca docs/ARCHITECTURE.md sebelum mengubah struktur.
+2. Register sensor wajib dari datasheet. Tandai status verifikasinya
+   dengan jujur, jangan mengarang register.
+3. Ikuti gaya kode di docs/ARCHITECTURE.md: nama domain yang spesifik,
+   komentar seperlunya untuk alasan protokol saja.
+4. Sebelum commit, ketiganya harus hijau:
 
    ```bash
    dart format lib test
@@ -13,5 +13,7 @@
    flutter test
    ```
 
-5. Pesan commit jelas: apa, kenapa, file yang berubah, cara menguji.
-6. Jangan commit binary (APK, bundle, ZIP, PDF laporan) — lihat `.gitignore`.
+5. Pesan commit singkat dalam bahasa Inggris, satu baris cukup.
+   Contoh: `refactor: tidy naming and code comments`,
+   `fix: scan timeout too short for slow sensors`.
+6. Jangan commit binary (APK, bundle, ZIP, PDF laporan), lihat .gitignore.

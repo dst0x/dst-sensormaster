@@ -1,6 +1,8 @@
 import 'package:sensor_modbus/core/modbus/register_codec.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
 
+// Sembilan profil prioritas yang ditulis tangan dari master sensor.
+// Sisanya (164 profil) ada di assets/profil_sensor.json.
 final builtinProfiles = <SensorProfile>[
   const SensorProfile(
     id: 'soil-mec10',
@@ -13,7 +15,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'Kelembapan tanah',
         0x0000,
-        RegType.uint16,
+        RegisterType.uint16,
         scale: 0.1,
         unit: '%RH',
         decimals: 1,
@@ -21,7 +23,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'Suhu tanah',
         0x0001,
-        RegType.int16,
+        RegisterType.int16,
         scale: 0.1,
         unit: '°C',
         decimals: 1,
@@ -29,7 +31,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'EC tanah',
         0x0002,
-        RegType.uint16,
+        RegisterType.uint16,
         unit: 'µS/cm',
         decimals: 0,
       ),
@@ -46,7 +48,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'Tinggi muka air',
         19,
-        RegType.int32,
+        RegisterType.int32,
         scale: 0.001,
         unit: 'm',
         decimals: 3,
@@ -54,7 +56,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'Tinggi muka air (float)',
         62,
-        RegType.float32,
+        RegisterType.float32,
         unit: 'm',
         decimals: 3,
       ),
@@ -71,7 +73,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'Tinggi muka air tanah',
         19,
-        RegType.int32,
+        RegisterType.int32,
         scale: 0.001,
         unit: 'm',
         decimals: 3,
@@ -79,7 +81,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'Tinggi muka air tanah (float)',
         62,
-        RegType.float32,
+        RegisterType.float32,
         unit: 'm',
         decimals: 3,
       ),
@@ -94,11 +96,17 @@ final builtinProfiles = <SensorProfile>[
     verify: VerifyStatus.sebagian,
     note: 'Terkonfirmasi via controller MCC200: offset 0x0000 pH float, 0x0002 suhu float (FC04, alamat channel MCC200). Baca langsung ke sensor mungkin beda alamat.',
     parameters: [
-      SensorParameter('pH', 0x0000, RegType.float32, unit: 'pH', decimals: 2),
+      SensorParameter(
+        'pH',
+        0x0000,
+        RegisterType.float32,
+        unit: 'pH',
+        decimals: 2,
+      ),
       SensorParameter(
         'Suhu air',
         0x0002,
-        RegType.float32,
+        RegisterType.float32,
         unit: '°C',
         decimals: 1,
       ),
@@ -116,14 +124,14 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'Salinitas',
         0x0006,
-        RegType.float32,
+        RegisterType.float32,
         unit: 'ppt',
         decimals: 2,
       ),
       SensorParameter(
         'TDS',
         0x0008,
-        RegType.float32,
+        RegisterType.float32,
         unit: 'mg/L',
         decimals: 1,
       ),
@@ -138,7 +146,13 @@ final builtinProfiles = <SensorProfile>[
     verify: VerifyStatus.sebagian,
     note: 'Via MCC200 FC04, nilai utama offset 0x0000 float pada channel-nya.',
     parameters: [
-      SensorParameter('TSS', 0x0000, RegType.float32, unit: 'g/L', decimals: 3),
+      SensorParameter(
+        'TSS',
+        0x0000,
+        RegisterType.float32,
+        unit: 'g/L',
+        decimals: 3,
+      ),
     ],
   ),
   const SensorProfile(
@@ -153,7 +167,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'Akumulasi hujan',
         0x0000,
-        RegType.uint32,
+        RegisterType.uint32,
         scale: 0.2,
         unit: 'mm',
         decimals: 1,
@@ -161,7 +175,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'Jumlah tip',
         0x0002,
-        RegType.uint32,
+        RegisterType.uint32,
         unit: 'tip',
         decimals: 0,
       ),
@@ -178,7 +192,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'Konsentrasi CO',
         0x1006,
-        RegType.float32,
+        RegisterType.float32,
         unit: 'ppm',
         decimals: 1,
         wordSwap: true,
@@ -186,7 +200,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'Suhu',
         0x1008,
-        RegType.float32,
+        RegisterType.float32,
         unit: '°C',
         decimals: 1,
         wordSwap: true,
@@ -204,7 +218,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'PM2.5',
         0x0000,
-        RegType.uint16,
+        RegisterType.uint16,
         scale: 0.1,
         unit: 'µg/m³',
         decimals: 1,
@@ -212,7 +226,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'PM10',
         0x0001,
-        RegType.uint16,
+        RegisterType.uint16,
         scale: 0.1,
         unit: 'µg/m³',
         decimals: 1,
@@ -220,14 +234,14 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'Indeks VOC',
         0x0002,
-        RegType.uint16,
+        RegisterType.uint16,
         unit: 'index',
         decimals: 0,
       ),
       SensorParameter(
         'Suhu udara',
         0x0003,
-        RegType.int16,
+        RegisterType.int16,
         scale: 0.01,
         unit: '°C',
         decimals: 2,
@@ -235,7 +249,7 @@ final builtinProfiles = <SensorProfile>[
       SensorParameter(
         'Kelembapan udara',
         0x0004,
-        RegType.uint16,
+        RegisterType.uint16,
         scale: 0.01,
         unit: '%RH',
         decimals: 2,

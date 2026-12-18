@@ -4,12 +4,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
+import 'package:sensor_modbus/core/transport/serial_transport.dart';
 
-/// Serial port Linux (/dev/ttyUSB*, /dev/ttyACM*) lewat libc termios
-/// dengan dart:ffi. Hanya dipanggil saat Platform.isLinux.
-///
-/// Pengguna harus punya izin akses device, biasanya grup `dialout`:
-///   sudo usermod -aG dialout $USER   (lalu logout/login ulang)
+// Serial port Linux (/dev/ttyUSB*, /dev/ttyACM*) lewat libc termios.
+// Pengguna harus bisa mengakses device-nya, biasanya lewat grup dialout:
+//   sudo usermod -aG dialout $USER   (lalu logout/login ulang)
 typedef _Open = Int32 Function(Pointer<Utf8>, Int32);
 typedef _OpenDart = int Function(Pointer<Utf8>, int);
 typedef _Close = Int32 Function(Int32);
@@ -29,13 +28,13 @@ typedef _StrError = Pointer<Utf8> Function(Int32);
 typedef _StrErrorDart = Pointer<Utf8> Function(int);
 
 class LinuxSerial {
-  final int _fd;
+  final int _fileDescriptor;
   final DynamicLibrary _libc;
-  LinuxSerial._(this._fd, this._libc);
+  LinuxSerial._(this._fileDescriptor, this._libc);
 
   static DynamicLibrary get _lib => DynamicLibrary.open('libc.so.6');
 
-  // Konstanta Linux (asm-generic / glibc).
+  // Nilai konstanta dari header Linux, ditulis apa adanya.
   static const _oRdwr = 0x0002;
   static const _oNoctty = 0x0100; // 0400
   static const _oNonblock = 0x0800; // 04000
@@ -48,7 +47,7 @@ class LinuxSerial {
   static const _tcsanow = 0;
   static const _tcioflush = 2;
 
-  /// Kode kecepatan termios (Bxxxx) untuk baud yang didukung aplikasi.
+  // termios tidak menerima angka baud langsung, melainkan kode Bxxxx.
   static int _baudCode(int baud) => switch (baud) {
     1200 => 9, // B1200
     2400 => 11, // B2400
@@ -63,25 +62,26 @@ class LinuxSerial {
 
   static String _errnoText(DynamicLibrary libc) {
     try {
-      final loc = libc.lookupFunction<_ErrnoLoc, _ErrnoLoc>('__errno_location');
-      final err = loc().value;
+      final errnoLocation = libc.lookupFunction<_ErrnoLoc, _ErrnoLoc>(
+        '__errno_location',
+      );
+      final errorNumber = errnoLocation().value;
       final strerror = libc.lookupFunction<_StrError, _StrErrorDart>(
         'strerror',
       );
-      return '${strerror(err).toDartString()} (errno $err)';
+      return '${strerror(errorNumber).toDartString()} (errno $errorNumber)';
     } catch (_) {
       return 'error tidak diketahui';
     }
   }
 
-  /// Daftar port serial USB/ACM yang terhubung.
   static List<String> listPorts() {
     final ports = <String>[];
     try {
-      for (final e in Directory('/dev').listSync()) {
-        final name = e.path.split('/').last;
+      for (final device in Directory('/dev').listSync()) {
+        final name = device.path.split('/').last;
         if (name.startsWith('ttyUSB') || name.startsWith('ttyACM')) {
-          ports.add(e.path);
+          ports.add(device.path);
         }
       }
     } catch (_) {}
@@ -91,14 +91,14 @@ class LinuxSerial {
 
   static LinuxSerial open(String port, int baud, String parity, int stopBits) {
     final libc = _lib;
-    final openFn = libc.lookupFunction<_Open, _OpenDart>('open');
-    final path = port.toNativeUtf8();
-    final fd = openFn(path, _oRdwr | _oNoctty | _oNonblock);
-    calloc.free(path);
-    if (fd < 0) {
-      final why = _errnoText(libc);
+    final openPort = libc.lookupFunction<_Open, _OpenDart>('open');
+    final nativePath = port.toNativeUtf8();
+    final fileDescriptor = openPort(nativePath, _oRdwr | _oNoctty | _oNonblock);
+    calloc.free(nativePath);
+    if (fileDescriptor < 0) {
       throw StateError(
-        'Tidak bisa membuka $port: $why. Pastikan adapter terhubung dan '
+        'Tidak bisa membuka $port: ${_errnoText(libc)}. '
+        'Pastikan adapter terhubung dan '
         'pengguna masuk grup dialout (sudo usermod -aG dialout \$USER, '
         'lalu login ulang).',
       );
@@ -106,98 +106,153 @@ class LinuxSerial {
 
     // struct termios glibc: c_iflag/c_oflag/c_cflag/c_lflag (4x uint32),
     // c_line (uint8), c_cc[32], padding, c_ispeed/c_ospeed (uint32).
-    final tio = calloc<Uint8>(128);
+    final termios = calloc<Uint8>(128);
     try {
       final tcgetattr = libc.lookupFunction<_TcAttr, _TcAttrDart>('tcgetattr');
-      if (tcgetattr(fd, tio) != 0) {
+      if (tcgetattr(fileDescriptor, termios) != 0) {
         throw StateError('tcgetattr $port gagal: ${_errnoText(libc)}');
       }
-      final bd = tio.asTypedList(128).buffer.asByteData();
-      bd.setUint32(0, 0, Endian.little); // c_iflag: raw input
-      bd.setUint32(4, 0, Endian.little); // c_oflag: raw output
-      var cflag = _cs8 | _cread | _clocal;
-      if (stopBits == 2) cflag |= _cstopb;
-      if (parity == 'E') cflag |= _parenb;
-      if (parity == 'O') cflag |= _parenb | _parodd;
-      bd.setUint32(8, cflag, Endian.little); // c_cflag
-      bd.setUint32(12, 0, Endian.little); // c_lflag: non-canonical, no echo
+      final fields = termios.asTypedList(128).buffer.asByteData();
+      // Mode raw: byte Modbus harus lewat apa adanya, tanpa echo,
+      // tanpa ditafsirkan terminal.
+      fields.setUint32(0, 0, Endian.little); // c_iflag
+      fields.setUint32(4, 0, Endian.little); // c_oflag
+      var controlFlags = _cs8 | _cread | _clocal;
+      if (stopBits == 2) controlFlags |= _cstopb;
+      if (parity == 'E') controlFlags |= _parenb;
+      if (parity == 'O') controlFlags |= _parenb | _parodd;
+      fields.setUint32(8, controlFlags, Endian.little); // c_cflag
+      fields.setUint32(12, 0, Endian.little); // c_lflag
       // c_cc mulai offset 17; VTIME=5 (offset 22), VMIN=6 (offset 23).
-      bd.setUint8(22, 1); // VTIME 0,1 detik
-      bd.setUint8(23, 0); // VMIN 0: read tidak memblokir lama
-      final code = _baudCode(baud);
+      fields.setUint8(22, 1); // VTIME: tunggu maks 0,1 detik
+      fields.setUint8(23, 0); // VMIN 0: read langsung kembali
+      final baudCode = _baudCode(baud);
       final cfsetispeed = libc.lookupFunction<_CfSpeed, _CfSpeedDart>(
         'cfsetispeed',
       );
       final cfsetospeed = libc.lookupFunction<_CfSpeed, _CfSpeedDart>(
         'cfsetospeed',
       );
-      if (cfsetispeed(tio, code) != 0 || cfsetospeed(tio, code) != 0) {
+      if (cfsetispeed(termios, baudCode) != 0 ||
+          cfsetospeed(termios, baudCode) != 0) {
         throw StateError('Gagal mengatur baud $baud di $port');
       }
       final tcsetattr = libc.lookupFunction<_TcSetAttr, _TcSetAttrDart>(
         'tcsetattr',
       );
-      if (tcsetattr(fd, _tcsanow, tio) != 0) {
+      if (tcsetattr(fileDescriptor, _tcsanow, termios) != 0) {
         throw StateError(
           'Gagal mengatur $port $baud 8$parity$stopBits: ${_errnoText(libc)}',
         );
       }
-      libc.lookupFunction<_TcFlush, _TcFlushDart>('tcflush')(fd, _tcioflush);
+      libc.lookupFunction<_TcFlush, _TcFlushDart>('tcflush')(
+        fileDescriptor,
+        _tcioflush,
+      );
     } catch (_) {
-      libc.lookupFunction<_Close, _CloseDart>('close')(fd);
+      libc.lookupFunction<_Close, _CloseDart>('close')(fileDescriptor);
       rethrow;
     } finally {
-      calloc.free(tio);
+      calloc.free(termios);
     }
-    return LinuxSerial._(fd, libc);
+    return LinuxSerial._(fileDescriptor, libc);
   }
 
   Future<Uint8List> transact(Uint8List frame, Duration timeout) async {
     final write = _libc.lookupFunction<_ReadWrite, _ReadWriteDart>('write');
     final read = _libc.lookupFunction<_ReadWrite, _ReadWriteDart>('read');
-    _libc.lookupFunction<_TcFlush, _TcFlushDart>('tcflush')(_fd, _tcioflush);
+    _libc.lookupFunction<_TcFlush, _TcFlushDart>('tcflush')(
+      _fileDescriptor,
+      _tcioflush,
+    );
 
-    final wbuf = calloc<Uint8>(frame.length);
-    wbuf.asTypedList(frame.length).setAll(0, frame);
-    var sent = 0;
+    final writeBuffer = calloc<Uint8>(frame.length);
+    writeBuffer.asTypedList(frame.length).setAll(0, frame);
+    var bytesSent = 0;
     try {
-      while (sent < frame.length) {
-        final n = write(_fd, wbuf + sent, frame.length - sent);
-        if (n > 0) {
-          sent += n;
-        } else if (n < 0) {
+      while (bytesSent < frame.length) {
+        final written = write(
+          _fileDescriptor,
+          writeBuffer + bytesSent,
+          frame.length - bytesSent,
+        );
+        if (written > 0) {
+          bytesSent += written;
+        } else if (written < 0) {
           await Future<void>.delayed(const Duration(milliseconds: 5));
         } else {
           throw StateError('Gagal menulis ke port serial');
         }
       }
     } finally {
-      calloc.free(wbuf);
+      calloc.free(writeBuffer);
     }
 
-    final out = BytesBuilder();
+    final received = BytesBuilder();
     final deadline = DateTime.now().add(timeout);
-    final rbuf = calloc<Uint8>(256);
+    final readBuffer = calloc<Uint8>(256);
     try {
       var quietRounds = 0;
       while (DateTime.now().isBefore(deadline)) {
-        final n = read(_fd, rbuf, 256);
-        if (n > 0) {
-          out.add(rbuf.asTypedList(n).toList());
+        final bytesRead = read(_fileDescriptor, readBuffer, 256);
+        if (bytesRead > 0) {
+          received.add(readBuffer.asTypedList(bytesRead).toList());
           quietRounds = 0;
         } else {
           // Frame RTU berakhir saat jeda antar-byte; dua putaran sepi
           // (~30 ms) setelah ada data dianggap frame lengkap.
-          if (out.isNotEmpty && ++quietRounds >= 2) break;
+          if (received.isNotEmpty && ++quietRounds >= 2) break;
           await Future<void>.delayed(const Duration(milliseconds: 15));
         }
       }
     } finally {
-      calloc.free(rbuf);
+      calloc.free(readBuffer);
     }
-    if (out.isEmpty) throw TimeoutException('Tidak ada respons dari sensor');
-    return out.toBytes();
+    if (received.isEmpty) {
+      throw TimeoutException('Tidak ada respons dari sensor');
+    }
+    return received.toBytes();
   }
 
-  void close() => _libc.lookupFunction<_Close, _CloseDart>('close')(_fd);
+  void close() =>
+      _libc.lookupFunction<_Close, _CloseDart>('close')(_fileDescriptor);
+}
+
+class LinuxSerialTransport implements SerialTransport {
+  LinuxSerial? _port;
+
+  @override
+  String get name => 'Serial USB (Linux)';
+
+  @override
+  bool get isOpen => _port != null;
+
+  @override
+  Future<List<String>> listPorts() async => LinuxSerial.listPorts();
+
+  @override
+  Future<void> open(String port, SerialSettings settings) async {
+    _port = LinuxSerial.open(
+      port,
+      settings.baudRate,
+      settings.parity,
+      settings.stopBits,
+    );
+  }
+
+  @override
+  Future<void> close() async {
+    _port?.close();
+    _port = null;
+  }
+
+  @override
+  Future<Uint8List> transact(
+    Uint8List frame, {
+    Duration timeout = const Duration(milliseconds: 800),
+  }) {
+    final port = _port;
+    if (port == null) throw StateError('Port belum dibuka');
+    return port.transact(frame, timeout);
+  }
 }

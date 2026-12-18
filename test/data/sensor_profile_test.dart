@@ -7,9 +7,9 @@ import 'package:sensor_modbus/data/models/sensor_profile.dart';
 
 void main() {
   test('profil bawaan lengkap', () {
-    final ids = builtinProfiles.map((p) => p.id).toSet();
+    final profileIds = builtinProfiles.map((profile) => profile.id).toSet();
     expect(
-      ids,
+      profileIds,
       containsAll([
         'soil-mec10',
         'hpt607',
@@ -22,18 +22,25 @@ void main() {
         'sen66',
       ]),
     );
-    final sen66 = builtinProfiles.firstWhere((p) => p.id == 'sen66');
+    final sen66 = builtinProfiles.firstWhere(
+      (profile) => profile.id == 'sen66',
+    );
     expect(sen66.verify, VerifyStatus.belum);
   });
   test('aset profil ekstraksi semua sensor valid', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final raw = await rootBundle.loadString('assets/profil_sensor.json');
-    final j = jsonDecode(raw) as Map<String, dynamic>;
-    final profiles = (j['profiles'] as List)
-        .map((e) => SensorProfile.fromJson(e as Map<String, dynamic>))
+    final json = jsonDecode(raw) as Map<String, dynamic>;
+    final profiles = (json['profiles'] as List)
+        .map(
+          (profile) => SensorProfile.fromJson(profile as Map<String, dynamic>),
+        )
         .toList();
     expect(profiles.length, greaterThanOrEqualTo(160));
-    expect(profiles.every((p) => p.parameters.isNotEmpty), isTrue);
-    expect(profiles.map((p) => p.id).toSet().length, profiles.length);
+    expect(profiles.every((profile) => profile.parameters.isNotEmpty), isTrue);
+    expect(
+      profiles.map((profile) => profile.id).toSet().length,
+      profiles.length,
+    );
   });
 }

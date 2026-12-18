@@ -4,7 +4,6 @@ import 'package:sensor_modbus/data/models/catalog_entry.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
 import 'package:sensor_modbus/features/catalog/custom_profile_dialog.dart';
 
-/// Daftar katalog sensor dengan pencarian dan filter kategori.
 class CatalogView extends StatefulWidget {
   final List<CatalogEntry> entries;
   final int totalFiles;
@@ -12,6 +11,7 @@ class CatalogView extends StatefulWidget {
   final void Function(SensorProfile) onUseProfile;
   final void Function(SensorProfile) onAddCustom;
   final void Function(CatalogEntry) onCompleteEntry;
+
   const CatalogView({
     super.key,
     required this.entries,
@@ -21,201 +21,216 @@ class CatalogView extends StatefulWidget {
     required this.onAddCustom,
     required this.onCompleteEntry,
   });
+
   @override
   State<CatalogView> createState() => _CatalogViewState();
 }
 
 class _CatalogViewState extends State<CatalogView> {
-  String _q = '';
-  String _cat = 'Semua';
-  bool _onlySensor = true;
+  String _searchText = '';
+  String _selectedCategory = 'Semua';
+  bool _sensorsOnly = true;
+
+  List<CatalogEntry> get _visibleEntries {
+    final query = _searchText.toLowerCase();
+    return widget.entries.where((entry) {
+      if (_sensorsOnly && !entry.isSensor) return false;
+      if (_selectedCategory != 'Semua' && entry.category != _selectedCategory) {
+        return false;
+      }
+      if (query.isEmpty) return true;
+      final haystack =
+          '${entry.name} ${entry.brand} ${entry.model} ${entry.fileName}'
+              .toLowerCase();
+      return haystack.contains(query);
+    }).toList();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final cats = [
-      'Semua',
-      ...{for (final e in widget.entries) e.category},
-    ];
-    final filtered = widget.entries.where((e) {
-      if (_onlySensor && !e.sensor) return false;
-      if (_cat != 'Semua' && e.category != _cat) return false;
-      final q = _q.toLowerCase();
-      return q.isEmpty ||
-          '${e.name} ${e.brand} ${e.model} ${e.fileName}'
-              .toLowerCase()
-              .contains(q);
-    }).toList();
+    final visible = _visibleEntries;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Profil siap baca (register terekstrak datasheet)',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16,
-                    color: AppColors.ink,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: widget.profiles
-                      .map(
-                        (p) => ActionChip(
-                          label: Text(
-                            p.name,
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                          backgroundColor: AppColors.indicator,
-                          side: const BorderSide(color: AppColors.border),
-                          onPressed: () => widget.onUseProfile(p),
-                        ),
-                      )
-                      .toList(),
-                ),
-                const SizedBox(height: 12),
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.add_outlined, size: 18),
-                  label: const Text('Tambah profil kustom'),
-                  onPressed: () async {
-                    final p = await showDialog<SensorProfile>(
-                      context: context,
-                      builder: (_) => const CustomProfileDialog(),
-                    );
-                    if (p != null) widget.onAddCustom(p);
-                  },
-                ),
-              ],
-            ),
-          ),
-        ),
+        _readyProfilesCard(),
         const SizedBox(height: 16),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Katalog sensor dari Google Drive (${widget.totalFiles} file, '
-                  '${widget.entries.length} entri setelah duplikat digabung)',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16,
-                    color: AppColors.ink,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                const Text(
-                  'Semua sensor dari folder Drive ada di sini. Yang registernya belum '
-                  'diekstrak ditandai apa adanya — lengkapi lewat tombol Lengkapi register, '
-                  'tanpa mengarang register.',
-                  style: TextStyle(fontSize: 12, color: AppColors.muted),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  decoration: InputDecoration(
-                    hintText: 'Cari sensor, merek, model, atau nama file',
-                    filled: true,
-                    fillColor: const Color(0xFF1C1C1C),
-                    prefixIcon: const Icon(Icons.search_outlined, size: 18),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(999),
-                      borderSide: const BorderSide(color: AppColors.border),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(999),
-                      borderSide: const BorderSide(color: AppColors.border),
-                    ),
-                  ),
-                  onChanged: (v) => setState(() => _q = v),
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final c in cats)
-                      ChoiceChip(
-                        label: Text(c, style: const TextStyle(fontSize: 12)),
-                        selected: _cat == c,
-                        selectedColor: AppColors.indicator,
-                        side: const BorderSide(color: AppColors.border),
-                        onSelected: (_) => setState(() => _cat = c),
-                      ),
-                    FilterChip(
-                      label: const Text(
-                        'Hanya sensor',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                      selected: _onlySensor,
-                      selectedColor: AppColors.indicator,
-                      side: const BorderSide(color: AppColors.border),
-                      onSelected: (v) => setState(() => _onlySensor = v),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  '${filtered.length} entri tampil',
-                  style: const TextStyle(fontSize: 12, color: AppColors.muted),
-                ),
-              ],
-            ),
-          ),
-        ),
+        _catalogSearchCard(visible.length),
         const SizedBox(height: 12),
-        ...filtered
-            .take(200)
-            .map(
-              (e) => Card(
-                margin: const EdgeInsets.only(bottom: 8),
-                child: ListTile(
-                  title: Text(
-                    e.name,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  subtitle: Text(
-                    [
-                      e.category,
-                      if (e.brand.isNotEmpty) e.brand,
-                      if (e.model.isNotEmpty) e.model,
-                      if (e.iface.isNotEmpty) e.iface,
-                      e.sensor ? 'register belum diekstrak' : 'non-sensor',
-                      if (e.note.isNotEmpty) e.note,
-                      if (e.files.length > 1)
-                        '${e.files.length} file (duplikat digabung)',
-                    ].join(' · '),
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                  trailing: e.sensor
-                      ? TextButton(
-                          onPressed: () => widget.onCompleteEntry(e),
-                          child: const Text('Lengkapi register'),
-                        )
-                      : null,
-                ),
-              ),
-            ),
-        if (filtered.length > 200)
+        // Katalognya 427 entri; render 200 pertama saja biar scroll
+        // tidak berat, sisanya lewat pencarian.
+        ...visible.take(200).map(_entryTile),
+        if (visible.length > 200)
           const Padding(
             padding: EdgeInsets.all(12),
             child: Text(
-              'Menampilkan 200 pertama — persempit pencarian untuk melihat sisanya.',
+              'Menampilkan 200 pertama, persempit pencarian untuk '
+              'melihat sisanya.',
               style: TextStyle(fontSize: 12, color: AppColors.muted),
             ),
           ),
       ],
+    );
+  }
+
+  Widget _readyProfilesCard() {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Profil siap baca (register terekstrak datasheet)',
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 16,
+                color: AppColors.ink,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: widget.profiles
+                  .map(
+                    (profile) => ActionChip(
+                      label: Text(
+                        profile.name,
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                      backgroundColor: AppColors.indicator,
+                      side: const BorderSide(color: AppColors.border),
+                      onPressed: () => widget.onUseProfile(profile),
+                    ),
+                  )
+                  .toList(),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.add_outlined, size: 18),
+              label: const Text('Tambah profil kustom'),
+              onPressed: () async {
+                final profile = await showDialog<SensorProfile>(
+                  context: context,
+                  builder: (_) => const CustomProfileDialog(),
+                );
+                if (profile != null) widget.onAddCustom(profile);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _catalogSearchCard(int visibleCount) {
+    final categories = [
+      'Semua',
+      ...{for (final entry in widget.entries) entry.category},
+    ];
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Katalog sensor dari Google Drive (${widget.totalFiles} file, '
+              '${widget.entries.length} entri setelah duplikat digabung)',
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 16,
+                color: AppColors.ink,
+              ),
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'Semua sensor dari folder Drive ada di sini. Yang registernya '
+              'belum diekstrak ditandai apa adanya, lengkapi lewat tombol '
+              'Lengkapi register.',
+              style: TextStyle(fontSize: 12, color: AppColors.muted),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              decoration: InputDecoration(
+                hintText: 'Cari sensor, merek, model, atau nama file',
+                filled: true,
+                fillColor: const Color(0xFF1C1C1C),
+                prefixIcon: const Icon(Icons.search_outlined, size: 18),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(999),
+                  borderSide: const BorderSide(color: AppColors.border),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(999),
+                  borderSide: const BorderSide(color: AppColors.border),
+                ),
+              ),
+              onChanged: (text) => setState(() => _searchText = text),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final category in categories)
+                  ChoiceChip(
+                    label: Text(category, style: const TextStyle(fontSize: 12)),
+                    selected: _selectedCategory == category,
+                    selectedColor: AppColors.indicator,
+                    side: const BorderSide(color: AppColors.border),
+                    onSelected: (_) =>
+                        setState(() => _selectedCategory = category),
+                  ),
+                FilterChip(
+                  label: const Text(
+                    'Hanya sensor',
+                    style: TextStyle(fontSize: 12),
+                  ),
+                  selected: _sensorsOnly,
+                  selectedColor: AppColors.indicator,
+                  side: const BorderSide(color: AppColors.border),
+                  onSelected: (value) => setState(() => _sensorsOnly = value),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              '$visibleCount entri tampil',
+              style: const TextStyle(fontSize: 12, color: AppColors.muted),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _entryTile(CatalogEntry entry) {
+    final details = [
+      entry.category,
+      if (entry.brand.isNotEmpty) entry.brand,
+      if (entry.model.isNotEmpty) entry.model,
+      if (entry.busInterface.isNotEmpty) entry.busInterface,
+      entry.isSensor ? 'register belum diekstrak' : 'non-sensor',
+      if (entry.note.isNotEmpty) entry.note,
+      if (entry.files.length > 1)
+        '${entry.files.length} file (duplikat digabung)',
+    ].join(' · ');
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        title: Text(
+          entry.name,
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+        ),
+        subtitle: Text(details, style: const TextStyle(fontSize: 12)),
+        trailing: entry.isSensor
+            ? TextButton(
+                onPressed: () => widget.onCompleteEntry(entry),
+                child: const Text('Lengkapi register'),
+              )
+            : null,
+      ),
     );
   }
 }

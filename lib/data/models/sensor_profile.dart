@@ -1,9 +1,10 @@
 import 'package:sensor_modbus/core/modbus/register_codec.dart';
 
-/// Status verifikasi register profil terhadap datasheet Dani.
+// Seberapa jauh register profil ini bisa dipercaya. Yang belum ada
+// datasheet-nya jangan dipakai di lapangan sebelum dicek manual.
 enum VerifyStatus { terverifikasi, sebagian, belum }
 
-extension VerifyX on VerifyStatus {
+extension VerifyStatusLabel on VerifyStatus {
   String get label => switch (this) {
     VerifyStatus.terverifikasi => 'Register terverifikasi datasheet',
     VerifyStatus.sebagian => 'Sebagian terverifikasi',
@@ -14,7 +15,7 @@ extension VerifyX on VerifyStatus {
 class SensorParameter {
   final String name;
   final int address;
-  final RegType type;
+  final RegisterType type;
   final double scale;
   final double offset;
   final String unit;
@@ -44,30 +45,32 @@ class SensorParameter {
     'wordSwap': wordSwap,
     'byteSwap': byteSwap,
   };
-  factory SensorParameter.fromJson(Map<String, dynamic> j) => SensorParameter(
-    j['name'] as String,
-    j['address'] as int,
-    RegType.values.firstWhere(
-      (e) => e.name == j['type'],
-      orElse: () => RegType.uint16,
-    ),
-    scale: (j['scale'] as num).toDouble(),
-    offset: (j['offset'] as num).toDouble(),
-    unit: j['unit'] as String? ?? '',
-    decimals: j['decimals'] as int? ?? 2,
-    wordSwap: j['wordSwap'] as bool? ?? false,
-    byteSwap: j['byteSwap'] as bool? ?? false,
-  );
+  factory SensorParameter.fromJson(Map<String, dynamic> json) =>
+      SensorParameter(
+        json['name'] as String,
+        json['address'] as int,
+        RegisterType.values.firstWhere(
+          (type) => type.name == json['type'],
+          orElse: () => RegisterType.uint16,
+        ),
+        scale: (json['scale'] as num).toDouble(),
+        offset: (json['offset'] as num).toDouble(),
+        unit: json['unit'] as String? ?? '',
+        decimals: json['decimals'] as int? ?? 2,
+        wordSwap: json['wordSwap'] as bool? ?? false,
+        byteSwap: json['byteSwap'] as bool? ?? false,
+      );
 }
 
-/// Register konfigurasi komunikasi (bila diketahui dari datasheet).
-/// Nilai null = belum terverifikasi, aplikasi memberi peringatan sebelum menulis.
-class ConfigRegisters {
+// Alamat register buat mengubah slave/baud/parity/stop bit.
+// Null berarti datasheet-nya tidak menyebut; aplikasi wajib
+// memperingatkan sebelum menulis ke alamat tebakan.
+class CommunicationRegisters {
   final int? slaveAddress;
   final int? baudRate;
   final int? parity;
   final int? stopBits;
-  const ConfigRegisters({
+  const CommunicationRegisters({
     this.slaveAddress,
     this.baudRate,
     this.parity,
@@ -86,7 +89,7 @@ class SensorProfile {
   final int defaultStopBits;
   final int function; // 3 atau 4
   final List<SensorParameter> parameters;
-  final ConfigRegisters config;
+  final CommunicationRegisters communicationRegisters;
   final VerifyStatus verify;
   final String note;
   final bool custom;
@@ -101,7 +104,7 @@ class SensorProfile {
     this.defaultStopBits = 1,
     this.function = 3,
     required this.parameters,
-    this.config = const ConfigRegisters(),
+    this.communicationRegisters = const CommunicationRegisters(),
     this.verify = VerifyStatus.belum,
     this.note = '',
     this.custom = false,
@@ -120,35 +123,35 @@ class SensorProfile {
     'parameters': parameters.map((p) => p.toJson()).toList(),
     'note': note,
   };
-  factory SensorProfile.fromJson(Map<String, dynamic> j) => SensorProfile(
-    id: j['id'] as String,
-    name: j['name'] as String,
-    sku: j['sku'] as String? ?? '',
-    category: j['category'] as String? ?? 'Kustom',
-    defaultSlave: j['defaultSlave'] as int? ?? 1,
-    defaultBaud: j['defaultBaud'] as int? ?? 9600,
-    defaultParity: j['defaultParity'] as String? ?? 'N',
-    defaultStopBits: j['defaultStopBits'] as int? ?? 1,
-    function: j['function'] as int? ?? 3,
-    parameters: (j['parameters'] as List)
-        .map((e) => SensorParameter.fromJson(e as Map<String, dynamic>))
+  factory SensorProfile.fromJson(Map<String, dynamic> json) => SensorProfile(
+    id: json['id'] as String,
+    name: json['name'] as String,
+    sku: json['sku'] as String? ?? '',
+    category: json['category'] as String? ?? 'Kustom',
+    defaultSlave: json['defaultSlave'] as int? ?? 1,
+    defaultBaud: json['defaultBaud'] as int? ?? 9600,
+    defaultParity: json['defaultParity'] as String? ?? 'N',
+    defaultStopBits: json['defaultStopBits'] as int? ?? 1,
+    function: json['function'] as int? ?? 3,
+    parameters: (json['parameters'] as List)
+        .map(
+          (parameter) =>
+              SensorParameter.fromJson(parameter as Map<String, dynamic>),
+        )
         .toList(),
-    config: j['config'] is Map
-        ? ConfigRegisters(
-            slaveAddress: (j['config'] as Map)['slaveAddress'] as int?,
-            baudRate: (j['config'] as Map)['baudRate'] as int?,
-            parity: (j['config'] as Map)['parity'] as int?,
-            stopBits: (j['config'] as Map)['stopBits'] as int?,
+    communicationRegisters: json['config'] is Map
+        ? CommunicationRegisters(
+            slaveAddress: (json['config'] as Map)['slaveAddress'] as int?,
+            baudRate: (json['config'] as Map)['baudRate'] as int?,
+            parity: (json['config'] as Map)['parity'] as int?,
+            stopBits: (json['config'] as Map)['stopBits'] as int?,
           )
-        : const ConfigRegisters(),
+        : const CommunicationRegisters(),
     verify: VerifyStatus.values.firstWhere(
-      (e) => e.name == j['verify'],
+      (status) => status.name == json['verify'],
       orElse: () => VerifyStatus.belum,
     ),
-    note: j['note'] as String? ?? '',
-    custom: j['custom'] as bool? ?? true,
+    note: json['note'] as String? ?? '',
+    custom: json['custom'] as bool? ?? true,
   );
 }
-
-/// Profil awal dari master sensor prioritas Dani.
-/// Register yang belum pasti ditandai jujur lewat [VerifyStatus].

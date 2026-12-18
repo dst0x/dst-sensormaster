@@ -1,30 +1,39 @@
 import 'dart:typed_data';
 
-/// Konfigurasi komunikasi serial: baud rate, parity, dan stop bit.
-class SerialConfig {
-  final int baud;
-  final String parity; // N/E/O
+// Baud yang muncul di formulir koneksi dan konfigurasi.
+const baudRates = [2400, 4800, 9600, 19200, 38400, 57600, 115200];
+
+class SerialSettings {
+  final int baudRate;
+  final String parity; // 'N', 'E', atau 'O'
   final int stopBits;
-  const SerialConfig(this.baud, this.parity, this.stopBits);
-  String get label => '$baud 8$parity$stopBits';
+
+  const SerialSettings(this.baudRate, this.parity, this.stopBits);
+
+  String get label => '$baudRate 8$parity$stopBits';
+
   @override
   bool operator ==(Object other) =>
-      other is SerialConfig &&
-      baud == other.baud &&
+      other is SerialSettings &&
+      baudRate == other.baudRate &&
       parity == other.parity &&
       stopBits == other.stopBits;
+
   @override
-  int get hashCode => Object.hash(baud, parity, stopBits);
+  int get hashCode => Object.hash(baudRate, parity, stopBits);
 }
 
+// Satu port serial, apa pun medianya: USB Android, COM Windows,
+// /dev/ttyUSB di Linux, atau sensor virtual.
 abstract class SerialTransport {
   String get name;
   bool get isOpen;
   Future<List<String>> listPorts();
-  Future<void> open(String port, SerialConfig config);
+  Future<void> open(String port, SerialSettings settings);
   Future<void> close();
 
-  /// Kirim frame, tunggu respons sampai timeout / frame Modbus lengkap.
+  // Kirim satu frame RTU, tunggu jawabannya. Melempar TimeoutException
+  // kalau sensor diam saja, itu normal saat auto-scan salah setting.
   Future<Uint8List> transact(
     Uint8List frame, {
     Duration timeout = const Duration(milliseconds: 800),

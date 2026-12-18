@@ -2,6 +2,14 @@
 
 Format mengikuti Keep a Changelog; versi mengikuti pubspec.
 
+## Belum dirilis
+
+### Diubah
+- Gaya penulisan kode dirapikan: nama variabel/fungsi memakai istilah
+  domain sensor dan Modbus, komentar hanya menjelaskan alasan protokol,
+  barrel file dan widget tak terpakai dihapus, layar utama dipecah
+  jadi kartu-kartu terpisah. Perilaku aplikasi tidak berubah.
+
 ## [1.0.0] - 2026-12-18
 
 ### Ditambahkan
@@ -16,7 +24,7 @@ Format mengikuti Keep a Changelog; versi mengikuti pubspec.
 - 164 profil siap baca (656 parameter) hasil ekstraksi semua datasheet folder Drive,
   katalog 427 entri semua sensor, 9 profil bawaan, editor profil kustom.
 - Mode Simulasi sensor virtual untuk demo dan uji tanpa hardware.
-- Desain Varian D Dashboard Instrumen Padat hitam-hijau lime, elegan minimalis anti AI slop.
+- Desain Varian D Dashboard Instrumen Padat hitam-hijau lime.
 
 ### Diubah
 - Struktur project dirapikan ke standar profesional: `lib/app`, `lib/core`

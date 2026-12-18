@@ -2,25 +2,27 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:sensor_modbus/core/modbus/modbus.dart';
+import 'package:sensor_modbus/core/modbus/modbus_crc.dart';
+import 'package:sensor_modbus/core/modbus/register_codec.dart';
 import 'package:sensor_modbus/core/transport/serial_transport.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
 
-/// Sensor virtual: menjawab Modbus seperti sensor sungguhan.
-/// Dipakai untuk demo & uji tanpa hardware, termasuk auto-scan dan
-/// perubahan slave/baud (setelah diubah, hanya menjawab di setting baru).
+// Sensor virtual buat demo dan uji tanpa hardware. Dia menjawab
+// frame Modbus beneran, jadi jalur parsing aplikasi ikut teruji.
+// Kalau slave/baud-nya diubah lewat FC06, sesudah itu dia hanya
+// menjawab di setting baru, seperti sensor asli.
 class SimulationTransport implements SerialTransport {
   SensorProfile profile;
-  int slave;
-  SerialConfig config;
-  bool _open = false;
-  final _rand = Random(7);
-  final _t0 = DateTime.now();
-  final Map<int, int> _written = {};
+  int slaveId;
+  SerialSettings settings;
+  bool _isOpen = false;
+  final _noise = Random(7);
+  final _startedAt = DateTime.now();
+  final Map<int, int> _writtenRegisters = {};
 
   SimulationTransport(this.profile)
-    : slave = profile.defaultSlave,
-      config = SerialConfig(
+    : slaveId = profile.defaultSlave,
+      settings = SerialSettings(
         profile.defaultBaud,
         profile.defaultParity,
         profile.defaultStopBits,
@@ -29,17 +31,19 @@ class SimulationTransport implements SerialTransport {
   @override
   String get name => 'Simulasi (sensor virtual)';
   @override
-  bool get isOpen => _open;
+  bool get isOpen => _isOpen;
   @override
   Future<List<String>> listPorts() async => ['Sensor virtual'];
   @override
-  Future<void> open(String port, SerialConfig c) async => _open = true;
+  Future<void> open(String port, SerialSettings settings) async =>
+      _isOpen = true;
   @override
-  Future<void> close() async => _open = false;
+  Future<void> close() async => _isOpen = false;
 
-  double _simValue(SensorParameter p) {
-    final t = DateTime.now().difference(_t0).inMilliseconds / 1000.0;
-    final base = switch (p.unit) {
+  double _virtualReading(SensorParameter parameter) {
+    final elapsedSeconds =
+        DateTime.now().difference(_startedAt).inMilliseconds / 1000.0;
+    final baseValue = switch (parameter.unit) {
       '%RH' => 42.0,
       '°C' => 27.5,
       'µS/cm' => 850.0,
@@ -55,9 +59,9 @@ class SimulationTransport implements SerialTransport {
       'index' => 112.0,
       _ => 10.0,
     };
-    return base +
-        sin(t / 6 + p.address) * base * 0.03 +
-        _rand.nextDouble() * base * 0.004;
+    return baseValue +
+        sin(elapsedSeconds / 6 + parameter.address) * baseValue * 0.03 +
+        _noise.nextDouble() * baseValue * 0.004;
   }
 
   @override
@@ -66,55 +70,68 @@ class SimulationTransport implements SerialTransport {
     Duration timeout = const Duration(milliseconds: 800),
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 45));
-    if (frame.length < 8 || frame[0] != slave || !ModbusCrc.isValid(frame)) {
+    if (frame.length < 8 || frame[0] != slaveId || !ModbusCrc.isValid(frame)) {
       throw TimeoutException('Tidak ada respons (simulasi)');
     }
-    final fc = frame[1];
-    final addr = (frame[2] << 8) | frame[3];
-    if (fc == 3 || fc == 4) {
-      final count = (frame[4] << 8) | frame[5];
-      final regs = List<int>.filled(count, 0);
-      for (final p in profile.parameters) {
-        final enc = encodeValue(
-          _simValue(p),
-          p.type,
-          p.scale,
-          p.offset,
-          wordSwap: p.wordSwap,
-          byteSwap: p.byteSwap,
+    final functionCode = frame[1];
+    final startAddress = (frame[2] << 8) | frame[3];
+    if (functionCode == 3 || functionCode == 4) {
+      final registerCount = (frame[4] << 8) | frame[5];
+      final registers = List<int>.filled(registerCount, 0);
+      for (final parameter in profile.parameters) {
+        final encoded = encodeRegister(
+          _virtualReading(parameter),
+          parameter.type,
+          parameter.scale,
+          parameter.offset,
+          wordSwap: parameter.wordSwap,
+          byteSwap: parameter.byteSwap,
         );
-        for (var i = 0; i < enc.length; i++) {
-          final idx = p.address + i - addr;
-          if (idx >= 0 && idx < count) regs[idx] = enc[i];
+        for (var i = 0; i < encoded.length; i++) {
+          final index = parameter.address + i - startAddress;
+          if (index >= 0 && index < registerCount) {
+            registers[index] = encoded[i];
+          }
         }
       }
-      _written.forEach((a, v) {
-        final idx = a - addr;
-        if (idx >= 0 && idx < count) regs[idx] = v;
+      _writtenRegisters.forEach((address, writtenValue) {
+        final index = address - startAddress;
+        if (index >= 0 && index < registerCount) {
+          registers[index] = writtenValue;
+        }
       });
-      final body = <int>[slave, fc, count * 2];
-      for (final r in regs) {
-        body.addAll([r >> 8, r & 0xFF]);
+      final response = <int>[slaveId, functionCode, registerCount * 2];
+      for (final register in registers) {
+        response.addAll([register >> 8, register & 0xFF]);
       }
-      return ModbusCrc.append(body);
+      return ModbusCrc.append(response);
     }
-    if (fc == 6) {
-      final value = (frame[4] << 8) | frame[5];
-      _written[addr] = value;
-      // Terapkan perubahan konfigurasi ke sensor virtual.
-      final c = profile.config;
-      if (addr == c.slaveAddress && value >= 1 && value <= 247) slave = value;
-      if (addr == c.baudRate)
-        config = SerialConfig(value, config.parity, config.stopBits);
+    if (functionCode == 6) {
+      final writtenValue = (frame[4] << 8) | frame[5];
+      _writtenRegisters[startAddress] = writtenValue;
+      final configRegisters = profile.communicationRegisters;
+      if (startAddress == configRegisters.slaveAddress &&
+          writtenValue >= 1 &&
+          writtenValue <= 247) {
+        slaveId = writtenValue;
+      }
+      if (startAddress == configRegisters.baudRate) {
+        settings = SerialSettings(
+          writtenValue,
+          settings.parity,
+          settings.stopBits,
+        );
+      }
       return Uint8List.fromList(frame);
     }
-    if (fc == 16) {
-      final count = (frame[4] << 8) | frame[5];
-      for (var i = 0; i < count; i++) {
-        _written[addr + i] = (frame[7 + i * 2] << 8) | frame[8 + i * 2];
+    if (functionCode == 16) {
+      final registerCount = (frame[4] << 8) | frame[5];
+      for (var i = 0; i < registerCount; i++) {
+        _writtenRegisters[startAddress + i] =
+            (frame[7 + i * 2] << 8) | frame[8 + i * 2];
       }
       return ModbusCrc.append([
-        slave,
+        slaveId,
         16,
         frame[2],
         frame[3],
@@ -122,6 +139,6 @@ class SimulationTransport implements SerialTransport {
         frame[5],
       ]);
     }
-    return ModbusCrc.append([slave, fc | 0x80, 1]);
+    return ModbusCrc.append([slaveId, functionCode | 0x80, 1]);
   }
 }

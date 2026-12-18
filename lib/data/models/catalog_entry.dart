@@ -1,63 +1,42 @@
-/// Satu entri katalog sensor hasil pendataan folder Drive Dani.
-///
-/// Entri katalog belum tentu punya register: profil siap baca ada di
-/// `SensorProfile`. Entri non-sensor ditandai [sensor] `false`.
+// Satu baris katalog dari folder Drive. Katalog dan profil siap baca
+// itu beda: entri di sini belum tentu registernya sudah diekstrak.
 class CatalogEntry {
-  /// Kategori: Cuaca, Kualitas Air, Level Air, Tanah, Gas/Udara, Flow, dll.
   final String category;
-
-  /// Nama sensor/dokumen.
   final String name;
-
-  /// Merek bila terdeteksi dari nama file.
   final String brand;
-
-  /// Model bila terdeteksi dari nama file.
   final String model;
-
-  /// Jenis dokumen: datasheet, manual, protokol, dll.
   final String docType;
-
-  /// Antarmuka komunikasi bila diketahui, mis. RS485 Modbus.
-  final String iface;
-
-  /// Catatan pendataan, mis. versi yang dipakai.
+  final String busInterface;
   final String note;
-
-  /// Nama file utama di Drive.
   final String fileName;
+  final bool isSensor;
 
-  /// `true` bila entri ini sensor, `false` untuk dokumen non-sensor.
-  final bool sensor;
-
-  /// Semua file terkait entri ini (duplikat digabung).
+  // File lain untuk sensor yang sama, duplikatnya digabung ke sini.
   final List<String> files;
 
-  /// Buat entri katalog.
   const CatalogEntry({
     required this.category,
     required this.name,
     this.brand = '',
     this.model = '',
     this.docType = '',
-    this.iface = '',
+    this.busInterface = '',
     this.note = '',
     this.fileName = '',
-    this.sensor = true,
+    this.isSensor = true,
     this.files = const [],
   });
 
-  /// Baca entri dari JSON aset katalog.
-  factory CatalogEntry.fromJson(Map<String, dynamic> j) => CatalogEntry(
-    category: j['category'] as String? ?? '',
-    name: j['name'] as String? ?? '',
-    brand: j['brand'] as String? ?? '',
-    model: j['model'] as String? ?? '',
-    docType: j['docType'] as String? ?? '',
-    iface: j['interface'] as String? ?? '',
-    note: j['note'] as String? ?? '',
-    fileName: j['fileName'] as String? ?? '',
-    sensor: j['sensor'] == true,
-    files: (j['files'] as List? ?? []).map((e) => '$e').toList(),
+  factory CatalogEntry.fromJson(Map<String, dynamic> json) => CatalogEntry(
+    category: json['category'] as String? ?? '',
+    name: json['name'] as String? ?? '',
+    brand: json['brand'] as String? ?? '',
+    model: json['model'] as String? ?? '',
+    docType: json['docType'] as String? ?? '',
+    busInterface: json['interface'] as String? ?? '',
+    note: json['note'] as String? ?? '',
+    fileName: json['fileName'] as String? ?? '',
+    isSensor: json['sensor'] == true,
+    files: (json['files'] as List? ?? []).map((file) => '$file').toList(),
   );
 }

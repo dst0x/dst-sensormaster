@@ -1,6 +1,4 @@
-# Analisis statis Sensor Modbus Mertani.
-# Tanpa package lint eksternal agar build offline tetap jalan;
-# aturan di bawah ditegakkan analyzer Dart bawaan.
+# Tanpa package lint eksternal supaya build offline tetap jalan.
 analyzer:
   language:
     strict-casts: true

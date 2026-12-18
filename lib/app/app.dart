@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/features/home/home_page.dart';
 
-/// Akar aplikasi Sensor Modbus Mertani.
 class SensorModbusApp extends StatelessWidget {
-  /// Buat aplikasi.
   const SensorModbusApp({super.key});
 
   @override
@@ -12,7 +10,7 @@ class SensorModbusApp extends StatelessWidget {
     return MaterialApp(
       title: 'Sensor Modbus Mertani',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark,
+      theme: sensorTheme(),
       home: const HomePage(),
     );
   }

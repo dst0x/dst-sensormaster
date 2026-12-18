@@ -1,27 +1,59 @@
 import 'package:flutter/material.dart';
-import 'package:sensor_modbus/core/modbus/modbus.dart';
+import 'package:sensor_modbus/core/modbus/register_codec.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
 
-/// Dialog membuat profil sensor kustom dari entri katalog.
+// Isi register manual untuk sensor katalog yang datasheet-nya belum
+// diekstrak. Alamat boleh desimal atau 0x.
 class CustomProfileDialog extends StatefulWidget {
   final String? prefillName;
   final String? prefillCategory;
+
   const CustomProfileDialog({
     super.key,
     this.prefillName,
     this.prefillCategory,
   });
+
   @override
   State<CustomProfileDialog> createState() => _CustomProfileDialogState();
 }
 
 class _CustomProfileDialogState extends State<CustomProfileDialog> {
-  final _name = TextEditingController();
-  final _params = <ParamRow>[ParamRow()];
+  final _nameController = TextEditingController();
+  final _parameterRows = <_ParameterRow>[_ParameterRow()];
+
   @override
   void initState() {
     super.initState();
-    _name.text = widget.prefillName ?? '';
+    _nameController.text = widget.prefillName ?? '';
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    for (final row in _parameterRows) {
+      row.dispose();
+    }
+    super.dispose();
+  }
+
+  void _save() {
+    final parameters = _parameterRows
+        .map((row) => row.toParameter())
+        .whereType<SensorParameter>()
+        .toList();
+    if (_nameController.text.trim().isEmpty || parameters.isEmpty) return;
+    Navigator.pop(
+      context,
+      SensorProfile(
+        id: 'custom-${DateTime.now().millisecondsSinceEpoch}',
+        name: _nameController.text.trim(),
+        category: widget.prefillCategory ?? 'Kustom',
+        parameters: parameters,
+        custom: true,
+        note: 'Profil kustom dari pengguna.',
+      ),
+    );
   }
 
   @override
@@ -35,17 +67,18 @@ class _CustomProfileDialogState extends State<CustomProfileDialog> {
             mainAxisSize: MainAxisSize.min,
             children: [
               TextField(
-                controller: _name,
+                controller: _nameController,
                 decoration: const InputDecoration(labelText: 'Nama sensor'),
               ),
               const SizedBox(height: 12),
-              for (final r in _params) r.build(context),
+              for (final row in _parameterRows) row.buildFields(),
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
                   icon: const Icon(Icons.add_outlined, size: 18),
                   label: const Text('Tambah parameter'),
-                  onPressed: () => setState(() => _params.add(ParamRow())),
+                  onPressed: () =>
+                      setState(() => _parameterRows.add(_ParameterRow())),
                 ),
               ),
             ],
@@ -57,39 +90,27 @@ class _CustomProfileDialogState extends State<CustomProfileDialog> {
           onPressed: () => Navigator.pop(context),
           child: const Text('Batal'),
         ),
-        FilledButton(
-          onPressed: () {
-            final params = _params
-                .map((r) => r.toParameter())
-                .whereType<SensorParameter>()
-                .toList();
-            if (_name.text.trim().isEmpty || params.isEmpty) return;
-            Navigator.pop(
-              context,
-              SensorProfile(
-                id: 'custom-${DateTime.now().millisecondsSinceEpoch}',
-                name: _name.text.trim(),
-                category: widget.prefillCategory ?? 'Kustom',
-                parameters: params,
-                custom: true,
-                note: 'Profil kustom dari pengguna.',
-              ),
-            );
-          },
-          child: const Text('Simpan profil'),
-        ),
+        FilledButton(onPressed: _save, child: const Text('Simpan profil')),
       ],
     );
   }
 }
 
-class ParamRow {
-  final name = TextEditingController();
-  final address = TextEditingController(text: '0');
-  final scale = TextEditingController(text: '1');
-  final unit = TextEditingController();
-  RegType type = RegType.uint16;
-  Widget build(BuildContext context) {
+class _ParameterRow {
+  final nameController = TextEditingController();
+  final addressController = TextEditingController(text: '0');
+  final scaleController = TextEditingController(text: '1');
+  final unitController = TextEditingController();
+  RegisterType registerType = RegisterType.uint16;
+
+  void dispose() {
+    nameController.dispose();
+    addressController.dispose();
+    scaleController.dispose();
+    unitController.dispose();
+  }
+
+  Widget buildFields() {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Wrap(
@@ -99,39 +120,44 @@ class ParamRow {
           SizedBox(
             width: 150,
             child: TextField(
-              controller: name,
+              controller: nameController,
               decoration: const InputDecoration(labelText: 'Parameter'),
             ),
           ),
           SizedBox(
             width: 110,
             child: TextField(
-              controller: address,
+              controller: addressController,
               decoration: const InputDecoration(labelText: 'Register (des/0x)'),
             ),
           ),
           SizedBox(
             width: 120,
-            child: DropdownButtonFormField<RegType>(
-              initialValue: type,
+            child: DropdownButtonFormField<RegisterType>(
+              initialValue: registerType,
               decoration: const InputDecoration(labelText: 'Tipe data'),
-              items: RegType.values
-                  .map((t) => DropdownMenuItem(value: t, child: Text(t.label)))
+              items: RegisterType.values
+                  .map(
+                    (type) =>
+                        DropdownMenuItem(value: type, child: Text(type.label)),
+                  )
                   .toList(),
-              onChanged: (v) => type = v!,
+              onChanged: (type) {
+                if (type != null) registerType = type;
+              },
             ),
           ),
           SizedBox(
             width: 90,
             child: TextField(
-              controller: scale,
+              controller: scaleController,
               decoration: const InputDecoration(labelText: 'Skala'),
             ),
           ),
           SizedBox(
             width: 90,
             child: TextField(
-              controller: unit,
+              controller: unitController,
               decoration: const InputDecoration(labelText: 'Satuan'),
             ),
           ),
@@ -141,18 +167,18 @@ class ParamRow {
   }
 
   SensorParameter? toParameter() {
-    if (name.text.trim().isEmpty) return null;
-    final a = address.text.trim();
-    final addr = a.toLowerCase().startsWith('0x')
-        ? int.tryParse(a.substring(2), radix: 16)
-        : int.tryParse(a);
-    if (addr == null) return null;
+    if (nameController.text.trim().isEmpty) return null;
+    final addressText = addressController.text.trim();
+    final address = addressText.toLowerCase().startsWith('0x')
+        ? int.tryParse(addressText.substring(2), radix: 16)
+        : int.tryParse(addressText);
+    if (address == null) return null;
     return SensorParameter(
-      name.text.trim(),
-      addr,
-      type,
-      scale: double.tryParse(scale.text.replaceAll(',', '.')) ?? 1,
-      unit: unit.text.trim(),
+      nameController.text.trim(),
+      address,
+      registerType,
+      scale: double.tryParse(scaleController.text.replaceAll(',', '.')) ?? 1,
+      unit: unitController.text.trim(),
       decimals: 2,
     );
   }

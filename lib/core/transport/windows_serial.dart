@@ -3,9 +3,9 @@ import 'dart:ffi';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
+import 'package:sensor_modbus/core/transport/serial_transport.dart';
 
-/// Serial port Windows lewat Win32 API (kernel32) dengan dart:ffi.
-/// Hanya dipanggil saat Platform.isWindows.
+// Port COM Windows lewat Win32 (kernel32). Belum teruji hardware nyata.
 typedef _CreateFileW = IntPtr Function(
   Pointer<Utf16>,
   Uint32,
@@ -47,29 +47,29 @@ typedef _PurgeDart = int Function(int, int);
 
 class WindowsSerial {
   final int _handle;
-  final DynamicLibrary _k;
-  WindowsSerial._(this._handle, this._k);
+  final DynamicLibrary _kernel32;
+  WindowsSerial._(this._handle, this._kernel32);
 
   static DynamicLibrary get _kernel => DynamicLibrary.open('kernel32.dll');
 
-  /// Daftar COM yang ada: QueryDosDevice untuk COM1..COM32.
+  // QueryDosDevice menjawab port COM mana yang benar-benar ada.
   static List<String> listPorts() {
     try {
-      final k = _kernel;
-      final query = k
+      final kernel32 = _kernel;
+      final query = kernel32
           .lookupFunction<
             Uint32 Function(Pointer<Utf16>, Pointer<Utf16>, Uint32),
             int Function(Pointer<Utf16>, Pointer<Utf16>, int)
           >('QueryDosDeviceW');
       final ports = <String>[];
-      final buf = calloc<Uint16>(512);
+      final deviceBuffer = calloc<Uint16>(512);
       for (var i = 1; i <= 32; i++) {
         final name = 'COM$i'.toNativeUtf16();
-        final r = query(name, buf.cast<Utf16>(), 512);
+        final found = query(name, deviceBuffer.cast<Utf16>(), 512);
         calloc.free(name);
-        if (r > 0) ports.add('COM$i');
+        if (found > 0) ports.add('COM$i');
       }
-      calloc.free(buf);
+      calloc.free(deviceBuffer);
       return ports;
     } catch (_) {
       return [for (var i = 1; i <= 10; i++) 'COM$i'];
@@ -82,15 +82,23 @@ class WindowsSerial {
     String parity,
     int stopBits,
   ) {
-    final k = _kernel;
-    final createFile = k.lookupFunction<_CreateFileW, _CreateFileWDart>(
+    final kernel32 = _kernel;
+    final createFile = kernel32.lookupFunction<_CreateFileW, _CreateFileWDart>(
       'CreateFileW',
     );
-    final path = '\\\\.\\$port'.toNativeUtf16();
-    // GENERIC_READ|WRITE, OPEN_EXISTING
-    final h = createFile(path, 0x80000000 | 0x40000000, 0, nullptr, 3, 0, 0);
-    calloc.free(path);
-    if (h == -1)
+    final devicePath = '\\\\.\\$port'.toNativeUtf16();
+    // GENERIC_READ | GENERIC_WRITE, OPEN_EXISTING
+    final handle = createFile(
+      devicePath,
+      0x80000000 | 0x40000000,
+      0,
+      nullptr,
+      3,
+      0,
+      0,
+    );
+    calloc.free(devicePath);
+    if (handle == -1)
       throw StateError(
         'Tidak bisa membuka $port (mungkin dipakai aplikasi lain)',
       );
@@ -98,15 +106,15 @@ class WindowsSerial {
     // DCB 28 byte: DCBlength, BaudRate, flags, wReserved, XonLim, XoffLim,
     // ByteSize, Parity, StopBits, XonChar, XoffChar, ErrorChar, EofChar, EvtChar, wReserved1
     final dcb = calloc<Uint8>(28);
-    final bd = dcb.asTypedList(28).buffer.asByteData();
-    bd.setUint32(0, 28, Endian.little);
-    bd.setUint32(4, baud, Endian.little);
-    bd.setUint32(8, 0x00000001, Endian.little); // fBinary
-    bd.setUint16(12, 0, Endian.little);
-    bd.setUint16(14, 2048, Endian.little);
-    bd.setUint16(16, 512, Endian.little);
-    bd.setUint8(18, 8); // ByteSize
-    bd.setUint8(
+    final dcbFields = dcb.asTypedList(28).buffer.asByteData();
+    dcbFields.setUint32(0, 28, Endian.little);
+    dcbFields.setUint32(4, baud, Endian.little);
+    dcbFields.setUint32(8, 0x00000001, Endian.little); // fBinary
+    dcbFields.setUint16(12, 0, Endian.little);
+    dcbFields.setUint16(14, 2048, Endian.little);
+    dcbFields.setUint16(16, 512, Endian.little);
+    dcbFields.setUint8(18, 8); // ByteSize
+    dcbFields.setUint8(
       19,
       parity == 'E'
           ? 2
@@ -114,71 +122,129 @@ class WindowsSerial {
           ? 1
           : 0,
     );
-    bd.setUint8(20, stopBits == 2 ? 2 : 0);
-    final setState = k.lookupFunction<_SetCommState, _SetCommStateDart>(
-      'SetCommState',
-    );
-    final ok = setState(h, dcb);
+    dcbFields.setUint8(20, stopBits == 2 ? 2 : 0);
+    final setCommState = kernel32
+        .lookupFunction<_SetCommState, _SetCommStateDart>('SetCommState');
+    final configured = setCommState(handle, dcb);
     calloc.free(dcb);
-    if (ok == 0) {
-      k.lookupFunction<_CloseHandle, _CloseHandleDart>('CloseHandle')(h);
+    if (configured == 0) {
+      kernel32.lookupFunction<_CloseHandle, _CloseHandleDart>('CloseHandle')(
+        handle,
+      );
       throw StateError('Gagal mengatur $port $baud 8$parity$stopBits');
     }
     // COMMTIMEOUTS: ReadInterval 50ms, total multiplier 10, constant 200
-    final to = calloc<Uint8>(20);
-    final td = to.asTypedList(20).buffer.asByteData();
-    td.setUint32(0, 50, Endian.little);
-    td.setUint32(4, 10, Endian.little);
-    td.setUint32(8, 200, Endian.little);
-    td.setUint32(12, 10, Endian.little);
-    td.setUint32(16, 200, Endian.little);
-    k.lookupFunction<_SetCommState, _SetCommStateDart>('SetCommTimeouts')(
-      h,
-      to,
-    );
-    calloc.free(to);
-    return WindowsSerial._(h, k);
+    final timeouts = calloc<Uint8>(20);
+    final timeoutFields = timeouts.asTypedList(20).buffer.asByteData();
+    timeoutFields.setUint32(0, 50, Endian.little);
+    timeoutFields.setUint32(4, 10, Endian.little);
+    timeoutFields.setUint32(8, 200, Endian.little);
+    timeoutFields.setUint32(12, 10, Endian.little);
+    timeoutFields.setUint32(16, 200, Endian.little);
+    kernel32.lookupFunction<_SetCommState, _SetCommStateDart>(
+      'SetCommTimeouts',
+    )(handle, timeouts);
+    calloc.free(timeouts);
+    return WindowsSerial._(handle, kernel32);
   }
 
   Future<Uint8List> transact(Uint8List frame, Duration timeout) async {
-    final purge = _k.lookupFunction<_Purge, _PurgeDart>('PurgeComm');
+    final purge = _kernel32.lookupFunction<_Purge, _PurgeDart>('PurgeComm');
     purge(_handle, 0x0008 | 0x0004); // RXCLEAR|TXCLEAR
-    final write = _k.lookupFunction<_ReadWrite, _ReadWriteDart>('WriteFile');
-    final read = _k.lookupFunction<_ReadWrite, _ReadWriteDart>('ReadFile');
-    final wbuf = calloc<Uint8>(frame.length);
-    wbuf.asTypedList(frame.length).setAll(0, frame);
-    final written = calloc<Uint32>();
-    final ok = write(_handle, wbuf, frame.length, written, nullptr);
-    calloc.free(wbuf);
-    calloc.free(written);
-    if (ok == 0) throw StateError('Gagal menulis ke port serial');
+    final writeFile = _kernel32.lookupFunction<_ReadWrite, _ReadWriteDart>(
+      'WriteFile',
+    );
+    final readFile = _kernel32.lookupFunction<_ReadWrite, _ReadWriteDart>(
+      'ReadFile',
+    );
+    final writeBuffer = calloc<Uint8>(frame.length);
+    writeBuffer.asTypedList(frame.length).setAll(0, frame);
+    final bytesWritten = calloc<Uint32>();
+    final writeOk = writeFile(
+      _handle,
+      writeBuffer,
+      frame.length,
+      bytesWritten,
+      nullptr,
+    );
+    calloc.free(writeBuffer);
+    calloc.free(bytesWritten);
+    if (writeOk == 0) throw StateError('Gagal menulis ke port serial');
 
-    final out = BytesBuilder();
+    final received = BytesBuilder();
     final deadline = DateTime.now().add(timeout);
-    final rbuf = calloc<Uint8>(256);
-    final got = calloc<Uint32>();
+    final readBuffer = calloc<Uint8>(256);
+    final bytesRead = calloc<Uint32>();
     try {
       while (DateTime.now().isBefore(deadline)) {
-        final r = read(_handle, rbuf, 256, got, nullptr);
-        if (r != 0 && got.value > 0) {
-          out.add(rbuf.asTypedList(got.value).toList());
+        final readOk = readFile(_handle, readBuffer, 256, bytesRead, nullptr);
+        if (readOk != 0 && bytesRead.value > 0) {
+          received.add(readBuffer.asTypedList(bytesRead.value).toList());
           // Frame Modbus RTU: jeda antar-byte menandai akhir; cukup tunggu singkat.
           await Future<void>.delayed(const Duration(milliseconds: 30));
-          final r2 = read(_handle, rbuf, 256, got, nullptr);
-          if (r2 == 0 || got.value == 0) break;
-          out.add(rbuf.asTypedList(got.value).toList());
+          final secondReadOk = readFile(
+            _handle,
+            readBuffer,
+            256,
+            bytesRead,
+            nullptr,
+          );
+          if (secondReadOk == 0 || bytesRead.value == 0) break;
+          received.add(readBuffer.asTypedList(bytesRead.value).toList());
         } else {
           await Future<void>.delayed(const Duration(milliseconds: 15));
         }
       }
     } finally {
-      calloc.free(rbuf);
-      calloc.free(got);
+      calloc.free(readBuffer);
+      calloc.free(bytesRead);
     }
-    if (out.isEmpty) throw TimeoutException('Tidak ada respons dari sensor');
-    return out.toBytes();
+    if (received.isEmpty) {
+      throw TimeoutException('Tidak ada respons dari sensor');
+    }
+    return received.toBytes();
   }
 
-  void close() =>
-      _k.lookupFunction<_CloseHandle, _CloseHandleDart>('CloseHandle')(_handle);
+  void close() => _kernel32.lookupFunction<_CloseHandle, _CloseHandleDart>(
+    'CloseHandle',
+  )(_handle);
+}
+
+class WindowsSerialTransport implements SerialTransport {
+  WindowsSerial? _port;
+
+  @override
+  String get name => 'Serial COM (Windows)';
+
+  @override
+  bool get isOpen => _port != null;
+
+  @override
+  Future<List<String>> listPorts() async => WindowsSerial.listPorts();
+
+  @override
+  Future<void> open(String port, SerialSettings settings) async {
+    _port = WindowsSerial.open(
+      port,
+      settings.baudRate,
+      settings.parity,
+      settings.stopBits,
+    );
+  }
+
+  @override
+  Future<void> close() async {
+    _port?.close();
+    _port = null;
+  }
+
+  @override
+  Future<Uint8List> transact(
+    Uint8List frame, {
+    Duration timeout = const Duration(milliseconds: 800),
+  }) {
+    final port = _port;
+    if (port == null) throw StateError('Port belum dibuka');
+    return port.transact(frame, timeout);
+  }
 }

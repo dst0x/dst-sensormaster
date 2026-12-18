@@ -1,75 +1,84 @@
 import 'dart:typed_data';
 
-/// Tipe data register Modbus dan konversinya ke nilai teknik.
-enum RegType { uint16, int16, uint32, int32, float32 }
+enum RegisterType { uint16, int16, uint32, int32, float32 }
 
-extension RegTypeX on RegType {
+extension RegisterTypeInfo on RegisterType {
   int get registerCount =>
-      (this == RegType.uint16 || this == RegType.int16) ? 1 : 2;
-  String get label => switch (this) {
-    RegType.uint16 => 'uint16',
-    RegType.int16 => 'int16',
-    RegType.uint32 => 'uint32',
-    RegType.int32 => 'int32',
-    RegType.float32 => 'float32',
-  };
+      (this == RegisterType.uint16 || this == RegisterType.int16) ? 1 : 2;
+
+  String get label => name;
 }
 
-/// Konversi register mentah -> nilai teknik (skala + offset).
-double decodeValue(
-  List<int> regs,
-  RegType type,
+// Register mentah ke nilai teknik. Sensor biasanya mengirim integer
+// yang harus dikali skala, misal 423 x 0,1 = 42,3 %RH.
+double decodeRegister(
+  List<int> registers,
+  RegisterType type,
   double scale,
   double offset, {
   bool wordSwap = false,
   bool byteSwap = false,
 }) {
-  if (byteSwap) regs = regs.map((r) => ((r & 0xFF) << 8) | (r >> 8)).toList();
-  double raw;
-  switch (type) {
-    case RegType.uint16:
-      raw = regs[0].toDouble();
-    case RegType.int16:
-      raw = (regs[0] > 0x7FFF ? regs[0] - 0x10000 : regs[0]).toDouble();
-    case RegType.uint32:
-    case RegType.int32:
-      var v = wordSwap ? (regs[1] << 16) | regs[0] : (regs[0] << 16) | regs[1];
-      if (type == RegType.int32 && v > 0x7FFFFFFF) v -= 0x100000000;
-      raw = v.toDouble();
-    case RegType.float32:
-      final bd = ByteData(4);
-      final hi = wordSwap ? regs[1] : regs[0];
-      final lo = wordSwap ? regs[0] : regs[1];
-      bd.setUint16(0, hi);
-      bd.setUint16(2, lo);
-      raw = bd.getFloat32(0);
+  if (byteSwap) {
+    registers = registers
+        .map((word) => ((word & 0xFF) << 8) | (word >> 8))
+        .toList();
   }
-  return raw * scale + offset;
+  final double rawValue;
+  switch (type) {
+    case RegisterType.uint16:
+      rawValue = registers[0].toDouble();
+    case RegisterType.int16:
+      rawValue = (registers[0] > 0x7FFF ? registers[0] - 0x10000 : registers[0])
+          .toDouble();
+    case RegisterType.uint32:
+    case RegisterType.int32:
+      var combined = wordSwap
+          ? (registers[1] << 16) | registers[0]
+          : (registers[0] << 16) | registers[1];
+      if (type == RegisterType.int32 && combined > 0x7FFFFFFF) {
+        combined -= 0x100000000;
+      }
+      rawValue = combined.toDouble();
+    case RegisterType.float32:
+      final bytes = ByteData(4);
+      bytes.setUint16(0, wordSwap ? registers[1] : registers[0]);
+      bytes.setUint16(2, wordSwap ? registers[0] : registers[1]);
+      rawValue = bytes.getFloat32(0);
+  }
+  return rawValue * scale + offset;
 }
 
-/// Kebalikan decodeValue untuk sensor virtual (simulasi) & tulis nilai.
-List<int> encodeValue(
-  double value,
-  RegType type,
+// Kebalikan decodeRegister. Dipakai sensor virtual supaya jawabannya
+// melewati jalur parsing yang sama dengan sensor asli.
+List<int> encodeRegister(
+  double engineeringValue,
+  RegisterType type,
   double scale,
   double offset, {
   bool wordSwap = false,
   bool byteSwap = false,
 }) {
-  final raw = (value - offset) / scale;
+  final rawValue = (engineeringValue - offset) / scale;
   switch (type) {
-    case RegType.uint16:
-    case RegType.int16:
-      return [raw.round() & 0xFFFF];
-    case RegType.uint32:
-    case RegType.int32:
-      final v = raw.round() & 0xFFFFFFFF;
-      final r = wordSwap ? [v & 0xFFFF, v >> 16] : [v >> 16, v & 0xFFFF];
-      return byteSwap ? r.map((x) => ((x & 0xFF) << 8) | (x >> 8)).toList() : r;
-    case RegType.float32:
-      final bd = ByteData(4)..setFloat32(0, raw);
-      final hi = bd.getUint16(0), lo = bd.getUint16(2);
-      final r = wordSwap ? [lo, hi] : [hi, lo];
-      return byteSwap ? r.map((x) => ((x & 0xFF) << 8) | (x >> 8)).toList() : r;
+    case RegisterType.uint16:
+    case RegisterType.int16:
+      return [rawValue.round() & 0xFFFF];
+    case RegisterType.uint32:
+    case RegisterType.int32:
+      final combined = rawValue.round() & 0xFFFFFFFF;
+      final words = wordSwap
+          ? [combined & 0xFFFF, combined >> 16]
+          : [combined >> 16, combined & 0xFFFF];
+      return byteSwap ? _swapBytes(words) : words;
+    case RegisterType.float32:
+      final bytes = ByteData(4)..setFloat32(0, rawValue);
+      final highWord = bytes.getUint16(0);
+      final lowWord = bytes.getUint16(2);
+      final words = wordSwap ? [lowWord, highWord] : [highWord, lowWord];
+      return byteSwap ? _swapBytes(words) : words;
   }
 }
+
+List<int> _swapBytes(List<int> words) =>
+    words.map((word) => ((word & 0xFF) << 8) | (word >> 8)).toList();
