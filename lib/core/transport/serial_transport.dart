@@ -32,6 +32,12 @@ abstract class SerialTransport {
   // Ringkasan setting efektif port untuk log debug, kosong bila
   // transport tidak punya info tambahan.
   String get diagnostics;
+
+  // Jumlah byte respons terakhir yang ditandai driver sebagai
+  // parity/framing error. Dipakai verifikasi ketat auto-scan:
+  // setting yang salah parity menghasilkan error, setting asli
+  // sensor bersih. Transport tanpa info ini mengembalikan 0.
+  int get lastFrameErrors;
   Future<List<String>> listPorts();
   Future<void> open(String port, SerialSettings settings);
   Future<void> close();

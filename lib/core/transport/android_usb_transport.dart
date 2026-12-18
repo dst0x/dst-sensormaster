@@ -17,6 +17,9 @@ class AndroidUsbTransport implements SerialTransport {
   String get diagnostics => 'USB Android, setting dari formulir koneksi.';
 
   @override
+  int get lastFrameErrors => 0;
+
+  @override
   bool get isOpen => _isOpen;
 
   @override

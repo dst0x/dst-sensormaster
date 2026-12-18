@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
+import 'package:sensor_modbus/app/parameter_settings.dart';
 import 'package:sensor_modbus/core/modbus/modbus_crc.dart';
 import 'package:sensor_modbus/core/modbus/modbus_frame.dart';
 import 'package:sensor_modbus/core/modbus/register_codec.dart';
@@ -21,6 +22,7 @@ import 'package:sensor_modbus/features/home/detected_sensor.dart';
 import 'package:sensor_modbus/features/home/detected_sensors_card.dart';
 import 'package:sensor_modbus/features/home/frame_log_card.dart';
 import 'package:sensor_modbus/features/home/parameter_grid.dart';
+import 'package:sensor_modbus/features/home/parameter_picker_panel.dart';
 import 'package:sensor_modbus/features/home/scan_page.dart';
 import 'package:sensor_modbus/shared/widgets/glass_nav_bar.dart';
 
@@ -80,6 +82,9 @@ class _HomePageState extends State<HomePage> {
   SerialSettings _serialSettings = const SerialSettings(9600, 'N', 1);
   bool _connected = false;
   bool _showOptionalParameters = false;
+  // Parameter panel kanan per profil; belum ada pilihan berarti
+  // parameter utama saja yang ditampilkan.
+  Map<String, Set<String>> _selectedParameters = {};
   Timer? _pollTimer;
   bool _reading = false;
   // Nilai polling dan log frame lewat notifier: yang rebuild hanya
@@ -117,6 +122,7 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     _loadCatalog();
     _loadExtractedProfiles();
+    _loadParameterSelections();
     // Masuk layar baca langsung scan; pengguna tinggal pilih sensornya.
     _refreshPorts().then((_) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _scan());
@@ -159,6 +165,38 @@ class _HomePageState extends State<HomePage> {
     } catch (error) {
       _logFrame('Katalog gagal dimuat: $error');
     }
+  }
+
+  Future<void> _loadParameterSelections() async {
+    final selections = await ParameterSettings.load();
+    if (!mounted || selections.isEmpty) return;
+    setState(() => _selectedParameters = selections);
+  }
+
+  Set<String> get _shownParameterNames {
+    final saved = _selectedParameters[_profile.id];
+    if (saved != null) return saved;
+    return {
+      for (final parameter in _profile.parameters)
+        if (!parameter.optional) parameter.name,
+    };
+  }
+
+  void _toggleShownParameter(String name, bool shown) {
+    final names = {..._shownParameterNames};
+    if (shown) {
+      names.add(name);
+    } else {
+      names.remove(name);
+    }
+    setState(() {
+      _selectedParameters = {..._selectedParameters, _profile.id: names};
+      // Chip opsional di HP mengikuti pilihan panel kanan.
+      _showOptionalParameters = _profile.parameters.any(
+        (parameter) => parameter.optional && names.contains(parameter.name),
+      );
+    });
+    ParameterSettings.save(_selectedParameters);
   }
 
   void _logFrame(String line) {
@@ -293,7 +331,9 @@ class _HomePageState extends State<HomePage> {
       final sorted =
           _profile.parameters
               .where(
-                (parameter) => _showOptionalParameters || !parameter.optional,
+                (parameter) =>
+                    !parameter.optional ||
+                    _shownParameterNames.contains(parameter.name),
               )
               .toList()
             ..sort((a, b) => a.address.compareTo(b.address));
@@ -469,14 +509,37 @@ class _HomePageState extends State<HomePage> {
                 slaveId != _virtualSensor!.slaveId) {
               continue;
             }
-            final detected = await _probeSlave(transport, slaveId, settings);
-            if (detected == null || cancelled()) continue;
+            // Slave+baud yang sudah ketemu tidak diprobe lagi di
+            // kombinasi berikutnya: penerima toleran membuatnya
+            // menjawab lagi dan tampil duplikat.
+            final alreadyFound = _detectedSensors.any(
+              (entry) =>
+                  entry.slaveId == slaveId &&
+                  entry.settings.baudRate == settings.baudRate,
+            );
+            if (alreadyFound) continue;
+            final candidate = await _probeSlave(transport, slaveId, settings);
+            if (candidate == null || cancelled()) continue;
+            // Kandidat diverifikasi ketat ke semua varian
+            // parity/stop pada baud ini: setting asli sensor yang
+            // ditampilkan, bukan 8N1 yang dipaksakan. Sensor
+            // default parity even / stop bit 2 tetap ketemu apa
+            // adanya.
+            final resolved = _simulation
+                ? candidate
+                : await _resolveSettings(transport, slaveId, settings);
+            if (resolved == null || cancelled()) continue;
+            // Resolusi membuka port bergantian; kembalikan ke
+            // kombinasi scan yang sedang berjalan.
+            await _onBus(() => transport.open(_selectedPort ?? '', settings));
+            if (cancelled()) break;
             setState(() {
-              _detectedSensors.add(detected);
-              _scanMessages.add(
-                'Ditemukan: slave $slaveId, ${settings.label}'
-                '${detected.profile != null ? ' — ${detected.profile!.name}' : ' — profil belum cocok, pilih manual'}',
-              );
+              if (mergeDetected(_detectedSensors, resolved)) {
+                _scanMessages.add(
+                  'Ditemukan: slave $slaveId, ${resolved.settings.label}'
+                  '${resolved.profile != null ? ' — ${resolved.profile!.name}' : ' — profil belum cocok, pilih manual'}',
+                );
+              }
             });
           }
         } finally {
@@ -568,6 +631,77 @@ class _HomePageState extends State<HomePage> {
       slaveId: slaveId,
       settings: settings,
       profile: _simulation ? _profile : null,
+    );
+  }
+
+  // Verifikasi ketat satu slave+baud ke semua varian parity/stop.
+  // Varian yang menjawab tanpa parity/framing error adalah setting
+  // asli; varian toleransi penerima menghasilkan error atau diam.
+  // Stop bit 1 vs 2 tidak selalu terbedakan dari jeda idle, jadi
+  // bila dua varian sama bersih, setting bawaan profil yang cocok
+  // yang menentukan, bukan tebakan 8N1.
+  Future<DetectedSensor?> _resolveSettings(
+    SerialTransport transport,
+    int slaveId,
+    SerialSettings foundAt,
+  ) async {
+    final variants = <(SerialSettings, int)>[];
+    for (final parity in ['N', 'E', 'O']) {
+      for (final stopBits in [1, 2]) {
+        final variant = SerialSettings(foundAt.baudRate, parity, stopBits);
+        try {
+          await _onBus(() => transport.open(_selectedPort ?? '', variant));
+          final response = await _onBus(
+            () => transport.transact(
+              ModbusFrame.readRegisters(slaveId, 3, 0, 1),
+              timeout: _scanTimeout,
+            ),
+          );
+          final answered =
+              response.length >= 4 &&
+              response[0] == slaveId &&
+              ModbusCrc.isValid(response);
+          if (answered) variants.add((variant, transport.lastFrameErrors));
+        } catch (_) {
+          // Varian ini tidak menjawab; bukan setting sensornya.
+        }
+      }
+    }
+    if (variants.isEmpty) return null;
+    variants.sort((a, b) => a.$2.compareTo(b.$2));
+    final cleanest = variants.first.$2;
+    final clean = variants.where((v) => v.$2 == cleanest).toList();
+    var chosen = clean.first.$1;
+    if (clean.length > 1) {
+      // Sama bersih: profil yang setting bawaannya salah satu
+      // varian bersih menentukan setting asli.
+      for (final profile in _allProfiles) {
+        final match = clean.where(
+          (v) =>
+              profile.defaultSlave == slaveId &&
+              profile.defaultBaud == v.$1.baudRate &&
+              profile.defaultParity == v.$1.parity &&
+              profile.defaultStopBits == v.$1.stopBits,
+        );
+        if (match.isNotEmpty) {
+          chosen = match.first.$1;
+          break;
+        }
+      }
+    }
+    // Profil dicoba pada setting terpilih, bukan setting temuan awal.
+    try {
+      await _onBus(() => transport.open(_selectedPort ?? '', chosen));
+    } catch (_) {
+      return null;
+    }
+    final probed = await _probeSlave(transport, slaveId, chosen);
+    if (probed == null) return null;
+    return DetectedSensor(
+      slaveId: slaveId,
+      settings: chosen,
+      profile: probed.profile,
+      frameErrors: cleanest,
     );
   }
 
@@ -739,33 +873,9 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-      body: Row(
+      body: Column(
         children: [
-          if (wide)
-            NavigationRail(
-              selectedIndex: _selectedTab,
-              onDestinationSelected: _selectTab,
-              backgroundColor: context.palette.surface,
-              indicatorColor: context.palette.indicator,
-              destinations: const [
-                NavigationRailDestination(
-                  icon: Icon(Icons.monitor_heart_outlined),
-                  label: Text('Baca'),
-                ),
-                NavigationRailDestination(
-                  icon: Icon(Icons.radar_outlined),
-                  label: Text('Scan'),
-                ),
-                NavigationRailDestination(
-                  icon: Icon(Icons.tune_outlined),
-                  label: Text('Konfigurasi'),
-                ),
-                NavigationRailDestination(
-                  icon: Icon(Icons.library_books_outlined),
-                  label: Text('Katalog'),
-                ),
-              ],
-            ),
+          if (wide) _topNavigation(context),
           Expanded(child: page),
         ],
       ),
@@ -821,38 +931,164 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  // Navigasi atas gaya desktop klasik (desain 02); di HP navbar
+  // kaca melayang yang dipakai.
+  Widget _topNavigation(BuildContext context) {
+    final palette = context.palette;
+    final items = [
+      (Icons.monitor_heart_outlined, 'Baca Sensor'),
+      (Icons.radar_outlined, 'Auto-Scan'),
+      (Icons.tune_outlined, 'Konfigurasi'),
+      (Icons.library_books_outlined, 'Katalog & Profil'),
+    ];
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      decoration: BoxDecoration(
+        color: palette.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: palette.border),
+      ),
+      child: Row(
+        children: [
+          for (var i = 0; i < items.length; i++) ...[
+            if (i > 0) const SizedBox(width: 4),
+            InkWell(
+              onTap: () => _selectTab(i),
+              borderRadius: BorderRadius.circular(999),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: _selectedTab == i
+                      ? palette.indicator
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color: _selectedTab == i
+                        ? palette.accent.withValues(alpha: 0.45)
+                        : Colors.transparent,
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      items[i].$1,
+                      size: 17,
+                      color: _selectedTab == i ? palette.accent : palette.muted,
+                    ),
+                    const SizedBox(width: 7),
+                    Text(
+                      items[i].$2,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: _selectedTab == i
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: _selectedTab == i ? palette.ink : palette.muted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _parameterPicker() {
+    return ParameterPickerPanel(
+      profile: _profile,
+      readings: _readings,
+      selected: _shownParameterNames,
+      onToggle: _toggleShownParameter,
+    );
+  }
+
+  Widget _detectedCard() {
+    return DetectedSensorsCard(
+      scanning: _scanning,
+      scanProgress: _scanProgress,
+      hasScanned: _hasScanned,
+      detected: _detectedSensors,
+      onRescan: _scan,
+      onCancelScan: _cancelScan,
+      onRead: _readDetected,
+    );
+  }
+
+  Widget _mainParameterGrid({required bool mainOnly}) {
+    return ParameterGrid(
+      profile: _profile,
+      readings: _readings,
+      connected: _connected,
+      simulation: _simulation,
+      slaveId: _slaveId,
+      settingsLabel: _serialSettings.label,
+      onConfigure: () => _selectTab(2),
+      showOptional: _showOptionalParameters,
+      onToggleOptional: () =>
+          setState(() => _showOptionalParameters = !_showOptionalParameters),
+      shownParameters: mainOnly
+          ? _profile.parameters
+                .where((parameter) => !parameter.optional)
+                .toList()
+          : null,
+    );
+  }
+
   Widget _monitorPage() {
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 110),
-      children: [
-        DetectedSensorsCard(
-          scanning: _scanning,
-          scanProgress: _scanProgress,
-          hasScanned: _hasScanned,
-          detected: _detectedSensors,
-          onRescan: _scan,
-          onCancelScan: _cancelScan,
-          onRead: _readDetected,
-        ),
-        const SizedBox(height: 12),
-        _connectionCard(),
-        const SizedBox(height: 18),
-        ParameterGrid(
-          profile: _profile,
-          readings: _readings,
-          connected: _connected,
-          simulation: _simulation,
-          slaveId: _slaveId,
-          settingsLabel: _serialSettings.label,
-          onConfigure: () => _selectTab(2),
-          showOptional: _showOptionalParameters,
-          onToggleOptional: () => setState(
-            () => _showOptionalParameters = !_showOptionalParameters,
-          ),
-        ),
-        const SizedBox(height: 9),
-        FrameLogCard(lines: _frameLogLines),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Desktop lebar: topbar + tiga kolom (desain 02). Kiri
+        // sensor terdeteksi dan koneksi, tengah profil dan
+        // parameter utama, kanan parameter pilihan yang disetting.
+        if (constraints.maxWidth >= 1150) {
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: Column(
+                    children: [
+                      _detectedCard(),
+                      const SizedBox(height: 12),
+                      _connectionCard(),
+                      const SizedBox(height: 12),
+                      FrameLogCard(lines: _frameLogLines),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(flex: 4, child: _mainParameterGrid(mainOnly: true)),
+                const SizedBox(width: 12),
+                Expanded(flex: 3, child: _parameterPicker()),
+              ],
+            ),
+          );
+        }
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(12, 12, 12, 110),
+          children: [
+            _detectedCard(),
+            const SizedBox(height: 12),
+            _connectionCard(),
+            const SizedBox(height: 18),
+            _mainParameterGrid(mainOnly: false),
+            const SizedBox(height: 12),
+            _parameterPicker(),
+            const SizedBox(height: 9),
+            FrameLogCard(lines: _frameLogLines),
+          ],
+        );
+      },
     );
   }
 

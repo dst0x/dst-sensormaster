@@ -37,6 +37,7 @@ typedef _StrErrorDart = Pointer<Utf8> Function(int);
 class LinuxSerial {
   final int _fileDescriptor;
   final String diagnostics;
+  int lastFrameErrors = 0;
   bool _closed = false;
   bool _descriptorClosed = false;
   int _activeTransactions = 0;
@@ -63,6 +64,8 @@ class LinuxSerial {
   static const _oRdwr = 0x0002;
   static const _oNoctty = 0x0100; // 0400
   static const _oNonblock = 0x0800; // 04000
+  static const _parmrk = 0x0008; // 010
+  static const _inpck = 0x0010; // 020
   static const _cs8 = 0x0030; // 060
   static const _cstopb = 0x0040; // 0100
   static const _cread = 0x0080; // 0200
@@ -208,7 +211,11 @@ class LinuxSerial {
         throw StateError('TCGETS2 $port gagal: ${_errnoText()}');
       }
       final fields = termios.asTypedList(44).buffer.asByteData();
-      fields.setUint32(0, 0, Endian.little); // c_iflag raw
+      // INPCK|PARMRK: byte parity/framing error ditandai
+      // 0xFF 0x00 oleh driver, bukan dibuang diam-diam. Itu
+      // yang membedakan setting asli sensor dari toleransi
+      // penerima saat auto-scan.
+      fields.setUint32(0, _inpck | _parmrk, Endian.little);
       fields.setUint32(4, 0, Endian.little); // c_oflag raw
       var controlFlags = _bother | _cs8 | _cread | _clocal | _hupcl;
       if (stopBits == 2) controlFlags |= _cstopb;
@@ -257,7 +264,7 @@ class LinuxSerial {
         throw StateError('tcgetattr $port gagal: ${_errnoText()}');
       }
       final fields = termios.asTypedList(128).buffer.asByteData();
-      fields.setUint32(0, 0, Endian.little);
+      fields.setUint32(0, _inpck | _parmrk, Endian.little);
       fields.setUint32(4, 0, Endian.little);
       var controlFlags = _cs8 | _cread | _clocal | _hupcl;
       if (stopBits == 2) controlFlags |= _cstopb;
@@ -405,7 +412,9 @@ class LinuxSerial {
         if (bytesRead > 0) {
           received.add(readBuffer.asTypedList(bytesRead).toList());
           lastDataAt = DateTime.now();
-          if (_frameComplete(received.toBytes(), frame)) break;
+          if (_frameComplete(_stripErrorMarks(received.toBytes()).$1, frame)) {
+            break;
+          }
           if (received.length > 512) break;
           // Beri UI kesempatan bernapas kalau bus ramai noise.
           await Future<void>.delayed(const Duration(milliseconds: 2));
@@ -418,11 +427,12 @@ class LinuxSerial {
           // Frame RTU berakhir saat jeda antar-byte. Jeda 60 ms:
           // cukup untuk sensor lambat yang mengirim byte parsial,
           // dan echo TX saja tidak dihitung frame selesai.
+          final strippedSoFar = _stripErrorMarks(received.toBytes()).$1;
           final onlyEcho =
-              received.length <= frame.length &&
+              strippedSoFar.length <= frame.length &&
               _startsWith(
-                received.toBytes(),
-                frame.sublist(0, received.length),
+                strippedSoFar,
+                frame.sublist(0, strippedSoFar.length),
               );
           if (received.isNotEmpty &&
               !onlyEcho &&
@@ -435,7 +445,9 @@ class LinuxSerial {
     } finally {
       calloc.free(readBuffer);
     }
-    var response = received.toBytes();
+    final stripped = _stripErrorMarks(received.toBytes());
+    lastFrameErrors = stripped.$2;
+    var response = stripped.$1;
     if (_startsWith(response, frame) && response.length > frame.length) {
       response = response.sublist(frame.length);
     }
@@ -468,6 +480,28 @@ class LinuxSerial {
       return frame.length >= 3 + frame[2] + 2;
     }
     return frame.length >= 8;
+  }
+
+  // Lepas penanda PARMRK: 0xFF 0x00 xx berarti byte xx datang
+  // dengan parity/framing error, 0xFF 0xFF berarti byte 0xFF asli.
+  static (Uint8List, int) _stripErrorMarks(List<int> raw) {
+    final bytes = <int>[];
+    var errors = 0;
+    var i = 0;
+    while (i < raw.length) {
+      if (raw[i] == 0xFF && i + 1 < raw.length && raw[i + 1] == 0x00) {
+        errors++;
+        if (i + 2 < raw.length) bytes.add(raw[i + 2]);
+        i += 3;
+      } else if (raw[i] == 0xFF && i + 1 < raw.length && raw[i + 1] == 0xFF) {
+        bytes.add(0xFF);
+        i += 2;
+      } else {
+        bytes.add(raw[i]);
+        i++;
+      }
+    }
+    return (Uint8List.fromList(bytes), errors);
   }
 
   static bool _startsWith(List<int> bytes, List<int> prefix) {
@@ -504,6 +538,9 @@ class LinuxSerialTransport implements SerialTransport {
   @override
   @override
   String get diagnostics => _port?.diagnostics ?? '';
+
+  @override
+  int get lastFrameErrors => _port?.lastFrameErrors ?? 0;
 
   @override
   bool get isOpen => _port != null;

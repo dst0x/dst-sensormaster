@@ -134,88 +134,102 @@ class _ConnectionCardState extends State<ConnectionCard> {
                 style: TextStyle(fontSize: 12, color: context.palette.muted),
               ),
             const SizedBox(height: 12),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                // Kolom kiri desktop sempit: field menyesuaikan
+                // lebar kartu, tidak meluber keluar.
+                final narrow = constraints.maxWidth < 520;
+                final half = (constraints.maxWidth - 10) / 2;
+                return Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    SizedBox(
+                      width: narrow ? constraints.maxWidth : 210,
+                      child: DropdownButtonFormField<String>(
+                        initialValue: widget.selectedPort,
+                        isExpanded: true,
+                        decoration: InputDecoration(
+                          labelText: widget.simulation
+                              ? 'Port'
+                              : 'Port serial / USB',
+                        ),
+                        items: widget.ports
+                            .map(
+                              (port) => DropdownMenuItem(
+                                value: port,
+                                child: Text(port),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: widget.onPortChanged,
+                      ),
+                    ),
+                    SizedBox(
+                      width: narrow ? half : 110,
+                      child: TextFormField(
+                        key: ValueKey('slave-${widget.slaveId}'),
+                        initialValue: '${widget.slaveId}',
+                        keyboardType: TextInputType.number,
+                        decoration: const InputDecoration(
+                          labelText: 'Slave ID',
+                        ),
+                        onChanged: (text) {
+                          final parsed = int.tryParse(text);
+                          if (parsed != null) widget.onSlaveIdChanged(parsed);
+                        },
+                      ),
+                    ),
+                    SizedBox(
+                      width: narrow ? half : 130,
+                      child: BaudRateField(
+                        baudRate: widget.settings.baudRate,
+                        label: 'Baud rate',
+                        onChanged: (rate) => widget.onSettingsChanged(
+                          SerialSettings(
+                            rate,
+                            widget.settings.parity,
+                            widget.settings.stopBits,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: narrow ? half : 110,
+                      child: ParityField(
+                        parity: widget.settings.parity,
+                        label: 'Parity',
+                        onChanged: (parity) => widget.onSettingsChanged(
+                          SerialSettings(
+                            widget.settings.baudRate,
+                            parity,
+                            widget.settings.stopBits,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: narrow ? half : 110,
+                      child: StopBitsField(
+                        stopBits: widget.settings.stopBits,
+                        label: 'Stop bit',
+                        onChanged: (stopBits) => widget.onSettingsChanged(
+                          SerialSettings(
+                            widget.settings.baudRate,
+                            widget.settings.parity,
+                            stopBits,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: 14),
             Wrap(
               spacing: 10,
               runSpacing: 10,
-              children: [
-                SizedBox(
-                  width: 210,
-                  child: DropdownButtonFormField<String>(
-                    initialValue: widget.selectedPort,
-                    isExpanded: true,
-                    decoration: InputDecoration(
-                      labelText: widget.simulation
-                          ? 'Port'
-                          : 'Port serial / USB',
-                    ),
-                    items: widget.ports
-                        .map(
-                          (port) =>
-                              DropdownMenuItem(value: port, child: Text(port)),
-                        )
-                        .toList(),
-                    onChanged: widget.onPortChanged,
-                  ),
-                ),
-                SizedBox(
-                  width: 110,
-                  child: TextFormField(
-                    key: ValueKey('slave-${widget.slaveId}'),
-                    initialValue: '${widget.slaveId}',
-                    keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(labelText: 'Slave ID'),
-                    onChanged: (text) {
-                      final parsed = int.tryParse(text);
-                      if (parsed != null) widget.onSlaveIdChanged(parsed);
-                    },
-                  ),
-                ),
-                SizedBox(
-                  width: 130,
-                  child: BaudRateField(
-                    baudRate: widget.settings.baudRate,
-                    label: 'Baud rate',
-                    onChanged: (rate) => widget.onSettingsChanged(
-                      SerialSettings(
-                        rate,
-                        widget.settings.parity,
-                        widget.settings.stopBits,
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: 110,
-                  child: ParityField(
-                    parity: widget.settings.parity,
-                    label: 'Parity',
-                    onChanged: (parity) => widget.onSettingsChanged(
-                      SerialSettings(
-                        widget.settings.baudRate,
-                        parity,
-                        widget.settings.stopBits,
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: 110,
-                  child: StopBitsField(
-                    stopBits: widget.settings.stopBits,
-                    label: 'Stop bit',
-                    onChanged: (stopBits) => widget.onSettingsChanged(
-                      SerialSettings(
-                        widget.settings.baudRate,
-                        widget.settings.parity,
-                        stopBits,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            Row(
               children: [
                 FilledButton.icon(
                   onPressed: widget.onConnectToggle,
@@ -227,7 +241,6 @@ class _ConnectionCardState extends State<ConnectionCard> {
                   ),
                   label: Text(widget.connected ? 'Putuskan' : 'Hubungkan'),
                 ),
-                const SizedBox(width: 10),
                 OutlinedButton.icon(
                   onPressed: widget.onRefreshPorts,
                   icon: const Icon(Icons.refresh_outlined, size: 18),

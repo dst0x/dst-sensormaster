@@ -19,6 +19,9 @@ class ParameterGrid extends StatefulWidget {
   final VoidCallback? onConfigure;
   final bool showOptional;
   final VoidCallback? onToggleOptional;
+  // Bila diisi, hanya parameter ini yang jadi tile (kolom tengah
+  // desain 02 menampilkan parameter utama saja).
+  final List<SensorParameter>? shownParameters;
 
   const ParameterGrid({
     super.key,
@@ -31,6 +34,7 @@ class ParameterGrid extends StatefulWidget {
     this.onConfigure,
     this.showOptional = false,
     this.onToggleOptional,
+    this.shownParameters,
   });
 
   @override
@@ -86,7 +90,8 @@ class _ParameterGridState extends State<ParameterGrid> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _header(context),
-          if (widget.profile.parameters.any((p) => p.optional)) ...[
+          if (widget.shownParameters == null &&
+              widget.profile.parameters.any((p) => p.optional)) ...[
             const SizedBox(height: 8),
             Align(
               alignment: Alignment.centerLeft,
@@ -203,9 +208,13 @@ class _ParameterGridState extends State<ParameterGrid> {
             : constraints.maxWidth > 560
             ? 3
             : 2;
-        final visibleParameters = widget.profile.parameters
-            .where((parameter) => widget.showOptional || !parameter.optional)
-            .toList();
+        final visibleParameters =
+            widget.shownParameters ??
+            widget.profile.parameters
+                .where(
+                  (parameter) => widget.showOptional || !parameter.optional,
+                )
+                .toList();
         final tiles = <Widget>[
           for (var i = 0; i < visibleParameters.length; i++)
             _parameterTile(

@@ -61,6 +61,17 @@ class MainActivity : FlutterActivity() {
                             .apply()
                         result.success(null)
                     }
+                    "getParameters" ->
+                        result.success(preferences.getString("parameters", null))
+                    "setParameters" -> {
+                        preferences.edit()
+                            .putString(
+                                "parameters",
+                                call.argument<String>("parameters"),
+                            )
+                            .apply()
+                        result.success(null)
+                    }
                     else -> result.notImplemented()
                 }
             }
