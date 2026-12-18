@@ -75,12 +75,6 @@ Modbus RTU murni Dart (CRC16, FC03/04/06/16, parsing tipe data, skala/offset). A
 ## Uji
 `flutter test`
 
-## Update 18 Des 2026 — Ekstraksi semua sensor + Varian D
-- Semua datasheet folder Drive diekstrak per kategori: **164 profil siap baca (656 parameter)** di `assets/profil_sensor.json`, ditambah 9 profil bawaan. Rincian: Cuaca 53, WQMS 57, Level 27, Tanah 14, Gas 10, Flow 3.
-- Entri tanpa register tetap di katalog berstatus jelas (136 tidak-ada-register, 60 bukan-Modbus, 12 tidak-terbaca, 3 duplikat, 41 non-sensor dilewati). Laporan: `laporan-ekstraksi-semua-sensor.pdf/.xlsx`, data per kategori di `ekstraksi/`.
-- Tema **Varian D Dashboard Instrumen Padat** hitam-hijau lime: latar #0B0B0B, kartu #161616 border hairline, tombol pill #A6E22E teks hitam, search pill abu gelap, bottom nav hitam, grid parameter padat.
-- Alur baru: masuk layar **Baca Sensor** langsung **auto-scan otomatis**, hasil daftar sensor terdeteksi (slave/baud/parity/stop + profil cocok), pilih **Baca** lalu parameter tampil real-time. Tombol **Scan ulang** tetap ada.
-- APK dirakit dari AOT Flutter + aset baru, ditandatangani kunci debug. Bila update gagal karena tanda tangan berbeda dari versi sebelumnya, uninstall versi lama dulu. Transport USB/COM tetap belum teruji hardware nyata.
 
 ## Lisensi
 
