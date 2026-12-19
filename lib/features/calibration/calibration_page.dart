@@ -4,7 +4,6 @@ import 'package:sensor_modbus/data/models/calibration.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
 import 'package:sensor_modbus/data/sensor_hierarchy.dart';
 import 'package:sensor_modbus/shared/icons/sensor_icons.dart';
-import 'package:sensor_modbus/shared/widgets/chip_scroll_row.dart';
 
 // Tab Kalibrasi: hierarki Kategori -> Tipe -> Profil, field
 // kalibrasi register (hanya yang terverifikasi boleh ditulis),
@@ -12,6 +11,9 @@ import 'package:sensor_modbus/shared/widgets/chip_scroll_row.dart';
 class CalibrationPage extends StatefulWidget {
   final List<SensorProfile> profiles;
   final SensorProfile profile;
+  // Kategori/tipe dari bar subdomain di bawah navigation bar.
+  final String category;
+  final String type;
   final void Function(SensorProfile) onProfileChanged;
   final bool connected;
   final Future<List<int>> Function(CalibrationField) onReadField;
@@ -21,6 +23,8 @@ class CalibrationPage extends StatefulWidget {
     super.key,
     required this.profiles,
     required this.profile,
+    required this.category,
+    required this.type,
     required this.onProfileChanged,
     required this.connected,
     required this.onReadField,
@@ -32,8 +36,6 @@ class CalibrationPage extends StatefulWidget {
 }
 
 class _CalibrationPageState extends State<CalibrationPage> {
-  String _category = 'Tanah';
-  String? _type;
   final Map<String, List<int>> _currentValues = {};
   final Map<String, TextEditingController> _writeInputs = {};
   String _channel = 'PH';
@@ -45,13 +47,6 @@ class _CalibrationPageState extends State<CalibrationPage> {
   final _epsilon = TextEditingController(text: '30');
   String _soilType = 'MINERAL';
   String _message = '';
-
-  @override
-  void initState() {
-    super.initState();
-    _category = widget.profile.category;
-    _type = sensorTypeOf(widget.profile.name, widget.profile.category);
-  }
 
   @override
   void dispose() {
@@ -66,24 +61,6 @@ class _CalibrationPageState extends State<CalibrationPage> {
 
   TextEditingController _inputFor(CalibrationField field) =>
       _writeInputs.putIfAbsent(field.name, TextEditingController.new);
-
-  void _pickCategory(String category) {
-    final types = typesOf(widget.profiles, category);
-    setState(() {
-      _category = category;
-      _type = types.isEmpty ? null : types.first;
-    });
-    final profiles = _type == null
-        ? const <SensorProfile>[]
-        : profilesIn(widget.profiles, category, _type!);
-    if (profiles.isNotEmpty) widget.onProfileChanged(profiles.first);
-  }
-
-  void _pickType(String type) {
-    setState(() => _type = type);
-    final profiles = profilesIn(widget.profiles, _category, type);
-    if (profiles.isNotEmpty) widget.onProfileChanged(profiles.first);
-  }
 
   Future<void> _read(CalibrationField field) async {
     try {
@@ -201,59 +178,24 @@ class _CalibrationPageState extends State<CalibrationPage> {
   }
 
   Widget _hierarchyCard() {
-    final categories = categoriesOf(widget.profiles);
-    final types = typesOf(widget.profiles, _category);
-    final profiles = _type == null
-        ? const <SensorProfile>[]
-        : profilesIn(widget.profiles, _category, _type!);
+    final profiles = profilesIn(widget.profiles, widget.category, widget.type);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _cardTitle(SensorGlyph.catalog, 'Kategori sensor'),
-            const SizedBox(height: 10),
-            ChipScrollRow(
-              children: [
-                for (final category in categories)
-                  ChoiceChip(
-                    avatar: SensorIcon(
-                      glyphForCategory(category),
-                      size: 15,
-                      color: context.palette.accent,
-                    ),
-                    label: Text(category, style: const TextStyle(fontSize: 12)),
-                    selected: _category == category,
-                    selectedColor: context.palette.indicator,
-                    side: BorderSide(color: context.palette.border),
-                    onSelected: (_) => _pickCategory(category),
-                  ),
-              ],
+            _cardTitle(SensorGlyph.catalog, 'Profil sensor'),
+            const SizedBox(height: 6),
+            Text(
+              '${widget.category} › ${widget.type}',
+              style: TextStyle(fontSize: 12, color: context.palette.muted),
             ),
-            const SizedBox(height: 14),
-            _cardTitle(SensorGlyph.gauge, 'Tipe sensor'),
             const SizedBox(height: 10),
-            ChipScrollRow(
-              children: [
-                for (final type in types)
-                  ChoiceChip(
-                    avatar: SensorIcon(
-                      glyphForType(type),
-                      size: 15,
-                      color: context.palette.accent,
-                    ),
-                    label: Text(type, style: const TextStyle(fontSize: 12)),
-                    selected: _type == type,
-                    selectedColor: context.palette.indicator,
-                    side: BorderSide(color: context.palette.border),
-                    onSelected: (_) => _pickType(type),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 14),
             DropdownButtonFormField<SensorProfile>(
-              key: ValueKey('calib-${widget.profile.id}-$_category-$_type'),
+              key: ValueKey(
+                'calib-${widget.profile.id}-${widget.category}-${widget.type}',
+              ),
               initialValue: profiles.contains(widget.profile)
                   ? widget.profile
                   : (profiles.isEmpty ? null : profiles.first),

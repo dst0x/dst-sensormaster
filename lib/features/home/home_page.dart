@@ -15,6 +15,7 @@ import 'package:sensor_modbus/data/models/calibration.dart';
 import 'package:sensor_modbus/data/models/catalog_entry.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
 import 'package:sensor_modbus/data/sensor_assets.dart';
+import 'package:sensor_modbus/data/sensor_hierarchy.dart';
 import 'package:sensor_modbus/features/calibration/calibration_page.dart';
 import 'package:sensor_modbus/features/catalog/catalog_view.dart';
 import 'package:sensor_modbus/features/catalog/custom_profile_dialog.dart';
@@ -27,6 +28,7 @@ import 'package:sensor_modbus/features/home/parameter_grid.dart';
 import 'package:sensor_modbus/features/home/parameter_picker_panel.dart';
 import 'package:sensor_modbus/features/home/scan_page.dart';
 import 'package:sensor_modbus/shared/widgets/glass_nav_bar.dart';
+import 'package:sensor_modbus/shared/widgets/subdomain_bar.dart';
 
 // Setting auto-scan. Baud diurutkan dari yang paling sering dipakai
 // sensor di lapangan, jadi yang cocok ketemu lebih dulu.
@@ -77,6 +79,13 @@ class _HomePageState extends State<HomePage> {
 
   int _selectedTab = 0;
   SensorProfile _profile = builtinProfiles.first;
+  // Kategori/tipe satu state untuk Baca, Kalibrasi, dan Katalog;
+  // bar subdomain di bawah navigation bar yang mengubahnya.
+  String _category = builtinProfiles.first.category;
+  String _type = sensorTypeOf(
+    builtinProfiles.first.name,
+    builtinProfiles.first.category,
+  );
   final List<SensorProfile> _customProfiles = [];
   List<SensorProfile> _extractedProfiles = [];
   List<CatalogEntry> _catalogEntries = [];
@@ -239,6 +248,8 @@ class _HomePageState extends State<HomePage> {
   void _selectProfile(SensorProfile profile) {
     setState(() {
       _profile = profile;
+      _category = profile.category;
+      _type = sensorTypeOf(profile.name, profile.category);
       _slaveId = profile.defaultSlave;
       _serialSettings = SerialSettings(
         profile.defaultBaud,
@@ -248,6 +259,28 @@ class _HomePageState extends State<HomePage> {
       _readings.value = const {};
       _virtualSensor = SimulationTransport(profile);
     });
+  }
+
+  void _pickCategory(String category) {
+    final types = typesOf(_allProfiles, category);
+    if (types.isEmpty) return;
+    _pickTypeIn(category, types.first);
+  }
+
+  void _pickType(String type) => _pickTypeIn(_category, type);
+
+  void _pickTypeIn(String category, String type) {
+    final profiles = profilesIn(_allProfiles, category, type);
+    if (profiles.isEmpty) {
+      setState(() {
+        _category = category;
+        _type = type;
+      });
+      return;
+    }
+    // Profil pertama tipe itu jadi profil aktif; _selectProfile
+    // menyelaraskan kategori/tipe dengan profilnya.
+    _selectProfile(profiles.first);
   }
 
   Future<T> _onBus<T>(Future<T> Function() action) {
@@ -711,7 +744,11 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _readDetected(DetectedSensor detected) async {
     setState(() {
-      if (detected.profile != null) _profile = detected.profile!;
+      if (detected.profile != null) {
+        _profile = detected.profile!;
+        _category = _profile.category;
+        _type = sensorTypeOf(_profile.name, _profile.category);
+      }
       _slaveId = detected.slaveId;
       _serialSettings = detected.settings;
       _readings.value = const {};
@@ -870,6 +907,8 @@ class _HomePageState extends State<HomePage> {
       3 => CalibrationPage(
         profiles: _allProfiles,
         profile: _profile,
+        category: _category,
+        type: _type,
         onProfileChanged: _selectProfile,
         connected: _connected,
         onReadField: _readCalibrationField,
@@ -933,6 +972,16 @@ class _HomePageState extends State<HomePage> {
       body: Column(
         children: [
           if (wide) _topNavigation(context),
+          // Subdomain tepat di bawah navigation bar desktop, dan
+          // di bawah header HP; navbar glass HP tetap di bawah.
+          if (_selectedTab == 0 || _selectedTab == 3 || _selectedTab == 4)
+            SubdomainBar(
+              profiles: _allProfiles,
+              category: _category,
+              type: _type,
+              onCategoryChanged: _pickCategory,
+              onTypeChanged: _pickType,
+            ),
           Expanded(child: page),
         ],
       ),
@@ -965,6 +1014,8 @@ class _HomePageState extends State<HomePage> {
     return ConnectionCard(
       profiles: _allProfiles,
       profile: _profile,
+      category: _category,
+      type: _type,
       onProfileChanged: _selectProfile,
       simulation: _simulation,
       onSimulationChanged: _connected
@@ -1228,11 +1279,12 @@ class _HomePageState extends State<HomePage> {
       entries: _catalogEntries,
       totalFiles: _catalogTotalFiles,
       profiles: _allProfiles,
-      onUseProfile: (profile) => setState(() {
-        _profile = profile;
-        _virtualSensor = SimulationTransport(profile);
-        _selectedTab = 0;
-      }),
+      category: _category,
+      type: _type,
+      onUseProfile: (profile) {
+        _selectProfile(profile);
+        setState(() => _selectedTab = 0);
+      },
       onAddCustom: (profile) => setState(() {
         _customProfiles.add(profile);
         _allProfilesCache = null;
@@ -1249,10 +1301,9 @@ class _HomePageState extends State<HomePage> {
         setState(() {
           _customProfiles.add(profile);
           _allProfilesCache = null;
-          _profile = profile;
-          _virtualSensor = SimulationTransport(profile);
           _selectedTab = 0;
         });
+        _selectProfile(profile);
         _showMessage('Profil "${profile.name}" disimpan dan dipilih.');
       },
     );

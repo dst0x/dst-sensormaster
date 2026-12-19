@@ -16,6 +16,8 @@ void main() {
           body: CalibrationPage(
             profiles: builtinProfiles,
             profile: builtinProfiles.first,
+            category: builtinProfiles.first.category,
+            type: 'Soil moisture/EC',
             onProfileChanged: (_) {},
             connected: true,
             onReadField: (_) async => [0],
@@ -25,7 +27,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Kategori sensor'), findsOneWidget);
+    expect(find.text('Profil sensor'), findsOneWidget);
     expect(find.textContaining('Kurva tanah MEC10'), findsOneWidget);
     await expectLater(
       find.byType(CalibrationPage),

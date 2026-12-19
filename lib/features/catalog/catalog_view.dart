@@ -7,12 +7,15 @@ import 'package:sensor_modbus/data/models/sensor_profile.dart';
 import 'package:sensor_modbus/data/sensor_hierarchy.dart';
 import 'package:sensor_modbus/features/catalog/custom_profile_dialog.dart';
 import 'package:sensor_modbus/shared/icons/sensor_icons.dart';
-import 'package:sensor_modbus/shared/widgets/chip_scroll_row.dart';
 
 class CatalogView extends StatefulWidget {
   final List<CatalogEntry> entries;
   final int totalFiles;
   final List<SensorProfile> profiles;
+  // Kategori/tipe dari bar subdomain di bawah navigation bar;
+  // katalog tersaring mengikuti pilihan itu.
+  final String category;
+  final String type;
   final void Function(SensorProfile) onUseProfile;
   final void Function(SensorProfile) onAddCustom;
   final void Function(CatalogEntry) onCompleteEntry;
@@ -22,6 +25,8 @@ class CatalogView extends StatefulWidget {
     required this.entries,
     required this.totalFiles,
     required this.profiles,
+    required this.category,
+    required this.type,
     required this.onUseProfile,
     required this.onAddCustom,
     required this.onCompleteEntry,
@@ -33,12 +38,9 @@ class CatalogView extends StatefulWidget {
 
 class _CatalogViewState extends State<CatalogView> {
   String _searchText = '';
-  String _selectedCategory = 'Semua';
-  String _selectedType = 'Semua tipe';
   bool _sensorsOnly = true;
   Timer? _searchDebounce;
   List<CatalogEntry>? _visibleCache;
-  List<String>? _categoriesCache;
 
   @override
   void dispose() {
@@ -55,12 +57,8 @@ class _CatalogViewState extends State<CatalogView> {
     final visible = widget.entries
         .where((entry) {
           if (_sensorsOnly && !entry.isSensor) return false;
-          if (_selectedCategory != 'Semua' &&
-              entry.category != _selectedCategory) {
-            return false;
-          }
-          if (_selectedType != 'Semua tipe' &&
-              sensorTypeOf(entry.name, entry.category) != _selectedType) {
+          if (!_entryInCategory(entry)) return false;
+          if (sensorTypeOf(entry.name, entry.category) != widget.type) {
             return false;
           }
           return query.isEmpty || entry.searchText.contains(query);
@@ -69,10 +67,30 @@ class _CatalogViewState extends State<CatalogView> {
     return _visibleCache = visible;
   }
 
-  List<String> get _categories => _categoriesCache ??= [
-    'Semua',
-    ...{for (final entry in widget.entries) entry.category},
-  ];
+  // Nama kategori katalog Drive lebih panjang dari kategori
+  // profil (mis. 'Cuaca / AWS'); petakan ke kategori profil.
+  bool _entryInCategory(CatalogEntry entry) {
+    const prefixes = {
+      'Cuaca': 'Cuaca',
+      'Tanah': 'Tanah',
+      'Kualitas Air': 'Kualitas Air',
+      'Level Air': 'Level Air',
+      'Gas/Udara': 'Gas',
+      'Flow': 'Flow',
+    };
+    final prefix = prefixes[widget.category] ?? widget.category;
+    return entry.category.startsWith(prefix);
+  }
+
+  @override
+  void didUpdateWidget(CatalogView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.category != widget.category ||
+        oldWidget.type != widget.type ||
+        oldWidget.entries != widget.entries) {
+      _visibleCache = null;
+    }
+  }
 
   void _refilter(VoidCallback change) {
     setState(() {
@@ -165,7 +183,6 @@ class _CatalogViewState extends State<CatalogView> {
   }
 
   Widget _catalogSearchCard(int visibleCount) {
-    final categories = _categories;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -215,57 +232,30 @@ class _CatalogViewState extends State<CatalogView> {
               },
             ),
             const SizedBox(height: 10),
-            ChipScrollRow(
+            Row(
               children: [
-                for (final category in categories)
-                  ChoiceChip(
-                    label: Text(category, style: const TextStyle(fontSize: 12)),
-                    selected: _selectedCategory == category,
-                    selectedColor: context.palette.indicator,
-                    side: BorderSide(color: context.palette.border),
-                    onSelected: (_) => _refilter(() {
-                      _selectedCategory = category;
-                      _selectedType = 'Semua tipe';
-                    }),
-                  ),
                 FilterChip(
                   label: const Text(
                     'Hanya sensor',
-                    style: const TextStyle(fontSize: 12),
+                    style: TextStyle(fontSize: 12),
                   ),
                   selected: _sensorsOnly,
                   selectedColor: context.palette.indicator,
                   side: BorderSide(color: context.palette.border),
                   onSelected: (value) => _refilter(() => _sensorsOnly = value),
                 ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            ChipScrollRow(
-              children: [
-                for (final type in [
-                  'Semua tipe',
-                  ...{
-                    for (final entry in widget.entries)
-                      if (_selectedCategory == 'Semua' ||
-                          entry.category == _selectedCategory)
-                        sensorTypeOf(entry.name, entry.category),
-                  }.toList()..sort(),
-                ])
-                  ChoiceChip(
-                    avatar: type == 'Semua tipe'
-                        ? null
-                        : SensorIcon(
-                            glyphForType(type),
-                            size: 15,
-                            color: context.palette.accent,
-                          ),
-                    label: Text(type, style: const TextStyle(fontSize: 12)),
-                    selected: _selectedType == type,
-                    selectedColor: context.palette.indicator,
-                    side: BorderSide(color: context.palette.border),
-                    onSelected: (_) => _refilter(() => _selectedType = type),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    '${widget.category} › ${widget.type}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: context.palette.muted,
+                    ),
                   ),
+                ),
               ],
             ),
             const SizedBox(height: 10),

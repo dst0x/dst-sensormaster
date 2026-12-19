@@ -5,8 +5,6 @@ import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/core/transport/serial_transport.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
 import 'package:sensor_modbus/data/sensor_hierarchy.dart';
-import 'package:sensor_modbus/shared/icons/sensor_icons.dart';
-import 'package:sensor_modbus/shared/widgets/chip_scroll_row.dart';
 import 'package:sensor_modbus/shared/widgets/serial_setting_fields.dart';
 
 // Pilihan profil, port, dan setting serial sebelum menghubungkan.
@@ -15,6 +13,10 @@ import 'package:sensor_modbus/shared/widgets/serial_setting_fields.dart';
 class ConnectionCard extends StatefulWidget {
   final List<SensorProfile> profiles;
   final SensorProfile profile;
+  // Kategori/tipe dari bar subdomain di bawah navigation bar;
+  // dropdown profil hanya berisi profil tipe itu.
+  final String category;
+  final String type;
   final void Function(SensorProfile) onProfileChanged;
   final bool simulation;
   final void Function(bool)? onSimulationChanged;
@@ -35,6 +37,8 @@ class ConnectionCard extends StatefulWidget {
     super.key,
     required this.profiles,
     required this.profile,
+    required this.category,
+    required this.type,
     required this.onProfileChanged,
     required this.simulation,
     required this.onSimulationChanged,
@@ -60,16 +64,13 @@ class _ConnectionCardState extends State<ConnectionCard> {
   // Item dropdown 173 profil dibangun sekali, bukan tiap rebuild.
   String? _slaveIdError;
   bool _noteExpanded = false;
-  String? _category;
-  String? _type;
   List<DropdownMenuItem<SensorProfile>>? _profileItems;
   List<SensorProfile>? _profileItemsSource;
 
-  String get _activeCategory => _category ?? widget.profile.category;
-  String get _activeType =>
-      _type ?? sensorTypeOf(widget.profile.name, widget.profile.category);
-  List<SensorProfile> get _filteredProfiles =>
-      profilesIn(widget.profiles, _activeCategory, _activeType);
+  List<SensorProfile> get _filteredProfiles {
+    final filtered = profilesIn(widget.profiles, widget.category, widget.type);
+    return filtered.isEmpty ? [widget.profile] : filtered;
+  }
 
   List<DropdownMenuItem<SensorProfile>> get _items {
     final filtered = _filteredProfiles;
@@ -131,69 +132,9 @@ class _ConnectionCardState extends State<ConnectionCard> {
               ],
             ),
             const SizedBox(height: 8),
-            ChipScrollRow(
-              children: [
-                for (final category in categoriesOf(widget.profiles))
-                  ChoiceChip(
-                    visualDensity: VisualDensity.compact,
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    avatar: SensorIcon(
-                      glyphForCategory(category),
-                      size: 14,
-                      color: context.palette.accent,
-                    ),
-                    label: Text(category, style: const TextStyle(fontSize: 11)),
-                    selected: _activeCategory == category,
-                    selectedColor: context.palette.indicator,
-                    side: BorderSide(color: context.palette.border),
-                    onSelected: (_) {
-                      final types = typesOf(widget.profiles, category);
-                      setState(() {
-                        _category = category;
-                        _type = types.isEmpty ? null : types.first;
-                        _profileItemsSource = null;
-                      });
-                      final first = _filteredProfiles;
-                      if (first.isNotEmpty) {
-                        widget.onProfileChanged(first.first);
-                      }
-                    },
-                  ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            ChipScrollRow(
-              children: [
-                for (final type in typesOf(widget.profiles, _activeCategory))
-                  ChoiceChip(
-                    visualDensity: VisualDensity.compact,
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    avatar: SensorIcon(
-                      glyphForType(type),
-                      size: 14,
-                      color: context.palette.accent,
-                    ),
-                    label: Text(type, style: const TextStyle(fontSize: 11)),
-                    selected: _activeType == type,
-                    selectedColor: context.palette.indicator,
-                    side: BorderSide(color: context.palette.border),
-                    onSelected: (_) {
-                      setState(() {
-                        _type = type;
-                        _profileItemsSource = null;
-                      });
-                      final first = _filteredProfiles;
-                      if (first.isNotEmpty) {
-                        widget.onProfileChanged(first.first);
-                      }
-                    },
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
             DropdownButtonFormField<SensorProfile>(
               key: ValueKey(
-                'profile-$_activeCategory-$_activeType-${widget.profile.id}',
+                'profile-${widget.category}-${widget.type}-${widget.profile.id}',
               ),
               initialValue: _filteredProfiles.contains(widget.profile)
                   ? widget.profile
