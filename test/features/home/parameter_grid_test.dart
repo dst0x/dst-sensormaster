@@ -8,7 +8,7 @@ import 'package:sensor_modbus/features/home/parameter_grid.dart';
 void main() {
   const profile = SensorProfile(
     id: 'soil',
-    name: 'Soil 3-in-1',
+    name: 'Soil MEC10 6-in-1',
     category: 'Tanah',
     parameters: [
       SensorParameter(
@@ -60,7 +60,7 @@ void main() {
           ),
         ),
       );
-      expect(find.text('Soil 3-in-1'), findsOneWidget);
+      expect(find.text('MEC10'), findsOneWidget);
       expect(find.text('Terhubung'), findsWidgets);
       expect(find.text('34.2'), findsOneWidget);
       expect(find.text('REG 0x0000 · ×0.1'), findsOneWidget);

@@ -99,7 +99,7 @@ class _ConfigCardState extends State<ConfigCard> {
                   'Konfigurasi',
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
-                    fontSize: 15,
+                    fontSize: 14,
                     color: palette.ink,
                   ),
                 ),
@@ -110,7 +110,7 @@ class _ConfigCardState extends State<ConfigCard> {
               widget.compact
                   ? 'Tulis slave/baud/parity/stop bit via FC06. '
                         'Register belum terverifikasi minta konfirmasi.'
-                  : 'Profil ${widget.profile.name}. '
+                  : 'Profil ${widget.profile.displayName}. '
                         '${widget.profile.verify.label}. '
                         'Perubahan ditulis via Modbus FC06 ke register '
                         'konfigurasi profil; bila register belum '
@@ -120,7 +120,7 @@ class _ConfigCardState extends State<ConfigCard> {
                 color: palette.muted,
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 10),
             // Dua kolom mengikuti lebar panel; di kolom desktop yang
             // sempit formulir tidak jadi satu deret panjang.
             LayoutBuilder(
@@ -191,7 +191,7 @@ class _ConfigCardState extends State<ConfigCard> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 10),
                     Wrap(
                       spacing: 10,
                       runSpacing: 10,
@@ -261,7 +261,7 @@ class ConfigForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 110),
+      padding: const EdgeInsets.fromLTRB(13, 13, 13, 110),
       children: [
         ConfigCard(
           profile: profile,

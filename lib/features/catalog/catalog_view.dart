@@ -107,15 +107,15 @@ class _CatalogViewState extends State<CatalogView> {
     return CustomScrollView(
       slivers: [
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          padding: const EdgeInsets.fromLTRB(13, 13, 13, 0),
           sliver: SliverToBoxAdapter(child: _readyProfilesCard()),
         ),
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+          padding: const EdgeInsets.fromLTRB(13, 13, 13, 12),
           sliver: SliverToBoxAdapter(child: _catalogSearchCard(visible.length)),
         ),
         SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 13),
           sliver: SliverList.builder(
             itemCount: visible.length,
             itemBuilder: (context, index) => _entryTile(visible[index]),
@@ -129,7 +129,7 @@ class _CatalogViewState extends State<CatalogView> {
   Widget _readyProfilesCard() {
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(13),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -137,7 +137,7 @@ class _CatalogViewState extends State<CatalogView> {
               'Profil siap baca (register terekstrak datasheet)',
               style: TextStyle(
                 fontWeight: FontWeight.w700,
-                fontSize: 16,
+                fontSize: 14.5,
                 color: context.palette.ink,
               ),
             ),
@@ -154,7 +154,7 @@ class _CatalogViewState extends State<CatalogView> {
                   final profile = widget.profiles[index];
                   return ActionChip(
                     label: Text(
-                      profile.name,
+                      profile.displayName,
                       style: const TextStyle(fontSize: 12),
                     ),
                     backgroundColor: context.palette.indicator,
@@ -185,7 +185,7 @@ class _CatalogViewState extends State<CatalogView> {
   Widget _catalogSearchCard(int visibleCount) {
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(13),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -194,7 +194,7 @@ class _CatalogViewState extends State<CatalogView> {
               '${widget.entries.length} entri setelah duplikat digabung)',
               style: TextStyle(
                 fontWeight: FontWeight.w700,
-                fontSize: 16,
+                fontSize: 14.5,
                 color: context.palette.ink,
               ),
             ),
@@ -281,6 +281,9 @@ class _CatalogViewState extends State<CatalogView> {
       if (entry.files.length > 1)
         '${entry.files.length} file (duplikat digabung)',
     ].join(' · ');
+    final subtitle = shortSensorName(entry.name) == entry.name
+        ? details
+        : '${entry.name} · $details';
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
@@ -290,10 +293,10 @@ class _CatalogViewState extends State<CatalogView> {
           color: context.palette.accent,
         ),
         title: Text(
-          entry.name,
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+          shortSensorName(entry.name),
+          style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
         ),
-        subtitle: Text(details, style: const TextStyle(fontSize: 12)),
+        subtitle: Text(subtitle, style: const TextStyle(fontSize: 12)),
         trailing: entry.isSensor
             ? TextButton(
                 onPressed: () => widget.onCompleteEntry(entry),

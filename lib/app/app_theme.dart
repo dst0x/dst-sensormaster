@@ -115,17 +115,34 @@ ThemeData sensorTheme(Brightness brightness) {
       brightness: brightness,
       surface: palette.surface,
     ),
+    // Desain 16 Ringkas Elegan: tipe lebih kecil dan rapat untuk
+    // layar desktop, tetap bernapas dan mudah dibaca di HP.
+    visualDensity: VisualDensity.compact,
     textTheme: TextTheme(
-      headlineSmall: TextStyle(color: palette.ink, fontWeight: FontWeight.w700),
-      titleMedium: TextStyle(color: palette.ink, fontWeight: FontWeight.w600),
-      bodyMedium: TextStyle(color: palette.ink),
-      bodySmall: TextStyle(color: palette.muted),
+      headlineSmall: TextStyle(
+        color: palette.ink,
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+      ),
+      titleMedium: TextStyle(
+        color: palette.ink,
+        fontSize: 14.5,
+        fontWeight: FontWeight.w600,
+      ),
+      titleSmall: TextStyle(
+        color: palette.ink,
+        fontSize: 13.5,
+        fontWeight: FontWeight.w600,
+      ),
+      bodyMedium: TextStyle(color: palette.ink, fontSize: 13.5),
+      bodySmall: TextStyle(color: palette.muted, fontSize: 12),
+      labelLarge: TextStyle(color: palette.ink, fontSize: 13),
     ),
     cardTheme: CardThemeData(
       color: palette.surface,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: palette.border),
       ),
     ),
@@ -133,7 +150,7 @@ ThemeData sensorTheme(Brightness brightness) {
       filled: true,
       fillColor: palette.surface,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(color: palette.border),
       ),
       enabledBorder: OutlineInputBorder(
@@ -155,7 +172,12 @@ ThemeData sensorTheme(Brightness brightness) {
     chipTheme: ChipThemeData(
       backgroundColor: palette.surfaceMuted,
       side: BorderSide(color: palette.border),
-      labelStyle: TextStyle(color: palette.ink, fontSize: 12),
+      labelStyle: TextStyle(color: palette.ink, fontSize: 11.5),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+    ),
+    listTileTheme: const ListTileThemeData(
+      dense: true,
+      contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 2),
     ),
     dialogTheme: DialogThemeData(backgroundColor: palette.surface),
     popupMenuTheme: PopupMenuThemeData(color: palette.surface),

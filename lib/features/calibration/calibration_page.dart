@@ -181,7 +181,7 @@ class _CalibrationPageState extends State<CalibrationPage> {
     final profiles = profilesIn(widget.profiles, widget.category, widget.type);
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(13),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -206,7 +206,7 @@ class _CalibrationPageState extends State<CalibrationPage> {
                   DropdownMenuItem(
                     value: profile,
                     child: Text(
-                      profile.name,
+                      profile.displayName,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 13),
                     ),
@@ -237,11 +237,14 @@ class _CalibrationPageState extends State<CalibrationPage> {
     final fields = calibrationFieldsFor(widget.profile);
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(13),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _cardTitle(SensorGlyph.target, 'Kalibrasi ${widget.profile.name}'),
+            _cardTitle(
+              SensorGlyph.target,
+              'Kalibrasi ${widget.profile.displayName}',
+            ),
             const SizedBox(height: 6),
             Text(
               widget.connected
@@ -262,7 +265,7 @@ class _CalibrationPageState extends State<CalibrationPage> {
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   border: Border.all(color: context.palette.border),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -385,7 +388,7 @@ class _CalibrationPageState extends State<CalibrationPage> {
     );
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(13),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

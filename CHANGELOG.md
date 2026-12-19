@@ -16,6 +16,10 @@ Format mengikuti Keep a Changelog; versi mengikuti pubspec.
   dan parameter.
 
 ### Diubah
+- Desain 16 Ringkas Elegan diterapkan ke semua tab: tipe lebih
+  kecil, radius dan padding lebih ramping, tetap lega. Nama
+  profil yang ditampilkan cukup tipe singkatnya saja, mis.
+  MEC10 dan RK330-01, bukan nama panjang datasheet.
 - Ikon tema di header langsung berganti terang/gelap saat
   ditekan, tanpa menu pilihan Terang/Gelap/Sistem.
 - Subdomain kategori/tipe sensor pindah ke bar di bawah

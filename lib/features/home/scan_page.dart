@@ -29,11 +29,11 @@ class ScanPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 110),
+      padding: const EdgeInsets.fromLTRB(13, 13, 13, 110),
       children: [
         Card(
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(13),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -41,7 +41,7 @@ class ScanPage extends StatelessWidget {
                   'Auto-scan sensor',
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
-                    fontSize: 16,
+                    fontSize: 14.5,
                     color: context.palette.ink,
                   ),
                 ),
@@ -52,7 +52,7 @@ class ScanPage extends StatelessWidget {
                   '${simulationNote ?? ''}.',
                   style: TextStyle(fontSize: 13, color: context.palette.muted),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 10),
                 Row(
                   children: [
                     FilledButton.icon(
@@ -85,7 +85,7 @@ class ScanPage extends StatelessWidget {
                     ),
                   ),
                 ],
-                const SizedBox(height: 14),
+                const SizedBox(height: 10),
                 ...scanMessages.map(
                   (message) => _scanMessageTile(context, message),
                 ),
@@ -93,7 +93,7 @@ class ScanPage extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 11),
         connectionCard,
       ],
     );

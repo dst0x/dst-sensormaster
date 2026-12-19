@@ -110,7 +110,7 @@ class DetectedSensorsCard extends StatelessWidget {
         color: context.palette.accent,
       ),
       title: Text(
-        profile?.name ?? 'Perangkat Modbus (profil belum cocok)',
+        profile?.displayName ?? 'Perangkat Modbus (profil belum cocok)',
         style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
       ),
       subtitle: Text(

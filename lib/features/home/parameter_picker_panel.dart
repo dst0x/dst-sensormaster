@@ -26,10 +26,10 @@ class ParameterPickerPanel extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: palette.surface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: palette.border),
       ),
-      padding: const EdgeInsets.fromLTRB(14, 13, 14, 8),
+      padding: const EdgeInsets.fromLTRB(12, 11, 12, 7),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

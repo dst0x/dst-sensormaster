@@ -329,7 +329,7 @@ class _HomePageState extends State<HomePage> {
         _connected = true;
         _statusText = _simulation
             ? 'Terhubung ke sensor virtual '
-                  '(${_profile.name}, slave $_slaveId, '
+                  '(${_profile.displayName}, slave $_slaveId, '
                   '${_serialSettings.label}).'
             : 'Terhubung ke $_selectedPort, slave $_slaveId, '
                   '${_serialSettings.label}.';
@@ -447,7 +447,7 @@ class _HomePageState extends State<HomePage> {
       }
       _lastReadAt.value = DateTime.now();
       final status =
-          'Membaca ${_profile.name}, slave $_slaveId, '
+          'Membaca ${_profile.displayName}, slave $_slaveId, '
           '${_serialSettings.label}${_simulation ? ' (simulasi)' : ''}.';
       // Status sama tiap polling; setState hanya bila berubah.
       if (status != _statusText && mounted) {
@@ -574,7 +574,7 @@ class _HomePageState extends State<HomePage> {
               if (mergeDetected(_detectedSensors, resolved)) {
                 _scanMessages.add(
                   'Ditemukan: slave $slaveId, ${resolved.settings.label}'
-                  '${resolved.profile != null ? ' — ${resolved.profile!.name}' : ' — profil belum cocok, pilih manual'}',
+                  '${resolved.profile != null ? ' — ${resolved.profile!.displayName}' : ' — profil belum cocok, pilih manual'}',
                 );
               }
             });
@@ -747,7 +747,7 @@ class _HomePageState extends State<HomePage> {
       if (detected.profile != null) {
         _profile = detected.profile!;
         _category = _profile.category;
-        _type = sensorTypeOf(_profile.name, _profile.category);
+        _type = sensorTypeOf(_profile.displayName, _profile.category);
       }
       _slaveId = detected.slaveId;
       _serialSettings = detected.settings;
@@ -798,7 +798,7 @@ class _HomePageState extends State<HomePage> {
       builder: (dialogContext) => AlertDialog(
         title: const Text('Register belum terverifikasi'),
         content: Text(
-          'Register konfigurasi $label untuk ${_profile.name} belum '
+          'Register konfigurasi $label untuk ${_profile.displayName} belum '
           'terverifikasi dari datasheet. Menulis ke register yang salah '
           'bisa mengubah perilaku sensor. Lanjutkan dengan register '
           'tebakan umum 0x0100?',
@@ -890,7 +890,7 @@ class _HomePageState extends State<HomePage> {
     // ikut dibangun saat pengguna di tab Pantau.
     final page = switch (_selectedTab) {
       1 => ScanPage(
-        profileName: _profile.name,
+        profileName: _profile.displayName,
         simulationNote: _simulation
             ? ' (mode simulasi: sensor virtual slave '
                   '${_virtualSensor?.slaveId ?? _profile.defaultSlave}, '
@@ -930,7 +930,10 @@ class _HomePageState extends State<HomePage> {
           children: [
             const Text(
               'Sensor Modbus Mertani',
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 15.5,
+              ),
             ),
             Text(
               titles[_selectedTab],
@@ -1059,7 +1062,7 @@ class _HomePageState extends State<HomePage> {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       decoration: BoxDecoration(
         color: palette.surface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: palette.border),
       ),
       child: Row(
@@ -1231,7 +1234,7 @@ class _HomePageState extends State<HomePage> {
             _detectedCard(),
             const SizedBox(height: 12),
             _connectionCard(),
-            const SizedBox(height: 18),
+            const SizedBox(height: 12),
             _mainParameterGrid(),
             const SizedBox(height: 12),
             _parameterPicker(),

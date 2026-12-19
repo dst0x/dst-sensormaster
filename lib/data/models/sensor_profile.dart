@@ -84,6 +84,47 @@ class CommunicationRegisters {
   });
 }
 
+// Nama tampilan profil cukup tipe/model singkatnya saja, mis.
+// MEC10 dan RK330-01, bukan nama panjang datasheet. Nama penuh
+// tetap tersimpan di [SensorProfile.name] untuk detail katalog.
+String shortSensorName(String name, {String sku = ''}) {
+  if (sku.toUpperCase().contains('MEC10')) return 'MEC10';
+  const generic = {
+    'RS485',
+    'RS232',
+    'PM2.5',
+    'PM10',
+    'CO2',
+    '6-IN-1',
+    '5/6-IN-1',
+  };
+  for (final raw in name.split(RegExp(r'[\s/]+'))) {
+    final token = raw.replaceAll(RegExp(r'\([^)]*\)'), '').trim();
+    if (token.isEmpty) continue;
+    final upper = token.toUpperCase();
+    if (generic.contains(upper)) continue;
+    final hasDigit = upper.contains(RegExp(r'\d'));
+    final hasLetter = upper.contains(RegExp(r'[A-Z]'));
+    // Kode model: campuran huruf+angka (RK330-01, BGT-W87XM1,
+    // WS-601) atau kode berstrip huruf semua (CWT-SWD-A).
+    if (hasLetter &&
+        (hasDigit || RegExp(r'^[A-Z]+(-[A-Z]+)+$').hasMatch(upper)) &&
+        RegExp(r'^[A-Z0-9][A-Z0-9.\-]*$').hasMatch(upper) &&
+        upper.length >= 3) {
+      return upper;
+    }
+  }
+  // Tanpa kode model (mis. seri Desun): ambil kata bermakna
+  // pertama setelah merek, cukup dua kata.
+  const drop = {'sensor', 'online', 'digital', 'instruction', 'protokol'};
+  final words = name
+      .replaceAll(RegExp(r'\([^)]*\)'), '')
+      .split(RegExp(r'[\s/]+'))
+      .where((w) => w.isNotEmpty && !drop.contains(w.toLowerCase()))
+      .toList();
+  return words.take(2).join(' ');
+}
+
 class SensorProfile {
   final String id;
   final String name;
@@ -99,6 +140,8 @@ class SensorProfile {
   final VerifyStatus verify;
   final String note;
   final bool custom;
+
+  String get displayName => shortSensorName(name, sku: sku);
   const SensorProfile({
     required this.id,
     required this.name,

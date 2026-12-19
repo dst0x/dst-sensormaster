@@ -24,7 +24,7 @@ class FrameLogCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: palette.surface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: palette.border),
       ),
       padding: const EdgeInsets.fromLTRB(13, 11, 13, 11),

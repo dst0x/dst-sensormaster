@@ -147,11 +147,11 @@ class _ParameterGridState extends State<ParameterGrid> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                widget.profile.name,
+                widget.profile.displayName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 14.5,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.2,
                   color: palette.ink,
@@ -254,7 +254,7 @@ class _ParameterGridState extends State<ParameterGrid> {
         final tileWidth = (constraints.maxWidth - (columns - 1) * 9) / columns;
         // Di desktop tile dibatasi tingginya; mengikuti lebar
         // kolom membuatnya besar dan kosong.
-        final tileHeight = math.min(tileWidth / 1.7, 102.0);
+        final tileHeight = math.min(tileWidth / 1.7, 100.0);
         return Wrap(
           spacing: 9,
           runSpacing: 9,
@@ -271,7 +271,7 @@ class _ParameterGridState extends State<ParameterGrid> {
     final palette = context.palette;
     return BoxDecoration(
       color: primary ? palette.indicator : palette.surface,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(12),
       border: Border.all(
         color: primary
             ? palette.accent.withValues(alpha: 0.45)
@@ -308,7 +308,7 @@ class _ParameterGridState extends State<ParameterGrid> {
         .toUpperCase();
     return Container(
       decoration: _tileDecoration(context, primary: primary),
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 9),
+      padding: const EdgeInsets.fromLTRB(11, 8, 11, 7),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -336,7 +336,7 @@ class _ParameterGridState extends State<ParameterGrid> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 20,
+                    fontSize: 19,
                     fontWeight: FontWeight.w600,
                     fontFamily: 'monospace',
                     letterSpacing: -0.5,
@@ -391,7 +391,7 @@ class _ParameterGridState extends State<ParameterGrid> {
     final palette = context.palette;
     return Container(
       decoration: _tileDecoration(context),
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 9),
+      padding: const EdgeInsets.fromLTRB(11, 8, 11, 7),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -472,7 +472,7 @@ class _ParameterGridState extends State<ParameterGrid> {
     if (onTap == null) return content;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(12),
       child: content,
     );
   }
@@ -485,7 +485,7 @@ class _ParameterGridState extends State<ParameterGrid> {
       trailing: Text(
         _registerRange,
         style: TextStyle(
-          fontSize: 15,
+          fontSize: 14,
           fontWeight: FontWeight.w600,
           fontFamily: 'monospace',
           color: context.palette.ink,

@@ -80,12 +80,7 @@ class _ConnectionCardState extends State<ConnectionCard> {
         for (final candidate in filtered)
           DropdownMenuItem(
             value: candidate,
-            child: Text(
-              candidate.sku.isEmpty
-                  ? candidate.name
-                  : '${candidate.name} · ${candidate.sku}',
-              overflow: TextOverflow.ellipsis,
-            ),
+            child: Text(candidate.displayName, overflow: TextOverflow.ellipsis),
           ),
       ];
     }
@@ -103,7 +98,7 @@ class _ConnectionCardState extends State<ConnectionCard> {
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
