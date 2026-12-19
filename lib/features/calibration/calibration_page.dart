@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/data/models/calibration.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
-import 'package:sensor_modbus/data/sensor_hierarchy.dart';
 import 'package:sensor_modbus/shared/icons/sensor_icons.dart';
+import 'package:sensor_modbus/shared/widgets/profile_dropdown.dart';
 
 // Tab Kalibrasi: hierarki Kategori -> Tipe -> Profil, field
 // kalibrasi register (hanya yang terverifikasi boleh ditulis),
@@ -178,7 +178,6 @@ class _CalibrationPageState extends State<CalibrationPage> {
   }
 
   Widget _hierarchyCard() {
-    final profiles = profilesIn(widget.profiles, widget.category, widget.type);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(13),
@@ -192,29 +191,11 @@ class _CalibrationPageState extends State<CalibrationPage> {
               style: TextStyle(fontSize: 12, color: context.palette.muted),
             ),
             const SizedBox(height: 10),
-            DropdownButtonFormField<SensorProfile>(
-              key: ValueKey(
-                'calib-${widget.profile.id}-${widget.category}-${widget.type}',
-              ),
-              initialValue: profiles.contains(widget.profile)
-                  ? widget.profile
-                  : (profiles.isEmpty ? null : profiles.first),
-              isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Profil'),
-              items: [
-                for (final profile in profiles)
-                  DropdownMenuItem(
-                    value: profile,
-                    child: Text(
-                      profile.displayName,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 13),
-                    ),
-                  ),
-              ],
-              onChanged: (selected) {
-                if (selected != null) widget.onProfileChanged(selected);
-              },
+            ProfileDropdown(
+              profiles: widget.profiles,
+              selected: widget.profile,
+              label: 'Profil',
+              onChanged: widget.onProfileChanged,
             ),
           ],
         ),

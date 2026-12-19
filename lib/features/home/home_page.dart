@@ -1017,8 +1017,6 @@ class _HomePageState extends State<HomePage> {
     return ConnectionCard(
       profiles: _allProfiles,
       profile: _profile,
-      category: _category,
-      type: _type,
       onProfileChanged: _selectProfile,
       simulation: _simulation,
       onSimulationChanged: _connected

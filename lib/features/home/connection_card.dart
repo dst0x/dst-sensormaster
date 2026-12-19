@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/core/transport/serial_transport.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
-import 'package:sensor_modbus/data/sensor_hierarchy.dart';
+import 'package:sensor_modbus/shared/widgets/profile_dropdown.dart';
 import 'package:sensor_modbus/shared/widgets/serial_setting_fields.dart';
 
 // Pilihan profil, port, dan setting serial sebelum menghubungkan.
@@ -13,10 +13,8 @@ import 'package:sensor_modbus/shared/widgets/serial_setting_fields.dart';
 class ConnectionCard extends StatefulWidget {
   final List<SensorProfile> profiles;
   final SensorProfile profile;
-  // Kategori/tipe dari bar subdomain di bawah navigation bar;
-  // dropdown profil hanya berisi profil tipe itu.
-  final String category;
-  final String type;
+  // Dropdown mencari ke semua profil; memilih profil menyelaraskan
+  // kategori/tipe di bar subdomain lewat onProfileChanged.
   final void Function(SensorProfile) onProfileChanged;
   final bool simulation;
   final void Function(bool)? onSimulationChanged;
@@ -37,8 +35,6 @@ class ConnectionCard extends StatefulWidget {
     super.key,
     required this.profiles,
     required this.profile,
-    required this.category,
-    required this.type,
     required this.onProfileChanged,
     required this.simulation,
     required this.onSimulationChanged,
@@ -61,31 +57,8 @@ class ConnectionCard extends StatefulWidget {
 }
 
 class _ConnectionCardState extends State<ConnectionCard> {
-  // Item dropdown 173 profil dibangun sekali, bukan tiap rebuild.
   String? _slaveIdError;
   bool _noteExpanded = false;
-  List<DropdownMenuItem<SensorProfile>>? _profileItems;
-  List<SensorProfile>? _profileItemsSource;
-
-  List<SensorProfile> get _filteredProfiles {
-    final filtered = profilesIn(widget.profiles, widget.category, widget.type);
-    return filtered.isEmpty ? [widget.profile] : filtered;
-  }
-
-  List<DropdownMenuItem<SensorProfile>> get _items {
-    final filtered = _filteredProfiles;
-    if (!identical(_profileItemsSource, filtered)) {
-      _profileItemsSource = filtered;
-      _profileItems = [
-        for (final candidate in filtered)
-          DropdownMenuItem(
-            value: candidate,
-            child: Text(candidate.displayName, overflow: TextOverflow.ellipsis),
-          ),
-      ];
-    }
-    return _profileItems!;
-  }
 
   @override
   void didUpdateWidget(ConnectionCard oldWidget) {
@@ -127,21 +100,11 @@ class _ConnectionCardState extends State<ConnectionCard> {
               ],
             ),
             const SizedBox(height: 8),
-            DropdownButtonFormField<SensorProfile>(
-              key: ValueKey(
-                'profile-${widget.category}-${widget.type}-${widget.profile.id}',
-              ),
-              initialValue: _filteredProfiles.contains(widget.profile)
-                  ? widget.profile
-                  : (_filteredProfiles.isEmpty
-                        ? null
-                        : _filteredProfiles.first),
-              isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Profil sensor'),
-              items: _items,
-              onChanged: (selected) {
-                if (selected != null) widget.onProfileChanged(selected);
-              },
+            ProfileDropdown(
+              profiles: widget.profiles,
+              selected: widget.profile,
+              label: 'Profil sensor',
+              onChanged: widget.onProfileChanged,
             ),
             const SizedBox(height: 6),
             Row(

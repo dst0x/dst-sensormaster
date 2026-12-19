@@ -25,6 +25,9 @@ enum SensorGlyph {
   molecule,
   sun,
   catalog,
+  search,
+  check,
+  chevronDown,
 }
 
 SensorGlyph glyphForCategory(String category) => switch (category) {
@@ -318,6 +321,17 @@ class _GlyphPainter extends CustomPainter {
         ]) {
           line(d.$1, d.$2, d.$3, d.$4);
         }
+      case SensorGlyph.search:
+        circle(11, 11, 7);
+        line(20, 20, 16.5, 16.5);
+      case SensorGlyph.check:
+        path([
+          const Offset(4.5, 12.5),
+          const Offset(9.5, 17.5),
+          const Offset(19.5, 6.5),
+        ]);
+      case SensorGlyph.chevronDown:
+        path([const Offset(6, 9), const Offset(12, 15), const Offset(18, 9)]);
       case SensorGlyph.catalog:
         path([
           const Offset(5, 4),

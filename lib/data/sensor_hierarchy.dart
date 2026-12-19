@@ -81,3 +81,79 @@ List<SensorProfile> profilesIn(
   for (final p in profiles)
     if (p.category == category && sensorTypeOf(p.name, p.category) == type) p,
 ];
+
+// Kelompok seri untuk dropdown profil: awalan huruf nama tampilan
+// (RK110-01 -> Seri RK, CWT-SWD-A -> Seri CWT, Desun pH -> Seri
+// Desun). Seri yang anggotanya sedikit masuk Lainnya supaya daftar
+// tidak penuh judul kelompok berisi satu profil.
+String profileSeriesOf(String displayName) {
+  final prefix =
+      RegExp(r'^[A-Za-z]+').firstMatch(displayName.trim())?.group(0) ?? '';
+  if (prefix.length < 2) return 'Lainnya';
+  // Kode pendek tetap kapital (RK, BGT, MCC), nama merek ditulis
+  // biasa (Desun, Infwin).
+  final label = prefix.length > 4
+      ? '${prefix[0].toUpperCase()}${prefix.substring(1).toLowerCase()}'
+      : prefix.toUpperCase();
+  return 'Seri $label';
+}
+
+class ProfileSeriesGroup {
+  final String title;
+  final List<SensorProfile> profiles;
+  const ProfileSeriesGroup(this.title, this.profiles);
+}
+
+// Urutan kelompok: seri terbanyak dulu, Lainnya selalu terakhir.
+// Di dalam kelompok urut nama tampilan, lalu kategori dan nama
+// penuh supaya profil bernama sama tetap bisa dibedakan.
+List<ProfileSeriesGroup> groupProfilesBySeries(List<SensorProfile> profiles) {
+  final bySeries = <String, List<SensorProfile>>{};
+  for (final profile in profiles) {
+    bySeries.putIfAbsent(profileSeriesOf(profile.displayName), () => []);
+    bySeries[profileSeriesOf(profile.displayName)]!.add(profile);
+  }
+  final lainnya = <SensorProfile>[...?bySeries.remove('Lainnya')];
+  final groups = <ProfileSeriesGroup>[];
+  for (final entry in bySeries.entries) {
+    if (entry.value.length < 3) {
+      lainnya.addAll(entry.value);
+    } else {
+      groups.add(ProfileSeriesGroup(entry.key, entry.value));
+    }
+  }
+  int byName(SensorProfile a, SensorProfile b) {
+    final name = a.displayName.toLowerCase().compareTo(
+      b.displayName.toLowerCase(),
+    );
+    if (name != 0) return name;
+    final category = a.category.compareTo(b.category);
+    if (category != 0) return category;
+    return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+  }
+
+  for (final group in groups) {
+    group.profiles.sort(byName);
+  }
+  groups.sort((a, b) {
+    final count = b.profiles.length.compareTo(a.profiles.length);
+    return count != 0 ? count : a.title.compareTo(b.title);
+  });
+  if (lainnya.isNotEmpty) {
+    lainnya.sort(byName);
+    groups.add(ProfileSeriesGroup('Lainnya', lainnya));
+  }
+  return groups;
+}
+
+// Kata kunci dicocokkan ke nama tampilan, nama penuh, kategori,
+// tipe, dan SKU: ketik "rk110", "soil", atau "ph" sama-sama jalan.
+bool profileMatchesQuery(SensorProfile profile, String query) {
+  final q = query.trim().toLowerCase();
+  if (q.isEmpty) return true;
+  final haystack =
+      '${profile.displayName} ${profile.name} ${profile.category} '
+              '${sensorTypeOf(profile.name, profile.category)} ${profile.sku}'
+          .toLowerCase();
+  return q.split(RegExp(r'\s+')).every(haystack.contains);
+}
