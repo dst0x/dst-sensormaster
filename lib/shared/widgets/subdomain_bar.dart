@@ -5,9 +5,10 @@ import 'package:sensor_modbus/data/sensor_hierarchy.dart';
 import 'package:sensor_modbus/shared/icons/sensor_icons.dart';
 import 'package:sensor_modbus/shared/widgets/chip_scroll_row.dart';
 
-// Bar subdomain di bawah navigation bar: baris kategori, lalu
-// baris tipe sensor di bawahnya, dengan breadcrumb kategori ›
-// tipe. State-nya dipegang HomePage supaya Baca, Kalibrasi, dan
+// Bar subdomain di bawah navigation bar: kategori dan tipe
+// sensor dalam satu card dan satu baris, dipisahkan garis
+// vertikal, dengan breadcrumb kategori › tipe di atasnya.
+// State-nya dipegang HomePage supaya Baca, Kalibrasi, dan
 // Katalog selalu menunjuk kategori/tipe yang sama.
 class SubdomainBar extends StatelessWidget {
   final List<SensorProfile> profiles;
@@ -65,44 +66,52 @@ class SubdomainBar extends StatelessWidget {
           ChipScrollRow(
             children: [
               for (final item in categoriesOf(profiles))
-                ChoiceChip(
-                  visualDensity: VisualDensity.compact,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  avatar: SensorIcon(
-                    glyphForCategory(item),
-                    size: 14,
-                    color: palette.accent,
-                  ),
-                  label: Text(item, style: const TextStyle(fontSize: 12)),
+                _chip(
+                  context,
+                  label: item,
+                  glyph: glyphForCategory(item),
                   selected: category == item,
-                  selectedColor: palette.indicator,
-                  side: BorderSide(color: palette.border),
-                  onSelected: (_) => onCategoryChanged(item),
+                  onSelected: () => onCategoryChanged(item),
                 ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          ChipScrollRow(
-            children: [
+              Container(
+                key: const ValueKey('subdomain-divider'),
+                width: 1,
+                height: 26,
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                color: palette.border,
+              ),
               for (final item in typesOf(profiles, category))
-                ChoiceChip(
-                  visualDensity: VisualDensity.compact,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  avatar: SensorIcon(
-                    glyphForType(item),
-                    size: 14,
-                    color: palette.accent,
-                  ),
-                  label: Text(item, style: const TextStyle(fontSize: 12)),
+                _chip(
+                  context,
+                  label: item,
+                  glyph: glyphForType(item),
                   selected: type == item,
-                  selectedColor: palette.indicator,
-                  side: BorderSide(color: palette.border),
-                  onSelected: (_) => onTypeChanged(item),
+                  onSelected: () => onTypeChanged(item),
                 ),
             ],
           ),
         ],
       ),
+    );
+  }
+
+  Widget _chip(
+    BuildContext context, {
+    required String label,
+    required SensorGlyph glyph,
+    required bool selected,
+    required VoidCallback onSelected,
+  }) {
+    final palette = context.palette;
+    return ChoiceChip(
+      visualDensity: VisualDensity.compact,
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      avatar: SensorIcon(glyph, size: 14, color: palette.accent),
+      label: Text(label, style: const TextStyle(fontSize: 12)),
+      selected: selected,
+      selectedColor: palette.indicator,
+      side: BorderSide(color: palette.border),
+      onSelected: (_) => onSelected(),
     );
   }
 }

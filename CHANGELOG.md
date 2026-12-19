@@ -19,7 +19,8 @@ Format mengikuti Keep a Changelog; versi mengikuti pubspec.
 - Subdomain kategori/tipe sensor pindah ke bar di bawah
   navigation bar (desktop) dan di bawah header (HP), satu state
   untuk tab Baca, Kalibrasi, dan Katalog; chip kategori/tipe di
-  kartu Koneksi dihapus.
+  kartu Koneksi dihapus. Kategori dan tipe tampil satu baris
+  dalam satu card, dipisahkan garis vertikal.
 - Layout desktop tiga kolom: panel Konfigurasi pindah ke bawah
   profil di kolom kiri, debug frame di bawah panel parameter kanan,
   kartu parameter tengah mengikuti centang panel kanan. Temuan

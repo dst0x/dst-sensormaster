@@ -28,9 +28,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Tanah › Soil moisture/EC'), findsOneWidget);
     expect(find.text('Cuaca'), findsOneWidget);
+    expect(find.byKey(const ValueKey('subdomain-divider')), findsOneWidget);
+    expect(
+      tester.getCenter(find.text('Cuaca')).dy,
+      tester.getCenter(find.text('Soil moisture/EC').last).dy,
+    );
     await tester.tap(find.text('Cuaca'));
     expect(pickedCategory, 'Cuaca');
     await tester.tap(find.text('Soil moisture/EC').last);
     expect(pickedType, 'Soil moisture/EC');
+  });
+
+  testWidgets('bar subdomain tetap satu baris di layar sempit', (tester) async {
+    tester.view.physicalSize = const Size(390, 300);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: sensorTheme(Brightness.light),
+        home: Scaffold(
+          body: SubdomainBar(
+            profiles: builtinProfiles,
+            category: 'Tanah',
+            type: 'Soil moisture/EC',
+            onCategoryChanged: (_) {},
+            onTypeChanged: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const ValueKey('subdomain-divider')), findsOneWidget);
+    expect(find.byType(SingleChildScrollView), findsOneWidget);
   });
 }
