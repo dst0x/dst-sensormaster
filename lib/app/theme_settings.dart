@@ -32,7 +32,14 @@ class ThemeSettings {
       }
       return switch (saved) {
         'light' => ThemeMode.light,
-        'system' => ThemeMode.system,
+        // Nilai lama dari menu tiga pilihan: ikuti terang/gelap
+        // perangkat saat ini, setelah itu toggle menyimpan
+        // pilihan eksplisit terang atau gelap.
+        'system' =>
+          WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+                  Brightness.light
+              ? ThemeMode.light
+              : ThemeMode.dark,
         _ => ThemeMode.dark,
       };
     } catch (_) {

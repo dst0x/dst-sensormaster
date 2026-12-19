@@ -16,6 +16,8 @@ Format mengikuti Keep a Changelog; versi mengikuti pubspec.
   dan parameter.
 
 ### Diubah
+- Ikon tema di header langsung berganti terang/gelap saat
+  ditekan, tanpa menu pilihan Terang/Gelap/Sistem.
 - Subdomain kategori/tipe sensor pindah ke bar di bawah
   navigation bar (desktop) dan di bawah header (HP), satu state
   untuk tab Baca, Kalibrasi, dan Katalog; chip kategori/tipe di

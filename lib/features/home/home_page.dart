@@ -939,20 +939,20 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
         actions: [
-          PopupMenuButton<ThemeMode>(
-            tooltip: 'Tema',
-            initialValue: widget.themeMode,
-            onSelected: widget.onThemeChanged,
-            icon: Icon(switch (widget.themeMode) {
-              ThemeMode.light => Icons.light_mode_outlined,
-              ThemeMode.system => Icons.brightness_auto_outlined,
-              ThemeMode.dark => Icons.dark_mode_outlined,
-            }),
-            itemBuilder: (context) => const [
-              PopupMenuItem(value: ThemeMode.light, child: Text('Terang')),
-              PopupMenuItem(value: ThemeMode.dark, child: Text('Gelap')),
-              PopupMenuItem(value: ThemeMode.system, child: Text('Sistem')),
-            ],
+          IconButton(
+            tooltip: Theme.of(context).brightness == Brightness.dark
+                ? 'Mode terang'
+                : 'Mode gelap',
+            onPressed: () => widget.onThemeChanged(
+              Theme.of(context).brightness == Brightness.dark
+                  ? ThemeMode.light
+                  : ThemeMode.dark,
+            ),
+            icon: Icon(
+              Theme.of(context).brightness == Brightness.dark
+                  ? Icons.dark_mode_outlined
+                  : Icons.light_mode_outlined,
+            ),
           ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
