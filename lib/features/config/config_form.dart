@@ -9,9 +9,8 @@ import 'package:sensor_modbus/shared/widgets/serial_setting_fields.dart';
 // ditulis berupa kode (0/1/2); pemetaannya beda-beda per merek, jadi
 // teks di bawah formulir mengingatkan buat cek datasheet.
 //
-// Kartunya dipakai dua tempat: halaman Konfigurasi penuh (HP) dan
-// panel di bawah profil pada layout desktop tiga kolom, mengisi
-// ruang kosong kolom kiri.
+// Kartunya hanya dipakai di halaman/menu Konfigurasi; di Baca
+// Sensor tidak diduplikasi (permintaan Dani 24 Des 2026).
 class ConfigCard extends StatefulWidget {
   final SensorProfile profile;
   final int slaveId;

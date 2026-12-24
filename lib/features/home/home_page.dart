@@ -87,6 +87,9 @@ class _HomePageState extends State<HomePage> {
   int _catalogTotalFiles = 0;
 
   bool _simulation = true;
+  // Selama ganti mode, switch dikunci: putus koneksi lama dulu,
+  // jangan sampai dua pergantian mode berebut port yang sama.
+  bool _switchingMode = false;
   SerialTransport? _transport;
   SimulationTransport? _virtualSensor;
   String? _selectedPort;
@@ -342,12 +345,52 @@ class _HomePageState extends State<HomePage> {
   Future<void> _disconnect() async {
     _pollTimer?.cancel();
     final transport = _transport;
+    _transport = null;
     if (transport != null) await _onBus(transport.close);
     if (!mounted) return;
     setState(() {
       _connected = false;
       _statusText = 'Terputus.';
     });
+  }
+
+  // Ganti mode Simulasi tidak pernah menghubungkan port sendiri:
+  // scan/koneksi lama dibatalkan dan ditutup, lalu aplikasi diam
+  // menunggu pengguna menekan Hubungkan atau Scan secara manual.
+  // Daftar port hanya dibaca ulang (enumerasi, bukan membuka port)
+  // supaya pilihan port langsung siap dipilih.
+  Future<void> _setSimulation(bool enabled) async {
+    if (_switchingMode) return;
+    if (enabled == _simulation && !_connected && !_scanning) return;
+    _switchingMode = true;
+    try {
+      _cancelScan();
+      _pollTimer?.cancel();
+      final transport = _transport;
+      _transport = null;
+      if (transport != null) await _onBus(transport.close);
+      if (!mounted) return;
+      setState(() {
+        _simulation = enabled;
+        _connected = false;
+        // true supaya pindah tab tidak memicu auto-scan; tombol
+        // Scan manual tetap bisa dipakai kapan saja.
+        _hasScanned = true;
+        _detectedSensors.clear();
+        _scanMessages.clear();
+        _scanProgress = '';
+        _readings.value = const {};
+        _statusText = enabled
+            ? 'Mode Simulasi aktif. Tekan Hubungkan untuk membaca '
+                  'sensor virtual, atau Scan untuk memindai.'
+            : 'Simulasi dimatikan. Port belum terhubung — pilih '
+                  'port, lalu tekan Hubungkan atau Scan secara manual.';
+      });
+      await _refreshPorts();
+    } finally {
+      _switchingMode = false;
+      if (mounted) setState(() {});
+    }
   }
 
   Future<void> _readParameters() async {
@@ -1167,15 +1210,9 @@ class _HomePageState extends State<HomePage> {
       profile: _profile,
       onProfileChanged: _selectProfile,
       simulation: _simulation,
-      onSimulationChanged: _connected
-          ? null
-          : (enabled) {
-              setState(() {
-                _simulation = enabled;
-                _hasScanned = false;
-              });
-              _refreshPorts().then((_) => _scan());
-            },
+      // Switch tetap bisa dipakai saat terhubung/scan: _setSimulation
+      // memutus koneksi lama dengan bersih dan tidak menyambung lagi.
+      onSimulationChanged: _switchingMode ? null : _setSimulation,
       ports: _availablePorts,
       selectedPort: _selectedPort,
       onPortChanged: (port) => setState(() => _selectedPort = port),
@@ -1304,7 +1341,7 @@ class _HomePageState extends State<HomePage> {
     ParameterSettings.save(_selectedParameters);
   }
 
-  Widget _mainParameterGrid({bool showConfigStrip = true}) {
+  Widget _mainParameterGrid() {
     return ParameterGrid(
       profile: _profile,
       readings: _readings,
@@ -1312,9 +1349,8 @@ class _HomePageState extends State<HomePage> {
       simulation: _simulation,
       slaveId: _slaveId,
       settingsLabel: _serialSettings.label,
-      // Di desktop panel Konfigurasi sudah tampil di bawah profil,
-      // strip pintasan ke tab tidak perlu lagi.
-      onConfigure: showConfigStrip ? () => _selectTab(2) : null,
+      // Konfigurasi hanya di menu Konfigurasi, tidak diduplikasi
+      // di Baca Sensor (permintaan Dani 24 Des 2026).
       showOptional: _profile.parameters.any(
         (parameter) =>
             parameter.optional && _shownParameterNames.contains(parameter.name),
@@ -1332,8 +1368,7 @@ class _HomePageState extends State<HomePage> {
     return LayoutBuilder(
       builder: (context, constraints) {
         // Desktop lebar: topbar + tiga kolom (desain 02). Kiri
-        // sensor terdeteksi, koneksi/profil, lalu Konfigurasi di
-        // bawahnya mengisi ruang kosong kolom kiri; tengah parameter
+        // sensor terdeteksi dan koneksi/profil; tengah parameter
         // utama; kanan parameter pilihan dan debug frame di
         // bawahnya, jadi tiga kolom seimbang tingginya.
         if (constraints.maxWidth >= 1150) {
@@ -1349,15 +1384,13 @@ class _HomePageState extends State<HomePage> {
                       _detectedCard(),
                       const SizedBox(height: 10),
                       _connectionCard(),
-                      const SizedBox(height: 10),
-                      _configCard(),
                     ],
                   ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   flex: 42,
-                  child: _mainParameterGrid(showConfigStrip: false),
+                  child: _mainParameterGrid(),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -1403,16 +1436,6 @@ class _HomePageState extends State<HomePage> {
     _writeCommunicationRegister(label, registerAddress, registerValue);
   }
 
-  // Panel Konfigurasi di bawah profil pada layout desktop.
-  Widget _configCard() {
-    return ConfigCard(
-      profile: _profile,
-      slaveId: _slaveId,
-      currentSettings: _serialSettings,
-      onWrite: _writeConfig,
-      compact: true,
-    );
-  }
 
   Widget _configPage() {
     return ConfigForm(
