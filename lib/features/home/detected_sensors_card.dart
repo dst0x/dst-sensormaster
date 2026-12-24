@@ -10,6 +10,7 @@ class DetectedSensorsCard extends StatelessWidget {
   final VoidCallback onRescan;
   final VoidCallback onCancelScan;
   final void Function(DetectedSensor) onRead;
+  final void Function(DetectedSensor) onPickProfile;
 
   const DetectedSensorsCard({
     super.key,
@@ -20,6 +21,7 @@ class DetectedSensorsCard extends StatelessWidget {
     required this.onRescan,
     required this.onCancelScan,
     required this.onRead,
+    required this.onPickProfile,
   });
 
   @override
@@ -118,9 +120,19 @@ class DetectedSensorsCard extends StatelessWidget {
         '${profile != null ? ' · ${profile.category}' : ''}',
         style: TextStyle(fontSize: 12, color: context.palette.muted),
       ),
-      trailing: FilledButton(
-        onPressed: () => onRead(sensor),
-        child: const Text('Baca'),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            tooltip: profile == null ? 'Pilih profil' : 'Ganti profil',
+            icon: const Icon(Icons.edit_outlined, size: 18),
+            onPressed: () => onPickProfile(sensor),
+          ),
+          FilledButton(
+            onPressed: () => onRead(sensor),
+            child: const Text('Baca'),
+          ),
+        ],
       ),
     );
   }

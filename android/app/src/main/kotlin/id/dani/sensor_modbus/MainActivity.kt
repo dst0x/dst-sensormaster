@@ -72,6 +72,17 @@ class MainActivity : FlutterActivity() {
                             .apply()
                         result.success(null)
                     }
+                    "getAssignments" ->
+                        result.success(preferences.getString("assignments", null))
+                    "setAssignments" -> {
+                        preferences.edit()
+                            .putString(
+                                "assignments",
+                                call.argument<String>("assignments"),
+                            )
+                            .apply()
+                        result.success(null)
+                    }
                     else -> result.notImplemented()
                 }
             }

@@ -73,6 +73,23 @@ bool plausibleValue(SensorParameter parameter, double value, int raw) {
   return value >= -100000 && value <= 1000000;
 }
 
+// Apakah register parameter pertama cocok dengan profil yang sudah
+// dipilih pengguna. Channel kosong (0x7FFF) tetap dianggap cocok.
+bool fitsProfile(SensorParameter parameter, List<int> registers) {
+  if (registers.length < parameter.type.registerCount) return false;
+  final raw = registers.first;
+  if (raw == 0x7FFF) return true;
+  final value = decodeRegister(
+    registers.sublist(0, parameter.type.registerCount),
+    parameter.type,
+    parameter.scale,
+    parameter.offset,
+    wordSwap: parameter.wordSwap,
+    byteSwap: parameter.byteSwap,
+  );
+  return plausibleValue(parameter, value, raw);
+}
+
 // Nilai semua profil terhadap blok register yang sudah dibaca.
 // [registers] isi register mulai alamat 0. Hanya profil dengan
 // function dan setting bawaan sama yang dinilai; alamat bawaan

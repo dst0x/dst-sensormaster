@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/app/parameter_settings.dart';
+import 'package:sensor_modbus/app/sensor_assignments.dart';
 import 'package:sensor_modbus/core/modbus/modbus_crc.dart';
 import 'package:sensor_modbus/core/modbus/modbus_frame.dart';
 import 'package:sensor_modbus/core/modbus/register_codec.dart';
@@ -26,6 +27,7 @@ import 'package:sensor_modbus/features/home/detected_sensors_card.dart';
 import 'package:sensor_modbus/features/home/frame_log_card.dart';
 import 'package:sensor_modbus/features/home/parameter_grid.dart';
 import 'package:sensor_modbus/features/home/parameter_picker_panel.dart';
+import 'package:sensor_modbus/features/home/profile_picker_dialog.dart';
 import 'package:sensor_modbus/features/home/scan_matching.dart';
 import 'package:sensor_modbus/features/home/scan_page.dart';
 import 'package:sensor_modbus/shared/widgets/glass_nav_bar.dart';
@@ -97,6 +99,9 @@ class _HomePageState extends State<HomePage> {
   // Parameter panel kanan per profil; belum ada pilihan berarti
   // parameter utama saja yang ditampilkan.
   Map<String, Set<String>> _selectedParameters = {};
+  // Profil pilihan pengguna per perangkat (slave@baud).
+  Map<String, String> _assignments = {};
+  Future<void>? _assignmentsLoading;
   Timer? _pollTimer;
   bool _reading = false;
   // Nilai polling dan log frame lewat notifier: yang rebuild hanya
@@ -135,6 +140,7 @@ class _HomePageState extends State<HomePage> {
     _loadCatalog();
     _loadExtractedProfiles();
     _loadParameterSelections();
+    _assignmentsLoading = _loadAssignments();
     // Masuk layar baca langsung scan; pengguna tinggal pilih sensornya.
     _refreshPorts().then((_) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _scan());
@@ -183,6 +189,68 @@ class _HomePageState extends State<HomePage> {
     final selections = await ParameterSettings.load();
     if (!mounted || selections.isEmpty) return;
     setState(() => _selectedParameters = selections);
+  }
+
+  Future<void> _loadAssignments() async {
+    final assignments = await SensorAssignments.load();
+    if (!mounted || assignments.isEmpty) return;
+    setState(() => _assignments = assignments);
+  }
+
+  Future<void> _pickDetectedProfile(DetectedSensor sensor) async {
+    final profile = await showDialog<SensorProfile>(
+      context: context,
+      builder: (_) => ProfilePickerDialog(
+        profiles: _allProfiles,
+        title: 'Sensor di slave ${sensor.slaveId}',
+      ),
+    );
+    if (profile == null || !mounted) return;
+    final key = detectedKey(sensor.slaveId, sensor.settings.baudRate);
+    setState(() {
+      _assignments = {..._assignments, key: profile.id};
+      final index = _detectedSensors.indexWhere(
+        (entry) => detectedKey(entry.slaveId, entry.settings.baudRate) == key,
+      );
+      if (index >= 0) {
+        _detectedSensors[index] = DetectedSensor(
+          slaveId: sensor.slaveId,
+          settings: sensor.settings,
+          profile: profile,
+          frameErrors: sensor.frameErrors,
+        );
+      }
+    });
+    await SensorAssignments.save(_assignments);
+  }
+
+  // Profil yang pernah dipilih untuk slave+baud ini, dipakai hanya
+  // bila parameter pertamanya masih terbaca wajar; sensor yang sudah
+  // diganti jatuh ke pencocokan otomatis.
+  Future<SensorProfile?> _rememberedProfile(
+    SerialTransport transport,
+    int slaveId,
+    SerialSettings settings,
+  ) async {
+    await _assignmentsLoading;
+    final id = _assignments[detectedKey(slaveId, settings.baudRate)];
+    for (final profile in _allProfiles) {
+      if (profile.id != id || profile.parameters.isEmpty) continue;
+      final parameter = profile.parameters.first;
+      final registers = await _readBlock(
+        transport,
+        slaveId,
+        profile.function,
+        parameter.address,
+        parameter.type.registerCount,
+        settings,
+      );
+      await Future<void>.delayed(interFrameGap);
+      if (registers != null && fitsProfile(parameter, registers)) {
+        return profile;
+      }
+    }
+    return null;
   }
 
   Set<String> get _shownParameterNames {
@@ -674,6 +742,15 @@ class _HomePageState extends State<HomePage> {
         slaveId: slaveId,
         settings: settings,
         profile: _profile,
+      );
+    }
+
+    final remembered = await _rememberedProfile(transport, slaveId, settings);
+    if (remembered != null) {
+      return DetectedSensor(
+        slaveId: slaveId,
+        settings: settings,
+        profile: remembered,
       );
     }
 
@@ -1223,6 +1300,7 @@ class _HomePageState extends State<HomePage> {
       onRescan: _scan,
       onCancelScan: _cancelScan,
       onRead: _readDetected,
+      onPickProfile: _pickDetectedProfile,
     );
   }
 

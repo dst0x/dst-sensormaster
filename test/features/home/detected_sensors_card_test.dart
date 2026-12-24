@@ -27,6 +27,7 @@ void main() {
             onRescan: () {},
             onCancelScan: () {},
             onRead: (_) {},
+            onPickProfile: (_) {},
           ),
         ),
       ),
@@ -38,5 +39,6 @@ void main() {
     expect(find.textContaining('Slave 7'), findsOneWidget);
     expect(find.text('Baca'), findsOneWidget);
     expect(find.text('Berhenti'), findsOneWidget);
+    expect(find.byTooltip('Pilih profil'), findsOneWidget);
   });
 }
