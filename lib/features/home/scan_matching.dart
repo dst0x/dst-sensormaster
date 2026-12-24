@@ -79,7 +79,7 @@ bool plausibleValue(SensorParameter parameter, double value, int raw) {
   if (unit == 'µS/cm') return value >= 0 && value <= 200000;
   if (name.contains('sunshine')) return value >= 0 && value <= 24;
   // Epsilon/dielektrik tanah: air ~80, tanah kering ~3-5.
-  if (name.contains('epsilon')) return value >= 1 && value <= 80;
+  if (name.contains('epsilon')) return value == 0 || (value >= 1 && value <= 80);
   if (name.contains('direction') || name.contains('compass')) {
     return value >= 0 && value <= 360;
   }
@@ -163,18 +163,19 @@ List<ProfileMatch> scoreProfiles(
     // Sentinel channel kosong adalah pola keluarga W87XM, bukan
     // bukti melawan; beri sedikit nilai bila sisanya wajar.
     if (sentinel > 0 && matched >= 3) score += 0.25;
-    // Sidik jari MEC10 terverifikasi lapangan (mbpoll slave 7,
-    // 9600 8N1, FC03 reg 0-5 suhu/VWC /100, EC, salinitas, TDS,
-    // epsilon /100): keenamnya wajar sebagai tanah DAN register
-    // 6-15 kosong/nol, karena peta MEC10 berhenti di reg 5.
-    // Profil cuaca membaca nol itu sebagai hujan/angin 0 dan
-    // menang margin, soil tampil belum cocok (24 Des 13:58).
-    // Bukan slave-saja: nilai tanah + ekor kosong yang membedakan
-    // dari W87XM (tekanan 10130 di reg 6, ekor tidak kosong).
+    // Sidik jari MEC10 lapangan. Bukti 24 Des 14:03 slave 7:
+    // reg 0-6 = 2911,0,0,0,91,0,523. Suhu 29,11 C wajar,
+    // VWC/EC/salinitas nol (tanah kering / kanal kosong), reg 4
+    // kecil, reg 5 nol, reg 6 = 523 belum terpetakan (datasheet
+    // MEC10 tidak ada; jangan ditafsirkan sebagai epsilon/EC).
+    // Syarat lama >=3 bukan nol di reg 0-5 + ekor 6-15 kosong
+    // gugur oleh bukti ini. Pola jarang ini + ekor jauh kosong
+    // membedakan dari W87XM (tekanan 10130 reg 6, ekor ramai),
+    // yang juga punya sidik jari config sendiri.
     if (profile.id == 'soil-mec10' &&
         function == 3 &&
         baudRate == 9600 &&
-        registers.length >= 6) {
+        registers.length >= 7) {
       final tempRaw = registers[0] > 0x7FFF
           ? registers[0] - 0x10000
           : registers[0];
@@ -186,12 +187,20 @@ List<ProfileMatch> scoreProfiles(
           registers[3] <= 20000 &&
           registers[4] <= 20000 &&
           (registers[5] == 0 || (registers[5] >= 100 && registers[5] <= 8000));
-      final nonzero = registers.take(6).where((r) => r != 0).length;
-      final tail = registers.skip(6).toList();
+      final nonzero = registers.take(7).where((r) => r != 0).length;
+      // Ekor jauh mulai reg 7; blok pendek (<=8, sensor menolak
+      // blok 16) tidak memberi bukti ekor, jangan menghukum.
+      final tail = registers.skip(7).toList();
       final tailEmpty =
-          tail.isEmpty ||
+          registers.length <= 8 ||
           tail.where((r) => r == 0).length >= (tail.length * 3 + 3) ~/ 4;
-      if (soilPlausible && nonzero >= 3 && tailEmpty) score += 4;
+      final sparseSoil =
+          registers[1] <= 10000 &&
+          registers[6] <= 20000 &&
+          registers.take(7).where((r) => r == 0).length >= 3;
+      if (soilPlausible && nonzero >= 2 && sparseSoil && tailEmpty) {
+        score += 4;
+      }
     }
     matches.add(ProfileMatch(profile, score, matched));
   }

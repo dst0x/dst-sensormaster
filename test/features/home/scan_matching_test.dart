@@ -219,6 +219,24 @@ void main() {
     expect(confidentMatch(matches)?.id, 'soil-mec10');
   });
 
+  test('MEC10 blok asli 24 Des slave 7 cocok', () {
+    // Diagnostik Dani 14:03: reg 0-6 2911,0,0,0,91,0,523,
+    // kandidat lama ABS25/XF500 3,8 di atas MEC10. Blok 8
+    // (sensor menolak blok 16), reg 7 nol.
+    final real = [2911, 0, 0, 0, 91, 0, 523, 0];
+    final matches = scoreProfiles(
+      [w87, ...builtinProfiles],
+      real,
+      slaveId: 7,
+      baudRate: 9600,
+      parity: 'N',
+      stopBits: 1,
+      function: 3,
+    );
+    expect(matches.first.profile.id, 'soil-mec10');
+    expect(confidentMatch(matches)?.id, 'soil-mec10');
+  });
+
   test('blok ambigu tidak ditebak namanya', () {
     final a = profile('a', 1, [
       const SensorParameter(

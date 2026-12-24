@@ -14,7 +14,7 @@ final builtinProfiles = <SensorProfile>[
     note:
         'Terverifikasi di lapangan dengan mbpoll slave 7, 9600 8N1, '
         'FC03 register 0-5: suhu /100, VWC /100, EC, salinitas, TDS, '
-        'epsilon /100. Datasheet MEC10 belum ada di Drive.',
+        'epsilon /100. Lapangan 24 Des 2026 reg 0-6: 2911,0,0,0,91,0,523; reg 6 belum terpetakan, jangan ditafsirkan. Datasheet MEC10 belum ada di Drive.',
     parameters: [
       SensorParameter(
         'Suhu tanah',
