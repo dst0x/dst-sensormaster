@@ -79,7 +79,8 @@ bool plausibleValue(SensorParameter parameter, double value, int raw) {
   if (unit == 'µS/cm') return value >= 0 && value <= 200000;
   if (name.contains('sunshine')) return value >= 0 && value <= 24;
   // Epsilon/dielektrik tanah: air ~80, tanah kering ~3-5.
-  if (name.contains('epsilon')) return value == 0 || (value >= 1 && value <= 80);
+  if (name.contains('epsilon'))
+    return value == 0 || (value >= 1 && value <= 80);
   if (name.contains('direction') || name.contains('compass')) {
     return value >= 0 && value <= 360;
   }
@@ -258,4 +259,68 @@ Duration quietDelayNeeded(DateTime? lastBusActivity, DateTime now) {
   final elapsed = now.difference(lastBusActivity);
   if (elapsed >= interFrameGap) return Duration.zero;
   return interFrameGap - elapsed;
+}
+
+// Scan profil terpilih di Baca Sensor (Dani 24 Des 14:20):
+// user pilih profil dulu, scan hanya memprobe profil itu.
+// Tab Auto-Scan memindai semua sensor tanpa terpaku profil.
+// Blok register yang diprobe untuk satu profil: dari alamat 0
+// sampai akhir parameter terakhir, dibatasi 16 register. Profil
+// yang parameter pertamanya jauh (>=16) diprobe di parameter
+// pertamanya saja.
+({int address, int count}) profileProbeRange(SensorProfile profile) {
+  if (profile.parameters.isEmpty) return (address: 0, count: 1);
+  var maxEnd = 0;
+  var minAddress = 1 << 30;
+  for (final parameter in profile.parameters) {
+    final end = parameter.address + parameter.type.registerCount;
+    if (end > maxEnd) maxEnd = end;
+    if (parameter.address < minAddress) minAddress = parameter.address;
+  }
+  if (minAddress >= 16) {
+    final first = profile.parameters.first;
+    return (address: first.address, count: first.type.registerCount);
+  }
+  return (address: 0, count: maxEnd.clamp(1, 16));
+}
+
+// Apakah blok yang terbaca (mulai alamat 0) masuk akal sebagai
+// profil terpilih. Sensor lain di bus yang kebetulan menjawab
+// function code yang sama tidak langsung dilabeli profil ini:
+// mayoritas parameter di blok harus wajar.
+bool profileBlockPlausible(
+  SensorProfile profile,
+  List<int> registers, {
+  required int slaveId,
+}) {
+  final matches = scoreProfiles(
+    [profile],
+    registers,
+    slaveId: slaveId,
+    baudRate: profile.defaultBaud,
+    parity: profile.defaultParity,
+    stopBits: profile.defaultStopBits,
+    function: profile.function,
+  );
+  if (matches.isEmpty) return false;
+  final match = matches.first;
+  final inBlock = profile.parameters
+      .where((p) => p.address + p.type.registerCount <= registers.length)
+      .length;
+  if (inBlock == 0) return false;
+  // Ekor register di luar peta profil yang ramai berarti sensor
+  // lain (blok cuaca tekanan/angin di reg 6+ terbaca wajar
+  // sebagai tanah di reg 0-5). Blok pendek tidak memberi bukti.
+  var maxEnd = 0;
+  for (final parameter in profile.parameters) {
+    final end = parameter.address + parameter.type.registerCount;
+    if (end > maxEnd) maxEnd = end;
+  }
+  final beyond = registers.skip(maxEnd).toList();
+  if (beyond.length >= 4 &&
+      beyond.where((r) => r != 0 && r != 0x7FFF).length * 2 > beyond.length) {
+    return false;
+  }
+  // Minimal separuh parameter di blok wajar, dan skor positif.
+  return match.score > 0 && match.matchedParameters * 2 >= inBlock;
 }

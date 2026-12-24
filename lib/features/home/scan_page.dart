@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 
-// Layar scan manual. Scan yang sama juga jalan sendiri saat masuk
-// layar Baca Sensor; halaman ini buat mengulang dengan sadar dan
-// membaca hasil rincinya.
+// Tab Auto-Scan: scan semua sensor, tidak terpaku profil
+// terpilih (Dani 24 Des 2026). Scan profil terpilih ada di
+// Baca Sensor, di kartu Sensor terdeteksi.
 class ScanPage extends StatelessWidget {
-  final String profileName;
   final String? simulationNote;
   final bool scanning;
   final String scanProgress;
@@ -16,7 +15,6 @@ class ScanPage extends StatelessWidget {
 
   const ScanPage({
     super.key,
-    required this.profileName,
     required this.simulationNote,
     required this.scanning,
     required this.scanProgress,
@@ -38,7 +36,7 @@ class ScanPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Auto-scan sensor',
+                  'Auto-scan semua sensor',
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 14.5,
@@ -47,9 +45,12 @@ class ScanPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Memindai kombinasi baud rate, parity, stop bit, dan '
-                  'slave ID 1-255 dengan profil $profileName'
-                  '${simulationNote ?? ''}.',
+                  'Memindai semua sensor di bus: kombinasi baud '
+                  'rate, parity, stop bit, dan slave ID 1-255, lalu '
+                  'mencocokkan ke semua profil'
+                  '${simulationNote ?? ''}. Tidak terpaku profil '
+                  'terpilih; untuk mencari satu profil tertentu '
+                  'pakai Scan ulang di Baca Sensor.',
                   style: TextStyle(fontSize: 13, color: context.palette.muted),
                 ),
                 const SizedBox(height: 10),

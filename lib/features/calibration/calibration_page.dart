@@ -5,15 +5,12 @@ import 'package:sensor_modbus/data/models/sensor_profile.dart';
 import 'package:sensor_modbus/shared/icons/sensor_icons.dart';
 import 'package:sensor_modbus/shared/widgets/profile_dropdown.dart';
 
-// Tab Kalibrasi: hierarki Kategori -> Tipe -> Profil, field
+// Tab Kalibrasi: pilih profil dari dropdown pencarian, field
 // kalibrasi register (hanya yang terverifikasi boleh ditulis),
 // kalkulator kurva tanah MEC10 dan dua titik kualitas air lokal.
 class CalibrationPage extends StatefulWidget {
   final List<SensorProfile> profiles;
   final SensorProfile profile;
-  // Kategori/tipe dari bar subdomain di bawah navigation bar.
-  final String category;
-  final String type;
   final void Function(SensorProfile) onProfileChanged;
   final bool connected;
   final Future<List<int>> Function(CalibrationField) onReadField;
@@ -23,8 +20,6 @@ class CalibrationPage extends StatefulWidget {
     super.key,
     required this.profiles,
     required this.profile,
-    required this.category,
-    required this.type,
     required this.onProfileChanged,
     required this.connected,
     required this.onReadField,
@@ -185,11 +180,6 @@ class _CalibrationPageState extends State<CalibrationPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _cardTitle(SensorGlyph.catalog, 'Profil sensor'),
-            const SizedBox(height: 6),
-            Text(
-              '${widget.category} › ${widget.type}',
-              style: TextStyle(fontSize: 12, color: context.palette.muted),
-            ),
             const SizedBox(height: 10),
             ProfileDropdown(
               profiles: widget.profiles,

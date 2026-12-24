@@ -15,7 +15,6 @@ import 'package:sensor_modbus/data/models/calibration.dart';
 import 'package:sensor_modbus/data/models/catalog_entry.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
 import 'package:sensor_modbus/data/sensor_assets.dart';
-import 'package:sensor_modbus/data/sensor_hierarchy.dart';
 import 'package:sensor_modbus/features/calibration/calibration_page.dart';
 import 'package:sensor_modbus/features/catalog/catalog_view.dart';
 import 'package:sensor_modbus/features/catalog/custom_profile_dialog.dart';
@@ -29,7 +28,6 @@ import 'package:sensor_modbus/features/home/parameter_picker_panel.dart';
 import 'package:sensor_modbus/features/home/scan_matching.dart';
 import 'package:sensor_modbus/features/home/scan_page.dart';
 import 'package:sensor_modbus/shared/widgets/glass_nav_bar.dart';
-import 'package:sensor_modbus/shared/widgets/subdomain_bar.dart';
 
 // Setting auto-scan. Baud diurutkan dari yang paling sering dipakai
 // sensor di lapangan, jadi yang cocok ketemu lebih dulu.
@@ -74,13 +72,6 @@ class _HomePageState extends State<HomePage> {
 
   int _selectedTab = 0;
   SensorProfile _profile = builtinProfiles.first;
-  // Kategori/tipe satu state untuk Baca, Kalibrasi, dan Katalog;
-  // bar subdomain di bawah navigation bar yang mengubahnya.
-  String _category = builtinProfiles.first.category;
-  String _type = sensorTypeOf(
-    builtinProfiles.first.name,
-    builtinProfiles.first.category,
-  );
   final List<SensorProfile> _customProfiles = [];
   List<SensorProfile> _extractedProfiles = [];
   List<CatalogEntry> _catalogEntries = [];
@@ -141,7 +132,9 @@ class _HomePageState extends State<HomePage> {
     _loadParameterSelections();
     // Masuk layar baca langsung scan; pengguna tinggal pilih sensornya.
     _refreshPorts().then((_) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _scan());
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _scan(profileOnly: true),
+      );
     });
   }
 
@@ -247,8 +240,6 @@ class _HomePageState extends State<HomePage> {
   void _selectProfile(SensorProfile profile) {
     setState(() {
       _profile = profile;
-      _category = profile.category;
-      _type = sensorTypeOf(profile.name, profile.category);
       _slaveId = profile.defaultSlave;
       _serialSettings = SerialSettings(
         profile.defaultBaud,
@@ -258,28 +249,6 @@ class _HomePageState extends State<HomePage> {
       _readings.value = const {};
       _virtualSensor = SimulationTransport(profile);
     });
-  }
-
-  void _pickCategory(String category) {
-    final types = typesOf(_allProfiles, category);
-    if (types.isEmpty) return;
-    _pickTypeIn(category, types.first);
-  }
-
-  void _pickType(String type) => _pickTypeIn(_category, type);
-
-  void _pickTypeIn(String category, String type) {
-    final profiles = profilesIn(_allProfiles, category, type);
-    if (profiles.isEmpty) {
-      setState(() {
-        _category = category;
-        _type = type;
-      });
-      return;
-    }
-    // Profil pertama tipe itu jadi profil aktif; _selectProfile
-    // menyelaraskan kategori/tipe dengan profilnya.
-    _selectProfile(profiles.first);
   }
 
   Future<T> _onBus<T>(Future<T> Function() action) {
@@ -519,7 +488,9 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  Future<void> _scan() async {
+  // Baca Sensor: scan profil terpilih saja. Tab Auto-Scan:
+  // scan semua sensor, tidak terpaku profil (Dani 24 Des).
+  Future<void> _scan({required bool profileOnly}) async {
     if (_scanning) return;
     if (!_simulation && (_selectedPort == null || _selectedPort!.isEmpty)) {
       await _refreshPorts();
@@ -551,8 +522,19 @@ class _HomePageState extends State<HomePage> {
     var lastProgressAt = DateTime.fromMillisecondsSinceEpoch(0);
     try {
       final transport = _transportForMode();
+      // Mode profil: satu kombinasi saja, setting bawaan profil
+      // terpilih. Mode semua: 36 kombinasi seperti sebelumnya.
+      final combinations = profileOnly
+          ? <(int, String, int)>[
+              (
+                _profile.defaultBaud,
+                _profile.defaultParity,
+                _profile.defaultStopBits,
+              ),
+            ]
+          : _scanCombinations;
       var combinationsDone = 0;
-      for (final (baudRate, parity, stopBits) in _scanCombinations) {
+      for (final (baudRate, parity, stopBits) in combinations) {
         if (cancelled()) break;
         combinationsDone++;
         final settings = SerialSettings(baudRate, parity, stopBits);
@@ -577,10 +559,12 @@ class _HomePageState extends State<HomePage> {
                 mounted) {
               lastProgressAt = now;
               setState(
-                () => _scanProgress =
-                    'Memindai otomatis ${settings.label}, slave $slaveId '
-                    '($combinationsDone/${_scanCombinations.length} '
-                    'kombinasi) …',
+                () => _scanProgress = profileOnly
+                    ? 'Memindai profil ${_profile.displayName} '
+                          '${settings.label}, slave $slaveId …'
+                    : 'Memindai otomatis ${settings.label}, slave '
+                          '$slaveId ($combinationsDone/'
+                          '${combinations.length} kombinasi) …',
               );
             }
             if (_simulation &&
@@ -597,14 +581,18 @@ class _HomePageState extends State<HomePage> {
                   entry.settings.baudRate == settings.baudRate,
             );
             if (alreadyFound) continue;
-            final candidate = await _probeSlave(transport, slaveId, settings);
+            final candidate = profileOnly
+                ? await _probeSlaveProfile(transport, slaveId, settings)
+                : await _probeSlave(transport, slaveId, settings);
             if (candidate == null || cancelled()) continue;
             // Kandidat diverifikasi ketat ke semua varian
             // parity/stop pada baud ini: setting asli sensor yang
             // ditampilkan, bukan 8N1 yang dipaksakan. Sensor
             // default parity even / stop bit 2 tetap ketemu apa
             // adanya.
-            final resolved = _simulation
+            // Mode profil settingnya sudah pasti dari profil,
+            // tidak perlu verifikasi varian parity/stop.
+            final resolved = _simulation || profileOnly
                 ? candidate
                 : await _resolveSettings(
                     transport,
@@ -633,8 +621,13 @@ class _HomePageState extends State<HomePage> {
       if (!cancelled() && _detectedSensors.isEmpty && mounted) {
         setState(
           () => _scanMessages.add(
-            'Tidak ditemukan sensor pada slave 1-$_scanSlaveIdMax. '
-            'Periksa kabel A/B, power sensor, lalu Scan ulang.',
+            profileOnly
+                ? 'Tidak ditemukan ${_profile.displayName} pada slave '
+                      '1-$_scanSlaveIdMax. Periksa profil terpilih, '
+                      'kabel A/B, power sensor, lalu Scan ulang. '
+                      'Atau pakai mode Semua profil.'
+                : 'Tidak ditemukan sensor pada slave 1-$_scanSlaveIdMax. '
+                      'Periksa kabel A/B, power sensor, lalu Scan ulang.',
           ),
         );
       }
@@ -694,6 +687,63 @@ class _HomePageState extends State<HomePage> {
       _lastBusActivity = DateTime.now();
       return null;
     }
+  }
+
+  // Probe mode profil terpilih: hanya function code dan blok
+  // register profil itu yang dibaca, hasilnya dilabeli profil
+  // itu. Blok yang tidak masuk akal sebagai profil ini (sensor
+  // lain menjawab FC sama) tidak dilabeli, dicatat di log.
+  Future<DetectedSensor?> _probeSlaveProfile(
+    SerialTransport transport,
+    int slaveId,
+    SerialSettings settings,
+  ) async {
+    final profile = _profile;
+    final range = profileProbeRange(profile);
+    List<int>? block;
+    for (final count in [range.count, 8, 4, 1]) {
+      if (count > range.count) continue;
+      block = await _readBlock(
+        transport,
+        slaveId,
+        profile.function,
+        range.address,
+        count,
+        settings,
+      );
+      if (block != null && block.length >= count) break;
+      block = null;
+      await Future<void>.delayed(interFrameGap);
+    }
+    if (block == null) {
+      _logFrame(
+        'SCAN profil ${profile.displayName} slave $slaveId '
+        '${settings.label} tidak menjawab',
+      );
+      return null;
+    }
+    _logFrame(
+      'SCAN profil ${profile.displayName} slave $slaveId '
+      '${settings.label} register: ${block.join(', ')}',
+    );
+    // Blok mulai alamat 0 bisa dinilai kewajarannya; blok di
+    // alamat jauh parameter pertama profil, jawaban di situ
+    // sudah bukti kuat karena user memilih profilnya.
+    if (range.address == 0 &&
+        !_simulation &&
+        !profileBlockPlausible(profile, block, slaveId: slaveId)) {
+      _logFrame(
+        'SCAN slave $slaveId menjawab tapi bloknya tidak masuk '
+        'akal sebagai ${profile.displayName}, tidak dilabeli',
+      );
+      return null;
+    }
+    return DetectedSensor(
+      slaveId: slaveId,
+      settings: settings,
+      profile: profile,
+      rawRegisters: block,
+    );
   }
 
   Future<DetectedSensor?> _probeSlave(
@@ -959,8 +1009,6 @@ class _HomePageState extends State<HomePage> {
     setState(() {
       if (detected.profile != null) {
         _profile = detected.profile!;
-        _category = _profile.category;
-        _type = sensorTypeOf(_profile.displayName, _profile.category);
       }
       _slaveId = detected.slaveId;
       _serialSettings = detected.settings;
@@ -1086,7 +1134,7 @@ class _HomePageState extends State<HomePage> {
     // port bebas dipakai lagi dan UI tidak menunggu scan selesai.
     if (index > 1) _cancelScan();
     setState(() => _selectedTab = index);
-    if (index == 0 && !_connected && !_hasScanned) _scan();
+    if (index == 0 && !_connected && !_hasScanned) _scan(profileOnly: true);
   }
 
   @override
@@ -1103,7 +1151,6 @@ class _HomePageState extends State<HomePage> {
     // ikut dibangun saat pengguna di tab Pantau.
     final page = switch (_selectedTab) {
       1 => ScanPage(
-        profileName: _profile.displayName,
         simulationNote: _simulation
             ? ' (mode simulasi: sensor virtual slave '
                   '${_virtualSensor?.slaveId ?? _profile.defaultSlave}, '
@@ -1112,7 +1159,7 @@ class _HomePageState extends State<HomePage> {
         scanning: _scanning,
         scanProgress: _scanProgress,
         scanMessages: _scanMessages,
-        onStartScan: _scan,
+        onStartScan: () => _scan(profileOnly: false),
         onCancelScan: _cancelScan,
         connectionCard: _connectionCard(),
       ),
@@ -1120,8 +1167,6 @@ class _HomePageState extends State<HomePage> {
       3 => CalibrationPage(
         profiles: _allProfiles,
         profile: _profile,
-        category: _category,
-        type: _type,
         onProfileChanged: _selectProfile,
         connected: _connected,
         onReadField: _readCalibrationField,
@@ -1188,16 +1233,6 @@ class _HomePageState extends State<HomePage> {
       body: Column(
         children: [
           if (wide) _topNavigation(context),
-          // Subdomain tepat di bawah navigation bar desktop, dan
-          // di bawah header HP; navbar glass HP tetap di bawah.
-          if (_selectedTab == 0 || _selectedTab == 3 || _selectedTab == 4)
-            SubdomainBar(
-              profiles: _allProfiles,
-              category: _category,
-              type: _type,
-              onCategoryChanged: _pickCategory,
-              onTypeChanged: _pickType,
-            ),
           Expanded(child: page),
         ],
       ),
@@ -1337,9 +1372,10 @@ class _HomePageState extends State<HomePage> {
       scanProgress: _scanProgress,
       hasScanned: _hasScanned,
       detected: _detectedSensors,
-      onRescan: _scan,
+      onRescan: () => _scan(profileOnly: true),
       onCancelScan: _cancelScan,
       onRead: _readDetected,
+      scanModeLabel: 'Scan profil terpilih: ${_profile.displayName}',
     );
   }
 
@@ -1469,8 +1505,6 @@ class _HomePageState extends State<HomePage> {
       entries: _catalogEntries,
       totalFiles: _catalogTotalFiles,
       profiles: _allProfiles,
-      category: _category,
-      type: _type,
       onUseProfile: (profile) {
         _selectProfile(profile);
         setState(() => _selectedTab = 0);

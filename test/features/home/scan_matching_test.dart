@@ -339,4 +339,78 @@ void main() {
       Duration.zero,
     );
   });
+  profileScanTests();
+}
+
+void profileScanTests() {
+  group('scan profil terpilih', () {
+    final mec10 = profile('soil-mec10', 7, [
+      const SensorParameter(
+        'Suhu tanah',
+        0,
+        RegisterType.int16,
+        scale: 0.01,
+        unit: '°C',
+      ),
+      const SensorParameter(
+        'VWC',
+        1,
+        RegisterType.uint16,
+        scale: 0.01,
+        unit: '%',
+      ),
+      const SensorParameter('EC', 2, RegisterType.uint16, unit: 'µS/cm'),
+      const SensorParameter('Salinitas', 3, RegisterType.uint16),
+      const SensorParameter('TDS', 4, RegisterType.uint16),
+      const SensorParameter('Epsilon', 5, RegisterType.uint16, scale: 0.01),
+    ]);
+    test('blok tanah kering asli masuk akal sebagai MEC10', () {
+      expect(
+        profileBlockPlausible(mec10, [
+          2911,
+          0,
+          0,
+          0,
+          91,
+          0,
+          523,
+          0,
+        ], slaveId: 7),
+        isTrue,
+      );
+    });
+    test('blok cuaca tidak dilabeli MEC10', () {
+      // Tekanan 10130 di reg 6, ekor ramai: bukan pola tanah.
+      expect(
+        profileBlockPlausible(mec10, [
+          300,
+          700,
+          500,
+          0,
+          0,
+          0,
+          10130,
+          400,
+          100,
+          0,
+          0,
+          250,
+          180,
+          180,
+          180,
+          0,
+        ], slaveId: 8),
+        isFalse,
+      );
+    });
+    test('rentang probe mengikuti parameter profil', () {
+      expect(profileProbeRange(mec10).address, 0);
+      expect(profileProbeRange(mec10).count, 6);
+      final far = profile('far', 1, [
+        const SensorParameter('X', 0x0100, RegisterType.float32),
+      ]);
+      expect(profileProbeRange(far).address, 0x0100);
+      expect(profileProbeRange(far).count, 2);
+    });
+  });
 }

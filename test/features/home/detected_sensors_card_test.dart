@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/core/transport/serial_transport.dart';
-import 'package:sensor_modbus/features/home/detected_sensor.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
+import 'package:sensor_modbus/features/home/detected_sensor.dart';
 import 'package:sensor_modbus/features/home/detected_sensors_card.dart';
 
 void main() {

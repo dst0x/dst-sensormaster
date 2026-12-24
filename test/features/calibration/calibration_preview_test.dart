@@ -16,8 +16,6 @@ void main() {
           body: CalibrationPage(
             profiles: builtinProfiles,
             profile: builtinProfiles.first,
-            category: builtinProfiles.first.category,
-            type: 'Soil moisture/EC',
             onProfileChanged: (_) {},
             connected: true,
             onReadField: (_) async => [0],

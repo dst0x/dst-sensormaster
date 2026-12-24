@@ -11,6 +11,7 @@ class DetectedSensorsCard extends StatelessWidget {
   final VoidCallback onRescan;
   final VoidCallback onCancelScan;
   final void Function(DetectedSensor) onRead;
+  final String? scanModeLabel;
 
   const DetectedSensorsCard({
     super.key,
@@ -21,6 +22,7 @@ class DetectedSensorsCard extends StatelessWidget {
     required this.onRescan,
     required this.onCancelScan,
     required this.onRead,
+    this.scanModeLabel,
   });
 
   @override
@@ -69,6 +71,13 @@ class DetectedSensorsCard extends StatelessWidget {
                 ),
               ],
             ),
+            if (scanModeLabel != null) ...[
+              const SizedBox(height: 2),
+              Text(
+                scanModeLabel!,
+                style: TextStyle(fontSize: 12, color: context.palette.muted),
+              ),
+            ],
             const SizedBox(height: 8),
             if (scanning) ...[
               LinearProgressIndicator(

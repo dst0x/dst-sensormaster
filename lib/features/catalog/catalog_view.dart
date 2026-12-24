@@ -12,10 +12,6 @@ class CatalogView extends StatefulWidget {
   final List<CatalogEntry> entries;
   final int totalFiles;
   final List<SensorProfile> profiles;
-  // Kategori/tipe dari bar subdomain di bawah navigation bar;
-  // katalog tersaring mengikuti pilihan itu.
-  final String category;
-  final String type;
   final void Function(SensorProfile) onUseProfile;
   final void Function(SensorProfile) onAddCustom;
   final void Function(CatalogEntry) onCompleteEntry;
@@ -25,8 +21,6 @@ class CatalogView extends StatefulWidget {
     required this.entries,
     required this.totalFiles,
     required this.profiles,
-    required this.category,
-    required this.type,
     required this.onUseProfile,
     required this.onAddCustom,
     required this.onCompleteEntry,
@@ -48,8 +42,8 @@ class _CatalogViewState extends State<CatalogView> {
     super.dispose();
   }
 
-  // Hasil filter dan daftar kategori dicache; dihitung ulang hanya
-  // saat pencarian, kategori, atau data katalog berubah.
+  // Hasil filter dicache; dihitung ulang hanya saat pencarian
+  // atau data katalog berubah. Tanpa pengkategorian (Dani 24 Des).
   List<CatalogEntry> get _visibleEntries {
     final cached = _visibleCache;
     if (cached != null) return cached;
@@ -57,37 +51,16 @@ class _CatalogViewState extends State<CatalogView> {
     final visible = widget.entries
         .where((entry) {
           if (_sensorsOnly && !entry.isSensor) return false;
-          if (!_entryInCategory(entry)) return false;
-          if (sensorTypeOf(entry.name, entry.category) != widget.type) {
-            return false;
-          }
           return query.isEmpty || entry.searchText.contains(query);
         })
         .toList(growable: false);
     return _visibleCache = visible;
   }
 
-  // Nama kategori katalog Drive lebih panjang dari kategori
-  // profil (mis. 'Cuaca / AWS'); petakan ke kategori profil.
-  bool _entryInCategory(CatalogEntry entry) {
-    const prefixes = {
-      'Cuaca': 'Cuaca',
-      'Tanah': 'Tanah',
-      'Kualitas Air': 'Kualitas Air',
-      'Level Air': 'Level Air',
-      'Gas/Udara': 'Gas',
-      'Flow': 'Flow',
-    };
-    final prefix = prefixes[widget.category] ?? widget.category;
-    return entry.category.startsWith(prefix);
-  }
-
   @override
   void didUpdateWidget(CatalogView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.category != widget.category ||
-        oldWidget.type != widget.type ||
-        oldWidget.entries != widget.entries) {
+    if (oldWidget.entries != widget.entries) {
       _visibleCache = null;
     }
   }
@@ -245,17 +218,6 @@ class _CatalogViewState extends State<CatalogView> {
                   onSelected: (value) => _refilter(() => _sensorsOnly = value),
                 ),
                 const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    '${widget.category} › ${widget.type}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: context.palette.muted,
-                    ),
-                  ),
-                ),
               ],
             ),
             const SizedBox(height: 10),
