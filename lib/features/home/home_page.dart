@@ -26,6 +26,7 @@ import 'package:sensor_modbus/features/home/detected_sensors_card.dart';
 import 'package:sensor_modbus/features/home/frame_log_card.dart';
 import 'package:sensor_modbus/features/home/parameter_grid.dart';
 import 'package:sensor_modbus/features/home/parameter_picker_panel.dart';
+import 'package:sensor_modbus/features/home/scan_matching.dart';
 import 'package:sensor_modbus/features/home/scan_page.dart';
 import 'package:sensor_modbus/shared/widgets/glass_nav_bar.dart';
 import 'package:sensor_modbus/shared/widgets/subdomain_bar.dart';
@@ -35,16 +36,10 @@ import 'package:sensor_modbus/shared/widgets/subdomain_bar.dart';
 const _scanBaudRates = [9600, 4800, 19200, 38400, 115200, 2400];
 const _scanSlaveIdMax = 255;
 
-// Timeout probe menyesuaikan baud: frame tanya+jawab sekitar
-// 15 byte, ditambah jeda turnaround sensor lambat dan latensi
-// hub USB. Minimal 250 ms, baud rendah lebih lama, supaya sensor
-// lambat tetap ketemu. Scan tetap bisa dibatalkan dan temuan
-// tampil progresif, jadi menunggu lebih lama tidak mengunci UI.
-Duration _probeTimeout(int baudRate) {
-  final frameMs = (15 * 10 * 1000 / baudRate).ceil();
-  final totalMs = frameMs * 2 + 180;
-  return Duration(milliseconds: totalMs < 250 ? 250 : totalMs);
-}
+// Timeout/jeda probe ada di scan_matching.dart: datasheet
+// W87XM mewajibkan jeda antar frame >=500 ms, timeout lama
+// 250 ms membuat sensor itu diam bila ada sensor lain di bus.
+Duration _probeTimeout(int baudRate) => probeTimeout(baudRate);
 
 // Kombinasi setting diurutkan dari yang paling sering di lapangan
 // (8N1 dulu semua baud), bukan baud luar parity dalam, supaya
@@ -526,7 +521,10 @@ class _HomePageState extends State<HomePage> {
         }
         await _onBus(() => transport.open(_selectedPort ?? '', settings));
         try {
-          for (var slaveId = 0; slaveId <= _scanSlaveIdMax; slaveId++) {
+          // Slave 0 adalah broadcast: W87XM menjawab di 00
+          // sebagai alias alamat aslinya, jadi memprobe 0
+          // hanya membuat entri hantu. Pindai 1-255 saja.
+          for (var slaveId = 1; slaveId <= _scanSlaveIdMax; slaveId++) {
             if (cancelled()) break;
             // Progres diperbarui paling cepat 4x/detik; setState tiap
             // slave membuat halaman dibangun ulang terus-menerus.
@@ -586,7 +584,7 @@ class _HomePageState extends State<HomePage> {
       if (!cancelled() && _detectedSensors.isEmpty && mounted) {
         setState(
           () => _scanMessages.add(
-            'Tidak ditemukan sensor pada slave 0-$_scanSlaveIdMax. '
+            'Tidak ditemukan sensor pada slave 1-$_scanSlaveIdMax. '
             'Periksa kabel A/B, power sensor, lalu Scan ulang.',
           ),
         );
@@ -608,67 +606,159 @@ class _HomePageState extends State<HomePage> {
   }
 
   // Satu slave ID pada satu kombinasi setting: ada yang menjawab?
-  // Kalau ada, profil yang setting bawaannya sama dicoba satu-satu
-  // sampai ada yang parameter pertamanya terbaca.
-  Future<DetectedSensor?> _probeSlave(
+  // Kalau ada, profil ditentukan dari blok register + kewajaran
+  // nilai (scan_matching.dart), bukan dari alamat bawaan profil:
+  // sensor di lapangan sering dipindah alamatnya, dan register 0
+  // terbaca di hampir semua sensor.
+  Future<List<int>?> _readBlock(
     SerialTransport transport,
     int slaveId,
+    int function,
+    int address,
+    int count,
     SerialSettings settings,
   ) async {
     try {
       final response = await _onBus(
         () => transport.transact(
-          ModbusFrame.readRegisters(slaveId, 3, 0, 1),
+          ModbusFrame.readRegisters(slaveId, function, address, count),
           timeout: _probeTimeout(settings.baudRate),
         ),
       );
-      final answered =
-          response.length >= 4 &&
-          response[0] == slaveId &&
-          ModbusCrc.isValid(response);
-      if (!answered) return null;
+      return parseRegisterResponse(
+        response,
+        expectedSlaveId: slaveId,
+      ).registers;
     } catch (_) {
       return null;
     }
-    final candidates = _allProfiles
-        .where(
-          (profile) =>
-              profile.defaultSlave == slaveId &&
-              profile.defaultBaud == settings.baudRate &&
-              profile.defaultParity == settings.parity &&
-              profile.defaultStopBits == settings.stopBits &&
-              profile.parameters.isNotEmpty,
-        )
-        .take(24);
-    for (final candidate in candidates) {
-      final firstParameter = candidate.parameters.first;
+  }
+
+  Future<DetectedSensor?> _probeSlave(
+    SerialTransport transport,
+    int slaveId,
+    SerialSettings settings,
+  ) async {
+    // Probe awal register 0. Frame yang datang tapi slave-nya
+    // beda / CRC rusak berarti ada jawaban terlambat dari probe
+    // sebelumnya di bus yang sama: tunggu jeda sepi lalu ulangi
+    // sekali, jangan langsung anggap alamat ini kosong.
+    var answered = false;
+    for (var attempt = 0; attempt < 2 && !answered; attempt++) {
       try {
         final response = await _onBus(
           () => transport.transact(
-            ModbusFrame.readRegisters(
-              slaveId,
-              candidate.function,
-              firstParameter.address,
-              firstParameter.type.registerCount,
-            ),
+            ModbusFrame.readRegisters(slaveId, 3, 0, 1),
             timeout: _probeTimeout(settings.baudRate),
           ),
         );
-        parseRegisterResponse(response, expectedSlaveId: slaveId);
+        answered =
+            response.length >= 4 &&
+            response[0] == slaveId &&
+            ModbusCrc.isValid(response);
+        if (!answered && attempt == 0) {
+          await Future<void>.delayed(interFrameGap);
+        }
+      } catch (_) {
+        return null;
+      }
+    }
+    if (!answered) return null;
+    // Ada yang menjawab: beri jeda antar frame >=500 ms sebelum
+    // frame berikutnya (syarat datasheet W87XM), supaya sensor
+    // lambat tidak diam di probe berikutnya.
+    await Future<void>.delayed(interFrameGap);
+
+    if (_simulation) {
+      return DetectedSensor(
+        slaveId: slaveId,
+        settings: settings,
+        profile: _profile,
+      );
+    }
+
+    // Blok 0..15 sekali baca; sensor yang menolak blok besar
+    // dicoba blok lebih kecil. FC4 dicoba bila FC3 tidak memberi
+    // blok, untuk profil function 4.
+    for (final function in [3, 4]) {
+      List<int>? block;
+      for (final count in [16, 8, 4]) {
+        block = await _readBlock(
+          transport,
+          slaveId,
+          function,
+          0,
+          count,
+          settings,
+        );
+        if (block != null && block.length >= count) break;
+        await Future<void>.delayed(interFrameGap);
+      }
+      if (block == null) continue;
+      final matches = scoreProfiles(
+        _allProfiles,
+        block,
+        slaveId: slaveId,
+        baudRate: settings.baudRate,
+        parity: settings.parity,
+        stopBits: settings.stopBits,
+        function: function,
+      );
+      var profile = confidentMatch(matches);
+      // Sidik jari W87XM: reg 0x0010/0x0014/0x0020. Bila cocok,
+      // keluarga ini pasti, tinggal pilih varian skor tertinggi
+      // di antara W87XM1/W87XP1 dari blok parameternya.
+      final baudCode = await _readBlock(
+        transport,
+        slaveId,
+        3,
+        0x0010,
+        1,
+        settings,
+      );
+      await Future<void>.delayed(interFrameGap);
+      final protocol = await _readBlock(
+        transport,
+        slaveId,
+        3,
+        0x0014,
+        1,
+        settings,
+      );
+      await Future<void>.delayed(interFrameGap);
+      final addressReg = await _readBlock(
+        transport,
+        slaveId,
+        3,
+        0x0020,
+        1,
+        settings,
+      );
+      if (baudCode != null &&
+          protocol != null &&
+          addressReg != null &&
+          isW87Fingerprint(
+            baudCode: baudCode.first,
+            protocol: protocol.first,
+            addressRegister: addressReg.first,
+            slaveId: slaveId,
+            baudRate: settings.baudRate,
+          )) {
+        final w87 = matches.where((m) => isW87Profile(m.profile)).toList();
+        if (w87.isNotEmpty) profile = w87.first.profile;
+      }
+      if (profile != null) {
         return DetectedSensor(
           slaveId: slaveId,
           settings: settings,
-          profile: candidate,
+          profile: profile,
         );
-      } catch (_) {
-        // Profil ini bukan sensornya, coba kandidat berikutnya.
       }
+      // Blok terbaca tapi tidak ada profil yang meyakinkan:
+      // jangan tebak nama. Tetap laporkan sensornya.
+      return DetectedSensor(slaveId: slaveId, settings: settings);
     }
-    return DetectedSensor(
-      slaveId: slaveId,
-      settings: settings,
-      profile: _simulation ? _profile : null,
-    );
+    return DetectedSensor(slaveId: slaveId, settings: settings);
   }
 
   // Verifikasi ketat satu slave+baud ke semua varian parity/stop.

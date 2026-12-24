@@ -48,7 +48,7 @@ class ScanPage extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   'Memindai kombinasi baud rate, parity, stop bit, dan '
-                  'slave ID 0-255 dengan profil $profileName'
+                  'slave ID 1-255 dengan profil $profileName'
                   '${simulationNote ?? ''}.',
                   style: TextStyle(fontSize: 13, color: context.palette.muted),
                 ),

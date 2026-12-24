@@ -32,6 +32,10 @@ String detectedKey(int slaveId, int baudRate) => '$slaveId@$baudRate';
 // daftar berubah: entri baru, kandidat lebih bersih dari error,
 // atau profilnya cocok sedangkan entri lama belum.
 bool mergeDetected(List<DetectedSensor> detected, DetectedSensor candidate) {
+  // Slave 0 broadcast bukan perangkat: sensor seperti W87XM
+  // menjawab di 00 sebagai alias alamat aslinya. Jangan pernah
+  // tampilkan sebagai entri sendiri.
+  if (candidate.slaveId == 0) return false;
   final key = detectedKey(candidate.slaveId, candidate.settings.baudRate);
   final index = detected.indexWhere(
     (entry) => detectedKey(entry.slaveId, entry.settings.baudRate) == key,

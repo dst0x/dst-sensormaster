@@ -1,0 +1,221 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sensor_modbus/core/modbus/register_codec.dart';
+import 'package:sensor_modbus/data/builtin/builtin_profiles.dart';
+import 'package:sensor_modbus/data/models/sensor_profile.dart';
+import 'package:sensor_modbus/features/home/scan_matching.dart';
+
+SensorProfile profile(String id, int slave, List<SensorParameter> parameters) =>
+    SensorProfile(
+      id: id,
+      name: id,
+      defaultSlave: slave,
+      verify: VerifyStatus.terverifikasi,
+      parameters: parameters,
+    );
+
+void main() {
+  // Blok register W87XM khas: suhu 30,0C, RH 70%, iluminasi,
+  // tekanan 1013 hPa, radiasi, hujan, angin 2,5 m/s, arah 180.
+  final w87Block = [
+    300,
+    700,
+    500,
+    0,
+    0,
+    0,
+    10130,
+    400,
+    100,
+    0,
+    0,
+    250,
+    180,
+    180,
+    180,
+    0,
+  ];
+  final w87 = profile('bgt-w87xm1', 1, [
+    const SensorParameter(
+      'Temperature',
+      0,
+      RegisterType.int16,
+      scale: 0.1,
+      unit: '°C',
+    ),
+    const SensorParameter(
+      'Humidity',
+      1,
+      RegisterType.int16,
+      scale: 0.1,
+      unit: '%RH',
+    ),
+    const SensorParameter(
+      'Pressure',
+      6,
+      RegisterType.int16,
+      scale: 0.1,
+      unit: 'hPa',
+    ),
+    const SensorParameter(
+      'Wind speed',
+      11,
+      RegisterType.uint16,
+      scale: 0.01,
+      unit: 'm/s',
+    ),
+    const SensorParameter(
+      'Actual wind direction',
+      12,
+      RegisterType.uint16,
+      unit: '°',
+    ),
+    const SensorParameter('Compass', 14, RegisterType.uint16, unit: '°'),
+    const SensorParameter(
+      'Illumination',
+      2,
+      RegisterType.int16,
+      scale: 10,
+      unit: 'lux',
+    ),
+    const SensorParameter('Radiation', 7, RegisterType.int16, unit: 'W/m²'),
+    const SensorParameter(
+      'Rainfall intensity',
+      9,
+      RegisterType.int16,
+      scale: 0.01,
+      unit: 'mm/min',
+    ),
+    const SensorParameter(
+      'Accumulated rainfall',
+      10,
+      RegisterType.int16,
+      scale: 0.1,
+      unit: 'mm',
+    ),
+    const SensorParameter(
+      'Ultrasonic wind direction',
+      13,
+      RegisterType.uint16,
+      unit: '°',
+    ),
+  ]);
+  final rk50007 = profile('rika-rk500-07', 8, [
+    const SensorParameter('Turbidity', 0, RegisterType.float32, unit: 'NTU'),
+  ]);
+
+  test('W87XM di slave 7 tidak cocok MEC10', () {
+    final matches = scoreProfiles(
+      [w87, ...builtinProfiles],
+      w87Block,
+      slaveId: 7,
+      baudRate: 9600,
+      parity: 'N',
+      stopBits: 1,
+      function: 3,
+    );
+    expect(confidentMatch(matches)?.id, 'bgt-w87xm1');
+  });
+
+  test('W87XM di slave 8 tidak cocok RK500-07', () {
+    final matches = scoreProfiles(
+      [w87, rk50007],
+      w87Block,
+      slaveId: 8,
+      baudRate: 9600,
+      parity: 'N',
+      stopBits: 1,
+      function: 3,
+    );
+    expect(confidentMatch(matches)?.id, 'bgt-w87xm1');
+    // Float dari dua register integer W87XM adalah denormal.
+    expect(matches.where((m) => m.profile.id == 'rika-rk500-07'), isEmpty);
+  });
+
+  test('blok ambigu tidak ditebak namanya', () {
+    final a = profile('a', 1, [
+      const SensorParameter(
+        'Temperature',
+        0,
+        RegisterType.int16,
+        scale: 0.1,
+        unit: '°C',
+      ),
+      const SensorParameter(
+        'Humidity',
+        1,
+        RegisterType.int16,
+        scale: 0.1,
+        unit: '%RH',
+      ),
+      const SensorParameter(
+        'Pressure',
+        6,
+        RegisterType.int16,
+        scale: 0.1,
+        unit: 'hPa',
+      ),
+    ]);
+    final b = profile('b', 2, [
+      const SensorParameter(
+        'Temperature',
+        0,
+        RegisterType.int16,
+        scale: 0.1,
+        unit: '°C',
+      ),
+      const SensorParameter(
+        'Humidity',
+        1,
+        RegisterType.int16,
+        scale: 0.1,
+        unit: '%RH',
+      ),
+      const SensorParameter(
+        'Pressure',
+        6,
+        RegisterType.int16,
+        scale: 0.1,
+        unit: 'hPa',
+      ),
+    ]);
+    final matches = scoreProfiles(
+      [a, b],
+      w87Block,
+      slaveId: 7,
+      baudRate: 9600,
+      parity: 'N',
+      stopBits: 1,
+      function: 3,
+    );
+    expect(confidentMatch(matches), isNull);
+  });
+
+  test('sidik jari W87XM dari register config datasheet', () {
+    expect(
+      isW87Fingerprint(
+        baudCode: 2,
+        protocol: 1,
+        addressRegister: 7,
+        slaveId: 7,
+        baudRate: 9600,
+      ),
+      isTrue,
+    );
+    expect(
+      isW87Fingerprint(
+        baudCode: 2,
+        protocol: 1,
+        addressRegister: 1,
+        slaveId: 7,
+        baudRate: 9600,
+      ),
+      isFalse,
+    );
+  });
+
+  test('timeout dan jeda antar frame memenuhi syarat W87XM', () {
+    expect(probeTimeout(9600).inMilliseconds, greaterThanOrEqualTo(600));
+    expect(probeTimeout(115200).inMilliseconds, greaterThanOrEqualTo(500));
+    expect(interFrameGap.inMilliseconds, greaterThanOrEqualTo(500));
+  });
+}
