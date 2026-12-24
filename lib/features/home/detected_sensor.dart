@@ -12,6 +12,12 @@ class DetectedSensor {
   // menampilkan "Kandidat: MEC10, ..." untuk dipilih manual,
   // bukan generik "profil belum cocok" tanpa petunjuk.
   final List<SensorProfile> candidates;
+  // Skor kandidat sejajar dengan candidates, dan blok register
+  // mentah yang dibaca saat scan. Ditampilkan di kartu untuk
+  // perangkat belum cocok supaya bukti lapangan bisa dikirim
+  // apa adanya, bukan ditebak dari screenshot.
+  final List<double> candidateScores;
+  final List<int> rawRegisters;
   // Byte parity/framing error saat verifikasi ketat; 0 berarti
   // setting ini bersih, bukan hasil toleransi penerima.
   final int frameErrors;
@@ -21,8 +27,40 @@ class DetectedSensor {
     required this.settings,
     this.profile,
     this.candidates = const [],
+    this.candidateScores = const [],
+    this.rawRegisters = const [],
     this.frameErrors = 0,
   });
+  // Teks diagnostik siap salin: slave, setting, kandidat+skor,
+  // register mentah desimal dan hex.
+  String get diagnosticText {
+    final buffer = StringBuffer(
+      'Slave $slaveId · ${settings.label} · '
+      '${profile?.displayName ?? 'profil belum cocok'}',
+    );
+    if (candidates.isNotEmpty) {
+      buffer.write('\nKandidat: ');
+      for (var i = 0; i < candidates.length; i++) {
+        final score = i < candidateScores.length
+            ? ' skor ${candidateScores[i].toStringAsFixed(1)}'
+            : '';
+        buffer.write(
+          '${i + 1}. ${candidates[i].displayName}$score'
+          '${i + 1 < candidates.length ? ', ' : ''}',
+        );
+      }
+    }
+    if (rawRegisters.isNotEmpty) {
+      buffer.write(
+        '\nRegister 0-${rawRegisters.length - 1}: '
+        '${rawRegisters.join(', ')}',
+      );
+      buffer.write(
+        '\nHex: ${rawRegisters.map((r) => '0x${r.toRadixString(16).padLeft(4, '0')}').join(', ')}',
+      );
+    }
+    return buffer.toString();
+  }
 }
 
 // Penerima RS485 banyak yang toleran parity/stop bit: sensor ikut
@@ -55,7 +93,10 @@ bool mergeDetected(List<DetectedSensor> detected, DetectedSensor candidate) {
       (existing.profile == null && candidate.profile != null) ||
       (existing.profile == null &&
           existing.candidates.isEmpty &&
-          candidate.candidates.isNotEmpty);
+          candidate.candidates.isNotEmpty) ||
+      (existing.profile == null &&
+          existing.rawRegisters.isEmpty &&
+          candidate.rawRegisters.isNotEmpty);
   if (cleaner || betterProfile) {
     detected[index] = candidate;
     return true;

@@ -163,6 +163,36 @@ List<ProfileMatch> scoreProfiles(
     // Sentinel channel kosong adalah pola keluarga W87XM, bukan
     // bukti melawan; beri sedikit nilai bila sisanya wajar.
     if (sentinel > 0 && matched >= 3) score += 0.25;
+    // Sidik jari MEC10 terverifikasi lapangan (mbpoll slave 7,
+    // 9600 8N1, FC03 reg 0-5 suhu/VWC /100, EC, salinitas, TDS,
+    // epsilon /100): keenamnya wajar sebagai tanah DAN register
+    // 6-15 kosong/nol, karena peta MEC10 berhenti di reg 5.
+    // Profil cuaca membaca nol itu sebagai hujan/angin 0 dan
+    // menang margin, soil tampil belum cocok (24 Des 13:58).
+    // Bukan slave-saja: nilai tanah + ekor kosong yang membedakan
+    // dari W87XM (tekanan 10130 di reg 6, ekor tidak kosong).
+    if (profile.id == 'soil-mec10' &&
+        function == 3 &&
+        baudRate == 9600 &&
+        registers.length >= 6) {
+      final tempRaw = registers[0] > 0x7FFF
+          ? registers[0] - 0x10000
+          : registers[0];
+      final soilPlausible =
+          tempRaw >= -2000 &&
+          tempRaw <= 6000 &&
+          registers[1] <= 10000 &&
+          registers[2] <= 20000 &&
+          registers[3] <= 20000 &&
+          registers[4] <= 20000 &&
+          (registers[5] == 0 || (registers[5] >= 100 && registers[5] <= 8000));
+      final nonzero = registers.take(6).where((r) => r != 0).length;
+      final tail = registers.skip(6).toList();
+      final tailEmpty =
+          tail.isEmpty ||
+          tail.where((r) => r == 0).length >= (tail.length * 3 + 3) ~/ 4;
+      if (soilPlausible && nonzero >= 3 && tailEmpty) score += 4;
+    }
     matches.add(ProfileMatch(profile, score, matched));
   }
   matches.sort((a, b) => b.score.compareTo(a.score));

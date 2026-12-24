@@ -136,18 +136,59 @@ void main() {
     // 250, TDS 350, epsilon 15, register 6-15 nol. Dulu profil
     // cuaca/gas belasan parameter menang skor karena nol terbaca
     // hujan/angin/radiasi 0 dan satuan generik lolos semua.
-    final mecBlock = [2996, 3500, 500, 250, 350, 1500, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    final mecBlock = [
+      2996,
+      3500,
+      500,
+      250,
+      350,
+      1500,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+    ];
     final gas = profile('gas', 1, [
-      const SensorParameter('Noise', 1, RegisterType.uint16, scale: 0.1, unit: 'dB'),
+      const SensorParameter(
+        'Noise',
+        1,
+        RegisterType.uint16,
+        scale: 0.1,
+        unit: 'dB',
+      ),
       const SensorParameter('H2S', 2, RegisterType.uint16, unit: 'ppb'),
       const SensorParameter('SO2', 3, RegisterType.uint16, unit: 'ppb'),
       const SensorParameter('NO2', 4, RegisterType.uint16, unit: 'ppb'),
       const SensorParameter('CO', 5, RegisterType.uint16, unit: 'ppb'),
       const SensorParameter('O3', 6, RegisterType.uint16, unit: 'ppb'),
       const SensorParameter('PM2.5', 7, RegisterType.uint16, unit: 'µg/m³'),
-      const SensorParameter('Pressure', 11, RegisterType.uint16, scale: 0.1, unit: 'hPa'),
-      const SensorParameter('Wind speed', 12, RegisterType.uint16, scale: 0.01, unit: 'm/s'),
-      const SensorParameter('Rainfall', 14, RegisterType.uint16, scale: 0.1, unit: 'mm'),
+      const SensorParameter(
+        'Pressure',
+        11,
+        RegisterType.uint16,
+        scale: 0.1,
+        unit: 'hPa',
+      ),
+      const SensorParameter(
+        'Wind speed',
+        12,
+        RegisterType.uint16,
+        scale: 0.01,
+        unit: 'm/s',
+      ),
+      const SensorParameter(
+        'Rainfall',
+        14,
+        RegisterType.uint16,
+        scale: 0.1,
+        unit: 'mm',
+      ),
     ]);
     final matches = scoreProfiles(
       [w87, gas, ...builtinProfiles],
@@ -159,6 +200,22 @@ void main() {
       function: 3,
     );
     expect(matches.first.profile.id, 'soil-mec10');
+    expect(confidentMatch(matches)?.id, 'soil-mec10');
+  });
+
+  test('MEC10 tanah kering epsilon nol tetap cocok', () {
+    // Varian lapangan lain: VWC rendah, EC/salinitas/TDS kecil,
+    // epsilon 0 (opsional), ekor reg 6-15 nol.
+    final dry = [2850, 1200, 80, 40, 60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    final matches = scoreProfiles(
+      [w87, ...builtinProfiles],
+      dry,
+      slaveId: 7,
+      baudRate: 9600,
+      parity: 'N',
+      stopBits: 1,
+      function: 3,
+    );
     expect(confidentMatch(matches)?.id, 'soil-mec10');
   });
 

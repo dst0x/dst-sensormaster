@@ -606,7 +606,12 @@ class _HomePageState extends State<HomePage> {
             // adanya.
             final resolved = _simulation
                 ? candidate
-                : await _resolveSettings(transport, slaveId, settings, candidate);
+                : await _resolveSettings(
+                    transport,
+                    slaveId,
+                    settings,
+                    candidate,
+                  );
             if (resolved == null || cancelled()) continue;
             // Resolusi membuka port bergantian; kembalikan ke
             // kombinasi scan yang sedang berjalan.
@@ -827,6 +832,9 @@ class _HomePageState extends State<HomePage> {
           slaveId: slaveId,
           settings: settings,
           profile: profile,
+          candidates: matches.take(3).map((m) => m.profile).toList(),
+          candidateScores: matches.take(3).map((m) => m.score).toList(),
+          rawRegisters: block,
         );
       }
       // Blok terbaca tapi tidak ada profil yang meyakinkan:
@@ -841,6 +849,8 @@ class _HomePageState extends State<HomePage> {
         slaveId: slaveId,
         settings: settings,
         candidates: matches.take(3).map((m) => m.profile).toList(),
+        candidateScores: matches.take(3).map((m) => m.score).toList(),
+        rawRegisters: block,
       );
     }
     return DetectedSensor(slaveId: slaveId, settings: settings);
@@ -925,10 +935,22 @@ class _HomePageState extends State<HomePage> {
     }
     final probed = await _probeSlave(transport, slaveId, chosen);
     if (probed == null) return candidate;
+    // Kandidat/skor/register mentah wajib ikut: membuangnya di
+    // sini membuat kartu tampil generik "profil belum cocok"
+    // tanpa kandidat (lapangan 24 Des 13:58, slave 7 soil).
     return DetectedSensor(
       slaveId: slaveId,
       settings: chosen,
       profile: probed.profile,
+      candidates: probed.candidates.isNotEmpty
+          ? probed.candidates
+          : candidate.candidates,
+      candidateScores: probed.candidateScores.isNotEmpty
+          ? probed.candidateScores
+          : candidate.candidateScores,
+      rawRegisters: probed.rawRegisters.isNotEmpty
+          ? probed.rawRegisters
+          : candidate.rawRegisters,
       frameErrors: cleanest,
     );
   }
@@ -1388,10 +1410,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
                 const SizedBox(width: 10),
-                Expanded(
-                  flex: 42,
-                  child: _mainParameterGrid(),
-                ),
+                Expanded(flex: 42, child: _mainParameterGrid()),
                 const SizedBox(width: 10),
                 Expanded(
                   flex: 28,
@@ -1435,7 +1454,6 @@ class _HomePageState extends State<HomePage> {
     };
     _writeCommunicationRegister(label, registerAddress, registerValue);
   }
-
 
   Widget _configPage() {
     return ConfigForm(

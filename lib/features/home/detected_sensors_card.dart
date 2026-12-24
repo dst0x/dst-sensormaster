@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/features/home/detected_sensor.dart';
 
@@ -116,12 +117,28 @@ class DetectedSensorsCard extends StatelessWidget {
       subtitle: Text(
         'Slave ${sensor.slaveId} · ${sensor.settings.label}'
         '${profile != null ? ' · ${profile.category}' : ''}'
-        '${profile == null && sensor.candidates.isNotEmpty ? '\nKandidat: ${sensor.candidates.map((c) => c.displayName).join(', ')} — pilih manual' : ''}',
+        // Diagnostik perangkat belum cocok harus terlihat di
+        // kartu, bukan hanya di log: kandidat+skor dan register
+        // mentah adalah bukti untuk memperbaiki pencocokan.
+        '${profile == null ? '\n${sensor.diagnosticText.split('\n').skip(1).join('\n')}' : ''}'
+        '${profile == null && sensor.candidates.isEmpty && sensor.rawRegisters.isEmpty ? 'Diagnostik belum terbaca — scan ulang, lalu salin log SCAN.' : ''}',
         style: TextStyle(fontSize: 12, color: context.palette.muted),
       ),
-      trailing: FilledButton(
-        onPressed: () => onRead(sensor),
-        child: const Text('Baca'),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (profile == null)
+            IconButton(
+              tooltip: 'Salin diagnostik',
+              icon: const Icon(Icons.copy_outlined, size: 18),
+              onPressed: () =>
+                  Clipboard.setData(ClipboardData(text: sensor.diagnosticText)),
+            ),
+          FilledButton(
+            onPressed: () => onRead(sensor),
+            child: const Text('Baca'),
+          ),
+        ],
       ),
     );
   }
