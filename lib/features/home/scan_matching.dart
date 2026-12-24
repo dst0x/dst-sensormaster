@@ -35,6 +35,11 @@ Duration probeTimeout(int baudRate) {
 // selama itu karena timeout-nya sendiri sudah jeda sepi.
 const interFrameGap = Duration(milliseconds: 550);
 
+// Jeda antar percobaan alamat. Tanpa ini alamat berikutnya
+// langsung ditembak begitu timeout habis, dan jawaban terlambat
+// bisa menabrak probe itu.
+const scanAddressGap = Duration(milliseconds: 100);
+
 class ProfileMatch {
   final SensorProfile profile;
   final double score;

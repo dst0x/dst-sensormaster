@@ -622,6 +622,7 @@ class _HomePageState extends State<HomePage> {
             );
             if (alreadyFound) continue;
             final candidate = await _probeSlave(transport, slaveId, settings);
+            await Future<void>.delayed(scanAddressGap);
             if (candidate == null || cancelled()) continue;
             // Kandidat diverifikasi ketat ke semua varian
             // parity/stop pada baud ini: setting asli sensor yang
