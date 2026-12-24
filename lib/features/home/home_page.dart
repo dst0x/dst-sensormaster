@@ -609,7 +609,7 @@ class _HomePageState extends State<HomePage> {
               if (mergeDetected(_detectedSensors, resolved)) {
                 _scanMessages.add(
                   'Ditemukan: slave $slaveId, ${resolved.settings.label}'
-                  '${resolved.profile != null ? ' — ${resolved.profile!.displayName}' : ' — profil belum cocok, pilih manual'}',
+                  '${resolved.profile != null ? ' — ${resolved.profile!.displayName}${resolved.identity == IdentityStatus.belumTentu ? ' (menjawab, belum tentu profil ini)' : ''}' : ' — profil belum cocok, pilih manual'}',
                 );
               }
             });
@@ -702,7 +702,7 @@ class _HomePageState extends State<HomePage> {
     final profile = _profile;
     final range = profileProbeRange(profile);
     List<int>? block;
-    for (final count in [range.count, 8, 4, 1]) {
+    for (final count in {range.count, 8, 4, 1}) {
       if (count > range.count) continue;
       block = await _readBlock(
         transport,
@@ -728,20 +728,50 @@ class _HomePageState extends State<HomePage> {
       '${settings.label} register: ${block.join(', ')}',
     );
     if (!profileScanAccepts(block)) return null;
-    if (range.address == 0 &&
-        !_simulation &&
-        !profileBlockPlausible(profile, block, slaveId: slaveId)) {
-      _logFrame(
-        'SCAN slave $slaveId menjawab, nilai di luar kewajaran '
-        '${profile.displayName} (peringatan saja, tetap '
-        'terdeteksi sebagai profil terpilih)',
-      );
+    // Menjawab tidak otomatis berarti profil ini: soil MEC10
+    // slave 7 ikut tampil sebagai BGT-W87XM1 (24 Des 14:48).
+    // Tetap tampilkan yang menjawab, tapi konfirmasi identitas
+    // dari sidik jari bila ada; tidak cocok / tidak terbaca =
+    // label peringatan, bukan nama polos.
+    List<int>? w87Config;
+    if (isW87Profile(profile) && !_simulation) {
+      w87Config = [];
+      for (final address in [0x0010, 0x0014, 0x0020]) {
+        final value = await _readBlock(
+          transport,
+          slaveId,
+          3,
+          address,
+          1,
+          settings,
+        );
+        if (value == null || value.isEmpty) {
+          w87Config = null;
+          break;
+        }
+        w87Config!.add(value.first);
+        await Future<void>.delayed(interFrameGap);
+      }
     }
+    final identity = _simulation
+        ? null
+        : profileIdentityStatus(
+            profile,
+            block,
+            slaveId: slaveId,
+            w87Config: w87Config,
+          );
+    _logFrame(
+      'SCAN slave $slaveId menjawab sebagai '
+      '${profile.displayName}: '
+      '${identity == IdentityStatus.terkonfirmasi ? 'terkonfirmasi' : 'belum tentu profil ini'}',
+    );
     return DetectedSensor(
       slaveId: slaveId,
       settings: settings,
       profile: profile,
       rawRegisters: block,
+      identity: identity,
     );
   }
 

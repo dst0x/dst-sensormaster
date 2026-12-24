@@ -1,5 +1,6 @@
 import 'package:sensor_modbus/core/transport/serial_transport.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
+import 'package:sensor_modbus/features/home/scan_matching.dart';
 
 // Satu perangkat yang menjawab saat auto-scan. profile bisa null kalau
 // tidak ada profil yang cocok dengan setting-nya; pengguna tetap bisa
@@ -21,6 +22,12 @@ class DetectedSensor {
   // Byte parity/framing error saat verifikasi ketat; 0 berarti
   // setting ini bersih, bukan hasil toleransi penerima.
   final int frameErrors;
+  // Status identitas scan profil terpilih; null di auto-scan /
+  // simulasi (tidak ada label konfirmasi). belumTentu berarti
+  // slave menjawab tapi sidik jari profil terpilih tidak cocok
+  // atau tidak terbaca: tampil dengan peringatan, bukan nama
+  // polos, tapi tetap bisa dibaca.
+  final IdentityStatus? identity;
 
   const DetectedSensor({
     required this.slaveId,
@@ -30,13 +37,16 @@ class DetectedSensor {
     this.candidateScores = const [],
     this.rawRegisters = const [],
     this.frameErrors = 0,
+    this.identity,
   });
   // Teks diagnostik siap salin: slave, setting, kandidat+skor,
   // register mentah desimal dan hex.
   String get diagnosticText {
     final buffer = StringBuffer(
       'Slave $slaveId · ${settings.label} · '
-      '${profile?.displayName ?? 'profil belum cocok'}',
+      '${profile?.displayName ?? 'profil belum cocok'}'
+      '${identity == IdentityStatus.terkonfirmasi ? ' (terkonfirmasi)' : ''}'
+      '${identity == IdentityStatus.belumTentu ? ' (menjawab — belum tentu profil ini)' : ''}',
     );
     if (candidates.isNotEmpty) {
       buffer.write('\nKandidat: ');
@@ -90,6 +100,8 @@ bool mergeDetected(List<DetectedSensor> detected, DetectedSensor candidate) {
   final existing = detected[index];
   final cleaner = candidate.frameErrors < existing.frameErrors;
   final betterProfile =
+      (existing.identity == IdentityStatus.belumTentu &&
+          candidate.identity == IdentityStatus.terkonfirmasi) ||
       (existing.profile == null && candidate.profile != null) ||
       (existing.profile == null &&
           existing.candidates.isEmpty &&

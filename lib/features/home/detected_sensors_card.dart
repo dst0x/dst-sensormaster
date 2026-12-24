@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/features/home/detected_sensor.dart';
+import 'package:sensor_modbus/features/home/scan_matching.dart';
 
 class DetectedSensorsCard extends StatelessWidget {
   final bool scanning;
@@ -126,6 +127,8 @@ class DetectedSensorsCard extends StatelessWidget {
       subtitle: Text(
         'Slave ${sensor.slaveId} · ${sensor.settings.label}'
         '${profile != null ? ' · ${profile.category}' : ''}'
+        '${sensor.identity == IdentityStatus.terkonfirmasi ? '\nTerkonfirmasi sidik jari profil ini' : ''}'
+        '${sensor.identity == IdentityStatus.belumTentu ? '\nMenjawab — belum tentu profil ini' : ''}'
         // Diagnostik perangkat belum cocok harus terlihat di
         // kartu, bukan hanya di log: kandidat+skor dan register
         // mentah adalah bukti untuk memperbaiki pencocokan.

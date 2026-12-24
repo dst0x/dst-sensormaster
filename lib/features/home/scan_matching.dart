@@ -174,34 +174,8 @@ List<ProfileMatch> scoreProfiles(
     // membedakan dari W87XM (tekanan 10130 reg 6, ekor ramai),
     // yang juga punya sidik jari config sendiri.
     if (profile.id == 'soil-mec10' &&
-        function == 3 &&
-        baudRate == 9600 &&
-        registers.length >= 7) {
-      final tempRaw = registers[0] > 0x7FFF
-          ? registers[0] - 0x10000
-          : registers[0];
-      final soilPlausible =
-          tempRaw >= -2000 &&
-          tempRaw <= 6000 &&
-          registers[1] <= 10000 &&
-          registers[2] <= 20000 &&
-          registers[3] <= 20000 &&
-          registers[4] <= 20000 &&
-          (registers[5] == 0 || (registers[5] >= 100 && registers[5] <= 8000));
-      final nonzero = registers.take(7).where((r) => r != 0).length;
-      // Ekor jauh mulai reg 7; blok pendek (<=8, sensor menolak
-      // blok 16) tidak memberi bukti ekor, jangan menghukum.
-      final tail = registers.skip(7).toList();
-      final tailEmpty =
-          registers.length <= 8 ||
-          tail.where((r) => r == 0).length >= (tail.length * 3 + 3) ~/ 4;
-      final sparseSoil =
-          registers[1] <= 10000 &&
-          registers[6] <= 20000 &&
-          registers.take(7).where((r) => r == 0).length >= 3;
-      if (soilPlausible && nonzero >= 2 && sparseSoil && tailEmpty) {
-        score += 4;
-      }
+        mec10SoilPattern(registers, function: function, baudRate: baudRate)) {
+      score += 4;
     }
     matches.add(ProfileMatch(profile, score, matched));
   }
@@ -227,6 +201,86 @@ SensorProfile? confidentMatch(List<ProfileMatch> matches) {
     }
   }
   return best.profile;
+}
+
+// Pola tanah kering MEC10 dari bukti lapangan 24 Des 14:03
+// slave 7: reg 0-6 = 2911,0,0,0,91,0,523. Suhu 29,11 C wajar,
+// VWC/EC/salinitas nol (tanah kering / kanal kosong), reg 6 =
+// 523 belum terpetakan (datasheet MEC10 tidak ada; jangan
+// ditafsirkan sebagai epsilon/EC). Ekor jauh kosong membedakan
+// dari W87XM (tekanan 10130 reg 6, ekor ramai).
+bool mec10SoilPattern(
+  List<int> registers, {
+  required int function,
+  required int baudRate,
+}) {
+  if (function != 3 || baudRate != 9600 || registers.length < 7) {
+    return false;
+  }
+  final tempRaw = registers[0] > 0x7FFF ? registers[0] - 0x10000 : registers[0];
+  final soilPlausible =
+      tempRaw >= 1000 &&
+      tempRaw <= 6000 &&
+      registers[1] <= 10000 &&
+      registers[2] <= 20000 &&
+      registers[3] <= 20000 &&
+      registers[4] <= 20000 &&
+      (registers[5] == 0 || (registers[5] >= 100 && registers[5] <= 8000));
+  final nonzero = registers.take(7).where((r) => r != 0).length;
+  final tail = registers.skip(7).toList();
+  final tailEmpty =
+      registers.length <= 8 ||
+      tail.where((r) => r == 0).length >= (tail.length * 3 + 3) ~/ 4;
+  final sparseSoil =
+      registers[1] <= 10000 &&
+      registers[6] <= 20000 &&
+      registers.take(7).where((r) => r == 0).length >= 3;
+  return soilPlausible && nonzero >= 2 && sparseSoil && tailEmpty;
+}
+
+// Status identitas hasil scan profil terpilih. Menjawab saja
+// tidak cukup jadi nama polos: slave 7 soil MEC10 ikut tampil
+// sebagai BGT-W87XM1 saat profil itu yang dipilih (24 Des
+// 14:48). Yang menjawab tetap ditampilkan, tapi labelnya
+// membedakan sidik jari cocok vs belum tentu profil ini.
+enum IdentityStatus { terkonfirmasi, belumTentu }
+
+// Tentukan status dari blok + sidik jari yang berhasil dibaca.
+// [w87Config] isi [kodeBaud, protokol, registerAlamat] untuk
+// profil W87, null bila tidak terbaca. Profil tanpa sidik jari
+// khusus memakai kewajaran blok sebagai konfirmasi nilai.
+IdentityStatus profileIdentityStatus(
+  SensorProfile profile,
+  List<int> registers, {
+  required int slaveId,
+  List<int>? w87Config,
+}) {
+  if (isW87Profile(profile)) {
+    if (w87Config != null &&
+        w87Config.length >= 3 &&
+        isW87Fingerprint(
+          baudCode: w87Config[0],
+          protocol: w87Config[1],
+          addressRegister: w87Config[2],
+          slaveId: slaveId,
+          baudRate: profile.defaultBaud,
+        )) {
+      return IdentityStatus.terkonfirmasi;
+    }
+    return IdentityStatus.belumTentu;
+  }
+  if (profile.id == 'soil-mec10') {
+    return mec10SoilPattern(
+          registers,
+          function: profile.function,
+          baudRate: profile.defaultBaud,
+        )
+        ? IdentityStatus.terkonfirmasi
+        : IdentityStatus.belumTentu;
+  }
+  return profileBlockPlausible(profile, registers, slaveId: slaveId)
+      ? IdentityStatus.terkonfirmasi
+      : IdentityStatus.belumTentu;
 }
 
 // Sidik jari keluarga W87XM/W87XP1 dari datasheet (tidak ada
@@ -281,7 +335,10 @@ Duration quietDelayNeeded(DateTime? lastBusActivity, DateTime now) {
     final first = profile.parameters.first;
     return (address: first.address, count: first.type.registerCount);
   }
-  return (address: 0, count: maxEnd.clamp(1, 16));
+  // Minimal 8 register: sidik jari MEC10 butuh reg 6-7 di luar
+  // peta parameternya (6 parameter), blok 6 tidak pernah
+  // terkonfirmasi.
+  return (address: 0, count: maxEnd.clamp(8, 16));
 }
 
 // Penerimaan scan profil terpilih (Dani 24 Des 14:39): user

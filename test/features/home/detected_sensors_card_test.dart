@@ -5,6 +5,7 @@ import 'package:sensor_modbus/core/transport/serial_transport.dart';
 import 'package:sensor_modbus/data/models/sensor_profile.dart';
 import 'package:sensor_modbus/features/home/detected_sensor.dart';
 import 'package:sensor_modbus/features/home/detected_sensors_card.dart';
+import 'package:sensor_modbus/features/home/scan_matching.dart';
 
 void main() {
   testWidgets('temuan tampil progresif saat scan masih berjalan', (
@@ -78,5 +79,42 @@ void main() {
     expect(find.textContaining('Kandidat: 1. MEC10 skor 6.5'), findsOneWidget);
     expect(find.textContaining('Register 0-7: 2996, 3500'), findsOneWidget);
     expect(find.byTooltip('Salin diagnostik'), findsOneWidget);
+  });
+
+  testWidgets('menjawab belum tentu profil ini tampil peringatan', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: sensorTheme(Brightness.dark),
+        home: Scaffold(
+          body: DetectedSensorsCard(
+            scanning: false,
+            scanProgress: '',
+            hasScanned: true,
+            detected: const [
+              DetectedSensor(
+                slaveId: 7,
+                settings: SerialSettings(9600, 'N', 1),
+                profile: SensorProfile(
+                  id: 'bgt-w87xm1',
+                  name: 'BGT-W87XM1',
+                  parameters: [],
+                ),
+                identity: IdentityStatus.belumTentu,
+              ),
+            ],
+            onRescan: () {},
+            onCancelScan: () {},
+            onRead: (_) {},
+          ),
+        ),
+      ),
+    );
+    expect(
+      find.textContaining('Menjawab — belum tentu profil ini'),
+      findsOneWidget,
+    );
+    expect(find.text('Baca'), findsOneWidget);
   });
 }

@@ -411,9 +411,75 @@ void profileScanTests() {
       expect(profileScanAccepts([0, 0, 0, 0]), isTrue);
       expect(profileScanAccepts([]), isFalse);
     });
+    test('identitas W87 terkonfirmasi hanya dari sidik jari config', () {
+      final w87 = profile('bgt-w87xm1', 1, [
+        const SensorParameter(
+          'Temperature',
+          0,
+          RegisterType.int16,
+          scale: 0.1,
+          unit: '°C',
+        ),
+      ]);
+      // Slave 8 asli: blok 289,585,3276 + config baud code 2
+      // (2x4800=9600), protokol 1, alamat 8.
+      expect(
+        profileIdentityStatus(
+          w87,
+          [289, 585, 3276, 0, 0, 0],
+          slaveId: 8,
+          w87Config: [2, 1, 8],
+        ),
+        IdentityStatus.terkonfirmasi,
+      );
+      // Slave 7 soil MEC10 menjawab profil W87: config tidak
+      // cocok / tidak terbaca = belum tentu, bukan nama polos.
+      expect(
+        profileIdentityStatus(
+          w87,
+          [2911, 0, 0, 0, 91, 0, 523, 0],
+          slaveId: 7,
+          w87Config: [0, 0, 0],
+        ),
+        IdentityStatus.belumTentu,
+      );
+      expect(
+        profileIdentityStatus(w87, [289, 585, 3276], slaveId: 8),
+        IdentityStatus.belumTentu,
+      );
+    });
+    test('identitas MEC10 dari pola tanah kering asli', () {
+      expect(
+        profileIdentityStatus(mec10, [
+          2911,
+          0,
+          0,
+          0,
+          91,
+          0,
+          523,
+          0,
+        ], slaveId: 7),
+        IdentityStatus.terkonfirmasi,
+      );
+      // Blok cuaca bukan MEC10.
+      expect(
+        profileIdentityStatus(mec10, [
+          300,
+          700,
+          500,
+          0,
+          0,
+          0,
+          10130,
+          400,
+        ], slaveId: 8),
+        IdentityStatus.belumTentu,
+      );
+    });
     test('rentang probe mengikuti parameter profil', () {
       expect(profileProbeRange(mec10).address, 0);
-      expect(profileProbeRange(mec10).count, 6);
+      expect(profileProbeRange(mec10).count, 8);
       final far = profile('far', 1, [
         const SensorParameter('X', 0x0100, RegisterType.float32),
       ]);
