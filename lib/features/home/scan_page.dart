@@ -11,7 +11,6 @@ class ScanPage extends StatelessWidget {
   final List<String> scanMessages;
   final VoidCallback onStartScan;
   final VoidCallback onCancelScan;
-  final Widget connectionCard;
 
   const ScanPage({
     super.key,
@@ -21,7 +20,6 @@ class ScanPage extends StatelessWidget {
     required this.scanMessages,
     required this.onStartScan,
     required this.onCancelScan,
-    required this.connectionCard,
   });
 
   @override
@@ -36,7 +34,7 @@ class ScanPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Auto-scan semua sensor',
+                  'Auto-scan sensor',
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 14.5,
@@ -45,12 +43,11 @@ class ScanPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Memindai semua sensor di bus: kombinasi baud '
-                  'rate, parity, stop bit, dan slave ID 1-255, lalu '
-                  'mencocokkan ke semua profil'
-                  '${simulationNote ?? ''}. Tidak terpaku profil '
-                  'terpilih; untuk mencari satu profil tertentu '
-                  'pakai Scan ulang di Baca Sensor.',
+                  'Memindai semua sensor di bus — tidak terpaku ke '
+                  'profil yang dipilih. Kombinasi baud rate, parity, '
+                  'stop bit, dan slave ID 1–255 dicoba satu per satu, '
+                  'lalu profilnya dicocokkan dari jawaban register'
+                  '${simulationNote ?? ''}.',
                   style: TextStyle(fontSize: 13, color: context.palette.muted),
                 ),
                 const SizedBox(height: 10),
@@ -94,8 +91,6 @@ class ScanPage extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 11),
-        connectionCard,
       ],
     );
   }

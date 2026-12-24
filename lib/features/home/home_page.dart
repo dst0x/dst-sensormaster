@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:sensor_modbus/app/app_theme.dart';
 import 'package:sensor_modbus/app/parameter_settings.dart';
 import 'package:sensor_modbus/core/modbus/modbus_crc.dart';
@@ -19,12 +19,13 @@ import 'package:sensor_modbus/features/calibration/calibration_page.dart';
 import 'package:sensor_modbus/features/catalog/catalog_view.dart';
 import 'package:sensor_modbus/features/catalog/custom_profile_dialog.dart';
 import 'package:sensor_modbus/features/config/config_form.dart';
-import 'package:sensor_modbus/features/home/connection_card.dart';
+import 'package:sensor_modbus/features/home/app_menu_bar.dart';
 import 'package:sensor_modbus/features/home/detected_sensor.dart';
 import 'package:sensor_modbus/features/home/detected_sensors_card.dart';
 import 'package:sensor_modbus/features/home/frame_log_card.dart';
 import 'package:sensor_modbus/features/home/parameter_grid.dart';
 import 'package:sensor_modbus/features/home/parameter_picker_panel.dart';
+import 'package:sensor_modbus/features/home/profile_card.dart';
 import 'package:sensor_modbus/features/home/scan_matching.dart';
 import 'package:sensor_modbus/features/home/scan_page.dart';
 import 'package:sensor_modbus/shared/widgets/glass_nav_bar.dart';
@@ -100,8 +101,8 @@ class _HomePageState extends State<HomePage> {
   DateTime? _lastBusActivity;
   final _lastReadAt = ValueNotifier<DateTime?>(null);
   String _statusText =
-      'Belum terhubung. Pilih profil, lalu Hubungkan '
-      '(mode Simulasi bisa dicoba tanpa hardware).';
+      'Belum terhubung. Pilih profil, lalu Hubungkan lewat '
+      'menu Connect (mode Simulasi bisa dicoba tanpa hardware).';
 
   bool _scanning = false;
   // Naik tiap scan dibatalkan; loop scan lama berhenti di putaran
@@ -352,8 +353,9 @@ class _HomePageState extends State<HomePage> {
         _statusText = enabled
             ? 'Mode Simulasi aktif. Tekan Hubungkan untuk membaca '
                   'sensor virtual, atau Scan untuk memindai.'
-            : 'Simulasi dimatikan. Port belum terhubung — pilih '
-                  'port, lalu tekan Hubungkan atau Scan secara manual.';
+            : 'Simulasi dimatikan. Port belum terhubung — '
+                  'hubungkan manual lewat menu Connect, atau tekan '
+                  'Scan ulang.';
       });
       await _refreshPorts();
     } finally {
@@ -1190,7 +1192,6 @@ class _HomePageState extends State<HomePage> {
         scanMessages: _scanMessages,
         onStartScan: () => _scan(profileOnly: false),
         onCancelScan: _cancelScan,
-        connectionCard: _connectionCard(),
       ),
       2 => _configPage(),
       3 => CalibrationPage(
@@ -1261,6 +1262,7 @@ class _HomePageState extends State<HomePage> {
       ),
       body: Column(
         children: [
+          _appMenuBar(),
           if (wide) _topNavigation(context),
           Expanded(child: page),
         ],
@@ -1290,26 +1292,57 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _connectionCard() {
-    return ConnectionCard(
-      profiles: _allProfiles,
-      profile: _profile,
-      onProfileChanged: _selectProfile,
-      simulation: _simulation,
-      // Switch tetap bisa dipakai saat terhubung/scan: _setSimulation
-      // memutus koneksi lama dengan bersih dan tidak menyambung lagi.
-      onSimulationChanged: _switchingMode ? null : _setSimulation,
+  // Menu bar kecil File · Connect · Help di atas navbar utama
+  // (desain terbaru Dani 24 Des 2026). Setingan Connect satu
+  // nilai dengan menu Konfigurasi karena state-nya sama di sini.
+  Widget _appMenuBar() {
+    return AppMenuBar(
       ports: _availablePorts,
       selectedPort: _selectedPort,
       onPortChanged: (port) => setState(() => _selectedPort = port),
       slaveId: _slaveId,
-      onSlaveIdChanged: (slaveId) => _slaveId = slaveId,
+      onSlaveIdChanged: (slaveId) => setState(() => _slaveId = slaveId),
       settings: _serialSettings,
       onSettingsChanged: (settings) =>
           setState(() => _serialSettings = settings),
+      simulation: _simulation,
+      // Switch tetap bisa dipakai saat terhubung/scan: _setSimulation
+      // memutus koneksi lama dengan bersih dan tidak menyambung lagi.
+      onSimulationChanged: _switchingMode ? null : _setSimulation,
       connected: _connected,
       onConnectToggle: _scanning ? null : (_connected ? _disconnect : _connect),
       onRefreshPorts: _refreshPorts,
+      onExportLog: _exportLog,
+    );
+  }
+
+  // File > Ekspor log: log frame disalin sebagai teks supaya bisa
+  // ditempel ke chat/file di semua platform (Linux/Android/Windows).
+  Future<void> _exportLog() async {
+    final text = StringBuffer()
+      ..writeln('Log Sensor Modbus Mertani')
+      ..writeln(
+        'Profil: ${_profile.displayName} · slave $_slaveId · '
+        '${_serialSettings.label} · '
+        '${_simulation
+            ? 'Simulasi'
+            : _connected
+            ? 'Terhubung'
+            : 'Terputus'}',
+      )
+      ..writeln()
+      ..write(_frameLogLines.value.reversed.join('\n'));
+    await Clipboard.setData(ClipboardData(text: text.toString()));
+    _showMessage('Log disalin. Tempel ke file teks untuk menyimpannya.');
+  }
+
+  // Kartu di Baca Sensor hanya untuk profil; setingan koneksi
+  // ada di menu Connect (desain terbaru Dani 24 Des 2026).
+  Widget _profileCard() {
+    return ProfileCard(
+      profiles: _allProfiles,
+      profile: _profile,
+      onProfileChanged: _selectProfile,
       statusText: _statusText,
       lastReadAt: _lastReadAt,
     );
@@ -1455,7 +1488,7 @@ class _HomePageState extends State<HomePage> {
     return LayoutBuilder(
       builder: (context, constraints) {
         // Desktop lebar: topbar + tiga kolom (desain 02). Kiri
-        // sensor terdeteksi dan koneksi/profil; tengah parameter
+        // sensor terdeteksi dan profil; tengah parameter
         // utama; kanan parameter pilihan dan debug frame di
         // bawahnya, jadi tiga kolom seimbang tingginya.
         if (constraints.maxWidth >= 1150) {
@@ -1470,7 +1503,7 @@ class _HomePageState extends State<HomePage> {
                     children: [
                       _detectedCard(),
                       const SizedBox(height: 10),
-                      _connectionCard(),
+                      _profileCard(),
                     ],
                   ),
                 ),
@@ -1496,7 +1529,7 @@ class _HomePageState extends State<HomePage> {
           children: [
             _detectedCard(),
             const SizedBox(height: 12),
-            _connectionCard(),
+            _profileCard(),
             const SizedBox(height: 12),
             _mainParameterGrid(),
             const SizedBox(height: 12),

@@ -16,13 +16,12 @@ void main() {
             scanMessages: const [],
             onStartScan: () {},
             onCancelScan: () {},
-            connectionCard: const SizedBox.shrink(),
           ),
         ),
       ),
     );
-    expect(find.text('Auto-scan semua sensor'), findsOneWidget);
-    expect(find.textContaining('Tidak terpaku profil'), findsOneWidget);
+    expect(find.text('Auto-scan sensor'), findsOneWidget);
+    expect(find.textContaining('tidak terpaku ke profil'), findsOneWidget);
     expect(find.text('Mulai scan'), findsOneWidget);
   });
 }

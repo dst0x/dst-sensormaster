@@ -17,7 +17,13 @@ class BaudRateField extends StatelessWidget {
   Widget build(BuildContext context) {
     return DropdownButtonFormField<int>(
       initialValue: baudRate,
-      decoration: InputDecoration(labelText: label),
+      // Label kosong: label sudah ditulis di atas field
+      // (panel Connect menu bar, persis preview).
+      decoration: InputDecoration(
+        labelText: label.isEmpty ? null : label,
+        isDense: label.isEmpty,
+      ),
+      isExpanded: true,
       items: baudRates
           .map((rate) => DropdownMenuItem(value: rate, child: Text('$rate')))
           .toList(),
@@ -44,7 +50,13 @@ class ParityField extends StatelessWidget {
   Widget build(BuildContext context) {
     return DropdownButtonFormField<String>(
       initialValue: parity,
-      decoration: InputDecoration(labelText: label),
+      // Label kosong: label sudah ditulis di atas field
+      // (panel Connect menu bar, persis preview).
+      decoration: InputDecoration(
+        labelText: label.isEmpty ? null : label,
+        isDense: label.isEmpty,
+      ),
+      isExpanded: true,
       items: const [
         DropdownMenuItem(value: 'N', child: Text('None')),
         DropdownMenuItem(value: 'E', child: Text('Even')),
@@ -73,7 +85,13 @@ class StopBitsField extends StatelessWidget {
   Widget build(BuildContext context) {
     return DropdownButtonFormField<int>(
       initialValue: stopBits,
-      decoration: InputDecoration(labelText: label),
+      // Label kosong: label sudah ditulis di atas field
+      // (panel Connect menu bar, persis preview).
+      decoration: InputDecoration(
+        labelText: label.isEmpty ? null : label,
+        isDense: label.isEmpty,
+      ),
+      isExpanded: true,
       items: const [
         DropdownMenuItem(value: 1, child: Text('1')),
         DropdownMenuItem(value: 2, child: Text('2')),
