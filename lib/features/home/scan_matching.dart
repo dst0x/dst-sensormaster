@@ -66,6 +66,20 @@ bool plausibleValue(SensorParameter parameter, double value, int raw) {
   if (unit == 'NTU') return value >= 0 && value <= 4000;
   if (unit == 'ppm') return value >= 0 && value <= 10000;
   if (unit == 'W/m²') return value >= 0 && value <= 2000;
+  // Satuan yang dulu lolos generik membuat blok MEC10 (suhu/VWC/
+  // EC/salinitas/TDS/epsilon) terbaca wajar sebagai cuaca/gas:
+  // noise 350 dB, sunshine 150 jam, gas ribuan ppb. Batasi.
+  if (unit == 'dB') return value >= 0 && value <= 140;
+  if (unit == 'ppb') return value >= 0 && value <= 2000;
+  if (unit == 'µg/m³') return value >= 0 && value <= 1000;
+  if (unit == 'lux') return value >= 0 && value <= 200000;
+  if (unit == 'klux') return value >= 0 && value <= 200;
+  if (unit == 'mm/min') return value >= 0 && value <= 10;
+  if (unit == 'MJ/m²') return value >= 0 && value <= 100;
+  if (unit == 'µS/cm') return value >= 0 && value <= 200000;
+  if (name.contains('sunshine')) return value >= 0 && value <= 24;
+  // Epsilon/dielektrik tanah: air ~80, tanah kering ~3-5.
+  if (name.contains('epsilon')) return value >= 1 && value <= 80;
   if (name.contains('direction') || name.contains('compass')) {
     return value >= 0 && value <= 360;
   }
@@ -98,6 +112,8 @@ List<ProfileMatch> scoreProfiles(
     var matched = 0;
     var inBlock = 0;
     var sentinel = 0;
+    var implausible = 0;
+    var evidence = 0.0;
     for (final parameter in profile.parameters) {
       final end = parameter.address + parameter.type.registerCount;
       if (parameter.address < 0 || end > registers.length) continue;
@@ -115,17 +131,35 @@ List<ProfileMatch> scoreProfiles(
         wordSwap: parameter.wordSwap,
         byteSwap: parameter.byteSwap,
       );
-      if (plausibleValue(parameter, value, raw)) matched++;
+      if (plausibleValue(parameter, value, raw)) {
+        matched++;
+        // Nilai 0 bukti lemah: register di luar peta sensor lain
+        // sering 0 dan terbaca "hujan 0, angin 0, radiasi 0"
+        // untuk profil cuaca belasan parameter. Tanpa diskon ini
+        // MEC10 6/6 kalah skor dari cuaca 14/15 di bloknya sendiri
+        // (lapangan 24 Des: slave 7 soil belum cocok).
+        evidence += raw == 0 ? 0.3 : 1.0;
+      } else {
+        implausible++;
+      }
     }
     if (inBlock == 0 || matched == 0) continue;
     // Cakupan: parameter di blok yang wajar. Profil satu parameter
     // (mis. RK500-07 float di reg 0) tidak boleh mengalahkan
     // profil belasan parameter yang semuanya wajar hanya karena
     // register 0 kebetulan terbaca.
-    final coverage = matched / inBlock;
-    var score = matched * coverage;
+    final judged = inBlock - sentinel;
+    final coverage = judged == 0 ? 0.0 : matched / judged;
+    // Parameter tidak wajar adalah bukti melawan, bukan sekadar
+    // tidak menambah: suhu 299 °C di blok MEC10 harus menghukum
+    // profil cuaca yang membacanya.
+    var score = evidence * coverage - implausible * 1.5;
     if (profile.defaultSlave == slaveId) score += 0.5;
     if (profile.verify == VerifyStatus.terverifikasi) score += 0.25;
+    // Profil kerangka tanpa datasheet (mis. SEN66) tidak boleh
+    // bersaing setara: blok MEC10 terbaca wajar sebagai PM/VOC/
+    // suhu/RH SEN66 dan margin gagal, soil tampil belum cocok.
+    if (profile.verify == VerifyStatus.belum) score -= 2;
     // Sentinel channel kosong adalah pola keluarga W87XM, bukan
     // bukti melawan; beri sedikit nilai bila sisanya wajar.
     if (sentinel > 0 && matched >= 3) score += 0.25;

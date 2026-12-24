@@ -787,8 +787,18 @@ class _HomePageState extends State<HomePage> {
         );
       }
       // Blok terbaca tapi tidak ada profil yang meyakinkan:
-      // jangan tebak nama. Tetap laporkan sensornya.
-      return DetectedSensor(slaveId: slaveId, settings: settings);
+      // jangan tebak nama. Tetap laporkan sensornya beserta
+      // kandidat teratas untuk dipilih manual.
+      _logFrame(
+        'SCAN slave $slaveId kandidat: '
+        '${matches.take(3).map((m) => '${m.profile.displayName} '
+            'skor ${m.score.toStringAsFixed(1)}').join(', ')}',
+      );
+      return DetectedSensor(
+        slaveId: slaveId,
+        settings: settings,
+        candidates: matches.take(3).map((m) => m.profile).toList(),
+      );
     }
     return DetectedSensor(slaveId: slaveId, settings: settings);
   }

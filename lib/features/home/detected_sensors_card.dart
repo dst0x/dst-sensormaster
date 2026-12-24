@@ -115,7 +115,8 @@ class DetectedSensorsCard extends StatelessWidget {
       ),
       subtitle: Text(
         'Slave ${sensor.slaveId} · ${sensor.settings.label}'
-        '${profile != null ? ' · ${profile.category}' : ''}',
+        '${profile != null ? ' · ${profile.category}' : ''}'
+        '${profile == null && sensor.candidates.isNotEmpty ? '\nKandidat: ${sensor.candidates.map((c) => c.displayName).join(', ')} — pilih manual' : ''}',
         style: TextStyle(fontSize: 12, color: context.palette.muted),
       ),
       trailing: FilledButton(

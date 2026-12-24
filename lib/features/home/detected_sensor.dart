@@ -8,6 +8,10 @@ class DetectedSensor {
   final int slaveId;
   final SerialSettings settings;
   final SensorProfile? profile;
+  // Kandidat teratas bila profil belum meyakinkan, supaya UI
+  // menampilkan "Kandidat: MEC10, ..." untuk dipilih manual,
+  // bukan generik "profil belum cocok" tanpa petunjuk.
+  final List<SensorProfile> candidates;
   // Byte parity/framing error saat verifikasi ketat; 0 berarti
   // setting ini bersih, bukan hasil toleransi penerima.
   final int frameErrors;
@@ -16,6 +20,7 @@ class DetectedSensor {
     required this.slaveId,
     required this.settings,
     this.profile,
+    this.candidates = const [],
     this.frameErrors = 0,
   });
 }
@@ -46,7 +51,11 @@ bool mergeDetected(List<DetectedSensor> detected, DetectedSensor candidate) {
   }
   final existing = detected[index];
   final cleaner = candidate.frameErrors < existing.frameErrors;
-  final betterProfile = existing.profile == null && candidate.profile != null;
+  final betterProfile =
+      (existing.profile == null && candidate.profile != null) ||
+      (existing.profile == null &&
+          existing.candidates.isEmpty &&
+          candidate.candidates.isNotEmpty);
   if (cleaner || betterProfile) {
     detected[index] = candidate;
     return true;
