@@ -47,15 +47,142 @@ class AppMenuBar extends StatefulWidget {
 
 class _AppMenuBarState extends State<AppMenuBar> {
   // Menu yang sedang terbuka: 'file', 'connect', 'help', atau null.
+  // Panel menu adalah popup overlay melayang di atas konten
+  // (Dani 24 Des 2026: "Ininya pop up aja"), bukan bagian dari
+  // layout, jadi membuka menu tidak menggeser isi halaman.
   String? _openMenu;
   String? _slaveIdError;
+  OverlayEntry? _menuEntry;
+  final _menuBarKey = GlobalKey();
+  final _buttonKeys = <String, GlobalKey>{
+    'file': GlobalKey(),
+    'connect': GlobalKey(),
+    'help': GlobalKey(),
+  };
+
+  @override
+  void didUpdateWidget(AppMenuBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Setingan berubah dari luar (mis. toggle Simulasi) harus
+    // langsung terlihat di popup yang sedang terbuka.
+    // Ditunda ke frame berikutnya: markNeedsBuild tidak boleh
+    // dipanggil saat build berjalan.
+    if (_menuEntry != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _menuEntry?.markNeedsBuild();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _removeMenuEntry();
+    super.dispose();
+  }
+
+  bool _onKeyEvent(KeyEvent event) {
+    if (_openMenu != null &&
+        event is KeyDownEvent &&
+        event.logicalKey == LogicalKeyboardKey.escape) {
+      _closeMenus();
+      return true;
+    }
+    return false;
+  }
+
+  void _removeMenuEntry() {
+    HardwareKeyboard.instance.removeHandler(_onKeyEvent);
+    _menuEntry?.remove();
+    _menuEntry = null;
+  }
 
   void _toggleMenu(String menu) {
-    setState(() => _openMenu = _openMenu == menu ? null : menu);
+    if (_openMenu == menu) {
+      _closeMenus();
+    } else {
+      setState(() => _openMenu = menu);
+      _showMenuPopup(menu);
+    }
   }
 
   void _closeMenus() {
-    if (_openMenu != null) setState(() => _openMenu = null);
+    _removeMenuEntry();
+    if (_openMenu != null && mounted) {
+      setState(() => _openMenu = null);
+    } else {
+      _openMenu = null;
+    }
+  }
+
+  void _showMenuPopup(String menu) {
+    _removeMenuEntry();
+    HardwareKeyboard.instance.addHandler(_onKeyEvent);
+    final overlay = Overlay.of(context);
+    _menuEntry = OverlayEntry(
+      builder: (overlayContext) {
+        final screen = MediaQuery.of(overlayContext).size;
+        // Jangkar: tepat di bawah tombol menu yang diklik.
+        var left = 10.0;
+        var top = 0.0;
+        final buttonBox =
+            _buttonKeys[menu]?.currentContext?.findRenderObject() as RenderBox?;
+        if (buttonBox != null && buttonBox.hasSize) {
+          final offset = buttonBox.localToGlobal(Offset.zero);
+          left = offset.dx;
+          top = offset.dy + buttonBox.size.height + 6;
+        }
+        final wide = menu == 'connect';
+        final panelWidth = wide ? (screen.width - 20).clamp(0.0, 322.0) : 224.0;
+        left = left.clamp(
+          10.0,
+          (screen.width - panelWidth - 10).clamp(10.0, screen.width),
+        );
+        // Penghalang klik luar mulai di bawah menu bar supaya
+        // tombol File/Connect/Help tetap bisa diklik untuk
+        // pindah menu atau menutup popup.
+        var barrierTop = top - 6;
+        final barBox =
+            _menuBarKey.currentContext?.findRenderObject() as RenderBox?;
+        if (barBox != null && barBox.hasSize) {
+          barrierTop =
+              barBox.localToGlobal(Offset.zero).dy + barBox.size.height;
+        }
+        return Stack(
+          children: [
+            Positioned(
+              left: 0,
+              right: 0,
+              top: barrierTop,
+              bottom: 0,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _closeMenus,
+                child: const SizedBox.expand(),
+              ),
+            ),
+            Positioned(
+              left: left,
+              top: top,
+              child: Material(
+                type: MaterialType.transparency,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: (screen.height - top - 12).clamp(
+                      0.0,
+                      screen.height,
+                    ),
+                  ),
+                  child: SingleChildScrollView(
+                    child: _menuPanel(overlayContext, menu, panelWidth),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+    overlay.insert(_menuEntry!);
   }
 
   String get _statusLabel {
@@ -73,52 +200,40 @@ class _AppMenuBarState extends State<AppMenuBar> {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(
-            color: palette.background,
-            border: Border(
-              top: BorderSide(color: palette.border),
-              bottom: BorderSide(color: palette.border),
-            ),
-          ),
-          child: Row(
-            children: [
-              _menuButton(context, 'file', 'File'),
-              _menuButton(context, 'connect', 'Connect'),
-              _menuButton(context, 'help', 'Help'),
-              const Spacer(),
-              // Status ringkas di kanan; disembunyikan di layar
-              // sempit seperti preview (max-width 560px).
-              if (MediaQuery.of(context).size.width > 560)
-                Flexible(
-                  child: Text(
-                    _statusLabel,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.right,
-                    style: TextStyle(
-                      fontFamily: 'monospace',
-                      fontSize: 11.5,
-                      color: palette.muted,
-                    ),
-                  ),
-                ),
-            ],
-          ),
+    return Container(
+      key: _menuBarKey,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: palette.background,
+        border: Border(
+          top: BorderSide(color: palette.border),
+          bottom: BorderSide(color: palette.border),
         ),
-        if (_openMenu != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 6, 10, 0),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: _menuPanel(context),
+      ),
+      child: Row(
+        children: [
+          _menuButton(context, 'file', 'File'),
+          _menuButton(context, 'connect', 'Connect'),
+          _menuButton(context, 'help', 'Help'),
+          const Spacer(),
+          // Status ringkas di kanan; disembunyikan di layar
+          // sempit seperti preview (max-width 560px).
+          if (MediaQuery.of(context).size.width > 560)
+            Flexible(
+              child: Text(
+                _statusLabel,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.right,
+                style: TextStyle(
+                  fontFamily: 'monospace',
+                  fontSize: 11.5,
+                  color: palette.muted,
+                ),
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -126,6 +241,7 @@ class _AppMenuBarState extends State<AppMenuBar> {
     final palette = context.palette;
     final open = _openMenu == menu;
     return Padding(
+      key: _buttonKeys[menu],
       padding: const EdgeInsets.only(right: 2),
       child: InkWell(
         onTap: () => _toggleMenu(menu),
@@ -155,13 +271,11 @@ class _AppMenuBarState extends State<AppMenuBar> {
     );
   }
 
-  Widget _menuPanel(BuildContext context) {
+  Widget _menuPanel(BuildContext context, String menu, double width) {
     final palette = context.palette;
-    final wide = _openMenu == 'connect';
+    final wide = menu == 'connect';
     return Container(
-      width: wide
-          ? (MediaQuery.of(context).size.width - 20).clamp(0, 322)
-          : 224,
+      width: width,
       padding: EdgeInsets.all(wide ? 14 : 6),
       decoration: BoxDecoration(
         color: palette.surfaceMuted,
@@ -175,7 +289,7 @@ class _AppMenuBarState extends State<AppMenuBar> {
           ),
         ],
       ),
-      child: switch (_openMenu) {
+      child: switch (menu) {
         'file' => _filePanel(context),
         'connect' => _connectPanel(context),
         _ => _helpPanel(context),
@@ -418,6 +532,7 @@ class _AppMenuBarState extends State<AppMenuBar> {
                       setState(
                         () => _slaveIdError = valid ? null : 'Harus 0-255',
                       );
+                      _menuEntry?.markNeedsBuild();
                       if (valid) widget.onSlaveIdChanged(parsed);
                     },
                   ),

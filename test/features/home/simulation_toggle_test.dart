@@ -50,7 +50,11 @@ void main() {
     expect(find.textContaining('Terhubung ke'), findsNothing);
     // Konfigurasi tidak diduplikasi di Baca Sensor...
     expect(find.textContaining('Slave Address baru'), findsNothing);
-    // ...tapi lengkap di menu Konfigurasi.
+    // ...tapi lengkap di menu Konfigurasi. Popup Connect
+    // ditutup dulu (klik Connect lagi), baru pindah menu.
+    await tester.tap(find.text('Connect'));
+    await tester.pump();
+    expect(find.text('PORT SERIAL / USB'), findsNothing);
     await tester.tap(find.text('Konfigurasi').first);
     await tester.pump();
     expect(find.textContaining('Slave Address baru'), findsOneWidget);
