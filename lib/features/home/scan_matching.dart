@@ -173,3 +173,16 @@ bool isW87Fingerprint({
 
 bool isW87Profile(SensorProfile profile) =>
     profile.id == 'bgt-w87xm1' || profile.id == 'bgt-w87xp1';
+
+// Jeda sepi yang masih harus ditunggu sebelum frame berikutnya
+// boleh dikirim, dihitung dari aktivitas bus terakhir. Datasheet
+// W87XM: jeda antar frame >=500 ms, berlaku untuk frame ke slave
+// mana pun di bus yang sama, bukan hanya ke sensor itu sendiri.
+// Bug 24 Des sore: setelah slave 7 selesai diverifikasi, probe
+// slave 8 langsung dikirim dan W87XM diam.
+Duration quietDelayNeeded(DateTime? lastBusActivity, DateTime now) {
+  if (lastBusActivity == null) return Duration.zero;
+  final elapsed = now.difference(lastBusActivity);
+  if (elapsed >= interFrameGap) return Duration.zero;
+  return interFrameGap - elapsed;
+}

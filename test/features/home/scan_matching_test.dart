@@ -218,4 +218,19 @@ void main() {
     expect(probeTimeout(115200).inMilliseconds, greaterThanOrEqualTo(500));
     expect(interFrameGap.inMilliseconds, greaterThanOrEqualTo(500));
   });
+
+  test('jeda sepi dihitung dari aktivitas bus terakhir', () {
+    final t0 = DateTime(2026, 12, 24, 13, 27);
+    expect(quietDelayNeeded(null, t0), Duration.zero);
+    // Frame slave 7 baru selesai: probe slave 8 harus menunggu
+    // hampir penuh, bukan langsung dikirim (W87XM diam).
+    expect(
+      quietDelayNeeded(t0, t0.add(const Duration(milliseconds: 10))),
+      const Duration(milliseconds: 540),
+    );
+    expect(
+      quietDelayNeeded(t0, t0.add(const Duration(milliseconds: 600))),
+      Duration.zero,
+    );
+  });
 }

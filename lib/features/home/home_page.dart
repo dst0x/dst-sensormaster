@@ -103,6 +103,7 @@ class _HomePageState extends State<HomePage> {
   // grid parameter dan kartu debug, bukan seluruh halaman.
   final _readings = ValueNotifier<Map<String, double>>(const {});
   final _frameLogLines = ValueNotifier<List<String>>(const []);
+  DateTime? _lastBusActivity;
   final _lastReadAt = ValueNotifier<DateTime?>(null);
   String _statusText =
       'Belum terhubung. Pilih profil, lalu Hubungkan '
@@ -562,7 +563,7 @@ class _HomePageState extends State<HomePage> {
             // adanya.
             final resolved = _simulation
                 ? candidate
-                : await _resolveSettings(transport, slaveId, settings);
+                : await _resolveSettings(transport, slaveId, settings, candidate);
             if (resolved == null || cancelled()) continue;
             // Resolusi membuka port bergantian; kembalikan ke
             // kombinasi scan yang sedang berjalan.
@@ -610,6 +611,16 @@ class _HomePageState extends State<HomePage> {
   // nilai (scan_matching.dart), bukan dari alamat bawaan profil:
   // sensor di lapangan sering dipindah alamatnya, dan register 0
   // terbaca di hampir semua sensor.
+
+  // Tunggu bus sepi >=550 ms sejak frame terakhir (syarat
+  // datasheet W87XM antar frame, ke slave mana pun), lalu catat
+  // aktivitas ini. Dipakai sebelum setiap frame scan.
+  Future<void> _waitBusQuiet() async {
+    final wait = quietDelayNeeded(_lastBusActivity, DateTime.now());
+    if (wait > Duration.zero) await Future<void>.delayed(wait);
+    _lastBusActivity = DateTime.now();
+  }
+
   Future<List<int>?> _readBlock(
     SerialTransport transport,
     int slaveId,
@@ -619,17 +630,20 @@ class _HomePageState extends State<HomePage> {
     SerialSettings settings,
   ) async {
     try {
+      await _waitBusQuiet();
       final response = await _onBus(
         () => transport.transact(
           ModbusFrame.readRegisters(slaveId, function, address, count),
           timeout: _probeTimeout(settings.baudRate),
         ),
       );
+      _lastBusActivity = DateTime.now();
       return parseRegisterResponse(
         response,
         expectedSlaveId: slaveId,
       ).registers;
     } catch (_) {
+      _lastBusActivity = DateTime.now();
       return null;
     }
   }
@@ -646,11 +660,17 @@ class _HomePageState extends State<HomePage> {
     var answered = false;
     for (var attempt = 0; attempt < 2 && !answered; attempt++) {
       try {
+        await _waitBusQuiet();
         final response = await _onBus(
           () => transport.transact(
             ModbusFrame.readRegisters(slaveId, 3, 0, 1),
             timeout: _probeTimeout(settings.baudRate),
           ),
+        );
+        _lastBusActivity = DateTime.now();
+        _logFrame(
+          'SCAN slave $slaveId ${settings.label} RX '
+          '${ModbusFrame.hex(response)}',
         );
         answered =
             response.length >= 4 &&
@@ -660,6 +680,18 @@ class _HomePageState extends State<HomePage> {
           await Future<void>.delayed(interFrameGap);
         }
       } catch (_) {
+        _lastBusActivity = DateTime.now();
+        _logFrame(
+          'SCAN slave $slaveId ${settings.label} timeout '
+          '(percobaan ${attempt + 1})',
+        );
+        // Bus sudah terbukti ada sensornya: sensor lambat bisa
+        // menjawab lewat jendela 600 ms. Tunggu jeda sepi lalu
+        // ulangi sekali, jangan langsung ganti alamat.
+        if (attempt == 0 && _detectedSensors.isNotEmpty) {
+          await Future<void>.delayed(interFrameGap);
+          continue;
+        }
         return null;
       }
     }
@@ -771,6 +803,7 @@ class _HomePageState extends State<HomePage> {
     SerialTransport transport,
     int slaveId,
     SerialSettings foundAt,
+    DetectedSensor candidate,
   ) async {
     final variants = <(SerialSettings, int)>[];
     for (final parity in ['N', 'E', 'O']) {
@@ -778,6 +811,9 @@ class _HomePageState extends State<HomePage> {
         final variant = SerialSettings(foundAt.baudRate, parity, stopBits);
         try {
           await _onBus(() => transport.open(_selectedPort ?? '', variant));
+          // Varian diprobe beruntun tanpa jeda membuat W87XM
+          // diam (datasheet: jeda antar frame >=500 ms).
+          await _waitBusQuiet();
           final response = await _onBus(
             () => transport.transact(
               ModbusFrame.readRegisters(slaveId, 3, 0, 1),
@@ -788,13 +824,25 @@ class _HomePageState extends State<HomePage> {
               response.length >= 4 &&
               response[0] == slaveId &&
               ModbusCrc.isValid(response);
+          _lastBusActivity = DateTime.now();
+          _logFrame(
+            'SCAN verifikasi slave $slaveId ${variant.label} RX '
+            '${ModbusFrame.hex(response)}',
+          );
           if (answered) variants.add((variant, transport.lastFrameErrors));
         } catch (_) {
-          // Varian ini tidak menjawab; bukan setting sensornya.
+          _lastBusActivity = DateTime.now();
+          _logFrame(
+            'SCAN verifikasi slave $slaveId ${variant.label} '
+            'tidak menjawab',
+          );
         }
       }
     }
-    if (variants.isEmpty) return null;
+    // Kandidat sudah terbukti menjawab di setting temuan awal.
+    // Verifikasi yang gagal (mis. sensor lambat diam setelah
+    // diprobe beruntun) tidak boleh membuang temuan itu.
+    if (variants.isEmpty) return candidate;
     variants.sort((a, b) => a.$2.compareTo(b.$2));
     final cleanest = variants.first.$2;
     final clean = variants.where((v) => v.$2 == cleanest).toList();
@@ -820,10 +868,10 @@ class _HomePageState extends State<HomePage> {
     try {
       await _onBus(() => transport.open(_selectedPort ?? '', chosen));
     } catch (_) {
-      return null;
+      return candidate;
     }
     final probed = await _probeSlave(transport, slaveId, chosen);
-    if (probed == null) return null;
+    if (probed == null) return candidate;
     return DetectedSensor(
       slaveId: slaveId,
       settings: chosen,
