@@ -691,8 +691,9 @@ class _HomePageState extends State<HomePage> {
 
   // Probe mode profil terpilih: hanya function code dan blok
   // register profil itu yang dibaca, hasilnya dilabeli profil
-  // itu. Blok yang tidak masuk akal sebagai profil ini (sensor
-  // lain menjawab FC sama) tidak dilabeli, dicatat di log.
+  // itu. User memilih profilnya sendiri: jawaban valid dari
+  // slave = terdeteksi. Kewajaran nilai hanya peringatan log,
+  // tidak menolak (blok W87XM asli pernah ditolak di sini).
   Future<DetectedSensor?> _probeSlaveProfile(
     SerialTransport transport,
     int slaveId,
@@ -726,17 +727,15 @@ class _HomePageState extends State<HomePage> {
       'SCAN profil ${profile.displayName} slave $slaveId '
       '${settings.label} register: ${block.join(', ')}',
     );
-    // Blok mulai alamat 0 bisa dinilai kewajarannya; blok di
-    // alamat jauh parameter pertama profil, jawaban di situ
-    // sudah bukti kuat karena user memilih profilnya.
+    if (!profileScanAccepts(block)) return null;
     if (range.address == 0 &&
         !_simulation &&
         !profileBlockPlausible(profile, block, slaveId: slaveId)) {
       _logFrame(
-        'SCAN slave $slaveId menjawab tapi bloknya tidak masuk '
-        'akal sebagai ${profile.displayName}, tidak dilabeli',
+        'SCAN slave $slaveId menjawab, nilai di luar kewajaran '
+        '${profile.displayName} (peringatan saja, tetap '
+        'terdeteksi sebagai profil terpilih)',
       );
-      return null;
     }
     return DetectedSensor(
       slaveId: slaveId,

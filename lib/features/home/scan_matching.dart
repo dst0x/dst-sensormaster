@@ -284,6 +284,14 @@ Duration quietDelayNeeded(DateTime? lastBusActivity, DateTime now) {
   return (address: 0, count: maxEnd.clamp(1, 16));
 }
 
+// Penerimaan scan profil terpilih (Dani 24 Des 14:39): user
+// sudah memilih profilnya sendiri, jadi jawaban Modbus valid
+// (CRC benar, slave cocok, sudah dicek parser) dari alamat itu
+// = terdeteksi sebagai profil terpilih. Kewajaran nilai hanya
+// peringatan di log, tidak menolak: blok W87XM asli
+// 289, 585, 3276, ... pernah ditolak padahal pembacaan normal.
+bool profileScanAccepts(List<int> registers) => registers.isNotEmpty;
+
 // Apakah blok yang terbaca (mulai alamat 0) masuk akal sebagai
 // profil terpilih. Sensor lain di bus yang kebetulan menjawab
 // function code yang sama tidak langsung dilabeli profil ini:

@@ -403,6 +403,14 @@ void profileScanTests() {
         isFalse,
       );
     });
+    test('jawaban valid diterima walau nilai tidak wajar', () {
+      // Blok asli W87XM slave 8 (24 Des 14:39): 28,9 C,
+      // 58,5 %RH, 3276, ... ditolak kewajaran padahal
+      // pembacaan normal. User memilih profilnya: diterima.
+      expect(profileScanAccepts([289, 585, 3276, 0, 0, 0]), isTrue);
+      expect(profileScanAccepts([0, 0, 0, 0]), isTrue);
+      expect(profileScanAccepts([]), isFalse);
+    });
     test('rentang probe mengikuti parameter profil', () {
       expect(profileProbeRange(mec10).address, 0);
       expect(profileProbeRange(mec10).count, 6);
